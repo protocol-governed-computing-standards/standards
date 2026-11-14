@@ -29,14 +29,14 @@ workload identity — if one of them already does this, we would rather hear it 
 
 ## Read these two
 
-1. [0d — Visual Representation](https://github.com/protocol-governed-computing-standards/standards/blob/v0/spec/0d_visual_representation_of_the_standard.md) — the shape of the thing, with a diagram
-2. [0a — Problem and Motivation](https://github.com/protocol-governed-computing-standards/standards/blob/v0/spec/0a_problem_and_motivation.md) — the argument for why it is needed
+1. [0c — Visual Representation](https://github.com/protocol-governed-computing-standards/standards/blob/v1/spec/0c_visual_representation_of_the_standard.md) — the shape of the thing, with a diagram
+2. [0a — Problem and Motivation](https://github.com/protocol-governed-computing-standards/standards/blob/v1/spec/0a_problem_and_motivation.md) — the argument for why it is needed
 
 Both are non-normative and were written to be read before the specification. That is enough for a
 useful first reaction.
 
 If it holds your interest, [0b — Diagnosis and
-Principles](https://github.com/protocol-governed-computing-standards/standards/blob/v0/spec/0b_diagnosis_and_principles.md)
+Principles](https://github.com/protocol-governed-computing-standards/standards/blob/v1/spec/0b_diagnosis_and_principles.md)
 is the next step. Nothing beyond that is expected of a first reader.
 
 ## What to send back
@@ -73,7 +73,7 @@ inner loops are explicitly out of scope; a governance apparatus around a bounded
 overhead with no return.
 
 The full reading path is in [0z — Document
-Set](https://github.com/protocol-governed-computing-standards/standards/blob/v0/spec/0z_open_pgc_standard_document_set.md)
+Set](https://github.com/protocol-governed-computing-standards/standards/blob/v1/spec/0z_open_pgc_standard_document_set.md)
 §7. You do not need it for this.
 
 We are asking for a reader's reaction before asking for anything more. Even *"I read this, and here
