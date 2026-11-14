@@ -30,7 +30,7 @@ never a file identifier.
 
 ## Status
 
-**`draft-3`** — the current revision, carried in `VERSION`. Its supersession of `draft-2`, and every
+**`v1`** — the current revision, carried in `VERSION`. Its supersession of `v0`, and every
 change it makes, are declared in `revisions.md`; a revision that appears in `VERSION` and not
 there has not been declared.
 
