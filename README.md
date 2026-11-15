@@ -43,8 +43,8 @@ revision. There is no unqualified conformance claim.
 it, what has not yet been established, and the one thing this project cannot supply for itself are
 stated in [doc/call_for_review.md](doc/call_for_review.md).
 
-Eighteen of `draft-3`'s twenty-eight declared changes came from readers who did not build the
-reference realization. A finding that survives review becomes a declared change against a named
+Readers who did not build the reference realization supplied eighteen of the twenty-eight changes
+that revision `draft-3` declared. A finding that survives review becomes a declared change against a named
 predecessor; a finding declined is recorded with the reason.
 
 ## Relationship to implementations
