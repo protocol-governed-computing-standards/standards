@@ -2,27 +2,35 @@
 
 ## 1. Scope
 
-This document specifies the **profile** and the **platform** that results from it. A profile is the
-instrument that selects and constrains the facilities of this family. A concrete, interoperable
-governed system may be constituted **under** a profile.
+This family leaves many choices open, so that it fits many systems. How long does a system keep evidence?
+Who may read it? A **profile** makes such choices, once, for every system that claims it. **The family
+says what must be true. A profile says which of the permitted things a particular system does.** This
+document specifies the profile, and the **platform** that results from it.
 
-A profile constructs nothing. It constrains a system that claims it.
+| Question | Where to look |
+|---|---|
+| What does a profile contain? | §2 |
+| What may it do, and what may it never do? | §§3–5 |
+| Who writes it? | §6, somebody other than the system that claims it |
+| Which choices does the family leave to it? | §7 |
+| What is a platform? | §8 |
+| What does a domain owe its platform? | §8.1 |
+| What if a profile changes, or builds on another? | §§9–10 |
 
-This document opens Part VI. Every document before it deliberately left some decisions unmade,
-because making them would fix one platform where the family admits many. A profile makes those
-decisions. **The family says what must be true. A profile says which of the permitted things a
-particular system does.**
+**Example (informative).** A platform profile says that systems keep evidence for seven years, and that
+auditors may read it. Two organizations claim the profile. An auditor now knows what to expect from both.
+A third organization wants to keep evidence for two years only. It cannot claim this profile, because its
+systems would not do what the profile promises.
 
-A profile also carries weight for something more basic than configuration. A snapshot must claim a
-profile (SN-5, SN-7), and a genesis proposal must name one (SM-11). The claimed profile is the
-**external governing selection**: the constraint a system being constituted did not author for
-itself. Without profiles, a governed system could declare its own rules, satisfy them, and be
-perfectly governed by its own account.
+A profile also protects against self-approval. A snapshot must claim a profile (SN-5, SN-7), and a genesis
+proposal must name one (SM-11). The claimed profile is the **external governing selection**: the
+constraint that a new system did not write for itself. Without it, a system could declare its own rules,
+satisfy them, and be perfectly governed by its own account.
 
 This document introduces the terms **selection**, **constraint**, **parameterization**, **extension
 point**, and **profile derivation**.
 
-Keywords MUST, SHOULD, MAY per RFC 2119.
+The keywords MUST, SHOULD and MAY follow RFC 2119.
 
 ## 2. What a profile is
 
@@ -47,7 +55,7 @@ is not normative for this family. A profile cannot alter what the family require
 > A profile MAY constrain, select, parameterize, or require facilities defined by the core
 > standards, and MAY add requirements within an explicitly permitted extension point.
 
-An **extension point** is a place where a core standard explicitly permits a profile to add
+An <a id="term-extension-point"></a>**extension point** is a place where a core standard explicitly permits a profile to add
 requirements. An extension point exists only where a standard declares one. An area the standards
 leave unspecified is not an extension point. A profile that added requirements there would be adding
 to the family, not working within it (§2).
@@ -60,7 +68,7 @@ to the family, not working within it (§2).
 - A profile MAY permit *less* than the family permits, by narrowing what is **optional**.
 - **A profile MUST NOT permit more, or require less.**
 
-Permitting less and requiring less are different acts, and only the first is available. A profile
+To permit less and to require less are different acts, and a profile may do only the first. A profile
 narrows the choices the family leaves open. It never removes an obligation the family imposes.
 
 A conforming system under any profile is a conforming system under the family. Suppose claiming a
@@ -69,12 +77,13 @@ around the family. The family would constrain only systems that claim no profile
 
 ### 3.2 What narrowing looks like
 
-- **Selection**: using some facilities and not others. A profile that requires no interaction
+- <a id="term-selection"></a>**Selection**: using some facilities and not others. A profile that requires no interaction
   boundary yields systems that nobody interacts with. It does not yield systems with ungoverned
   boundaries.
-- **Constraint**: admitting a subset. A profile may admit five artifact kinds where the family admits
+- <a id="term-constraint"></a>**Constraint**: admitting a subset. A profile may admit five artifact kinds where the family admits
   any declared vocabulary.
-- **Parameterization**: supplying a value that the family requires but leaves open (§7).
+- <a id="term-parameterization"></a>**Parameterization**: supplying a value that the family requires but
+  leaves open (§7).
 - **Additional requirement**: an obligation of the profile's own, consistent with the family's.
 
 ## 4. What a profile must not do
@@ -88,21 +97,20 @@ around the family. The family would constrain only systems that claim no profile
 | make itself the authority for its own satisfaction | §6 |
 | introduce a facility with no home in the family | it would be governed by nothing this family specifies |
 
-The last row deserves a plain statement. **A profile that introduces a new facility has written a new
+**A profile that introduces a new facility has written a new
 standard and called it a profile.** Suppose a facility is genuinely needed and the family has no home
-for it. The remedy is a family revision, proposed through the path Supersession specifies. It is not
-a profile that quietly extends the model for the systems that adopt it.
+for it. The remedy is a family revision, proposed through the path Supersession specifies.
 
 ## 5. Additional requirements
 
 A profile MAY impose obligations the family does not impose. They must narrow (§3.1), and their
 subject must be something the family governs.
 
-**An additional obligation must add something.** Some obligations only restate a family requirement,
-or one of the profile's own selections or parameterizations. Such an obligation is not an additional
-obligation and MUST NOT be declared as one. Everything that satisfies what it restates also satisfies
-it. So nothing can breach it without having already breached the original. The cost is more than
-redundancy. Under §9, every later adjustment to it is a new profile identity.
+**An additional obligation must add something.** Some obligations only restate a family requirement, or
+one of the profile's own selections or parameterizations. Such an obligation is not an additional
+obligation, and a profile MUST NOT declare it as one. Everything that satisfies what it restates also
+satisfies it. So nothing can breach it without having already breached the original. The cost is more
+than redundancy. Under §9, every later adjustment to it is a new profile identity.
 
 Two consequences follow:
 
@@ -115,9 +123,9 @@ Two consequences follow:
 
 ## 6. A profile is external to what claims it
 
-**A profile MUST NOT be authored by the system that claims it** (SN-7).
+**The system that claims a profile MUST NOT author it** (SN-7).
 
-This requirement makes the whole instrument work, and it is not a formality:
+Two cases show why:
 
 - At genesis, the claimed profile is the *only* constraint on a system that has no predecessor and no
   governance in force (SM-11). A self-authored profile at genesis lets a system declare the standard
@@ -127,41 +135,49 @@ This requirement makes the whole instrument work, and it is not a formality:
 
 Externality is a property of **authorship**, not of storage. A profile may be stored anywhere,
 including within a system's own repository. What matters is that changing it lies outside the
-authority of the system that claims it.
+authority of the system that claims it. A domain also writes a profile, about itself. No snapshot claims
+that one in place of this one (Domain Profiles §1.1).
 
 ## 7. What a profile decides
 
 The family defers specific decisions to profiles. A profile that leaves one undecided yields systems
 that nobody can check on it.
 
-| Decision | Deferred by |
-|---|---|
-| which artifact kinds are admissible | Kind Vocabulary — KV-9, and no kind is required by the family |
-| which outcomes contracts may declare | Execution Model, Capability Standard |
-| the result classes at the interaction boundary | Governed Interaction Boundary |
-| which projections a system carries | Projection Standard |
-| what namespaces exist and how they are arranged | Identity & Addressing |
-| what a checking party accepts as a trust root | Evidence, Attestation & Provenance |
-| how long evidence is retained | Evidence, Attestation & Provenance |
-| how open the read surface is | Governed Inspection |
-| whether reads are attributed | Governed Inspection |
-| the sufficiency criterion below which realization refuses | Governed Transformation |
-| whether a given interaction-form element is itself a governed artifact | Governed Interaction Boundary |
-| whether an external protocol binding is a governed artifact | Governed Interaction Boundary |
-| how the read surface is reached, where no interaction boundary is selected | Governed Inspection |
-| what discharges a genesis claim, where the profile's scope includes a first snapshot | Conformance Test Specification |
+| Subject | Decision | Deferred by |
+|---|---|---|
+| **Declarations** | which artifact kinds are admissible | Kind Vocabulary — KV-9, and no kind is required by the family |
+| | what namespaces exist and how they are arranged | Identity & Addressing |
+| | which projections a system carries | Projection Standard |
+| | the sufficiency criterion below which generation refuses | Governed Transformation |
+| **Runs** | which outcomes contracts may declare | Execution Model, Component Standard |
+| | which forms of call a step may use | Execution Model |
+| | how long a request identity lasts | Records & Transactions |
+| | how many attempts a delivery gets before the system parks it | Interaction |
+| **The boundary** | the result classes at the interaction boundary | Governed Interaction Boundary |
+| | whether a given interaction-form element is itself a governed artifact | Governed Interaction Boundary |
+| | whether an external protocol binding is a governed artifact | Governed Interaction Boundary |
+| **Identity and trust** | how a system identifies a principal, and which methods it accepts as proof | PGC Model, Governance Closure & Authority, Interaction |
+| | how one member of a composition proves its identity to another | Composition & Federation |
+| | what a checking party accepts as a trust root | Evidence, Attestation & Provenance |
+| **Reading and evidence** | how long evidence is retained | Evidence, Attestation & Provenance |
+| | how open the read surface is | Governed Inspection |
+| | whether reads are attributed | Governed Inspection |
+| | how the read surface is reached, where no interaction boundary is selected | Governed Inspection |
+| **The first snapshot** | what discharges a genesis claim, where the profile's scope includes a first snapshot | Conformance Test Specification |
+| | which principals may hold standing in the first baseline, and for which declared operations | PGC Model §11 |
+
+### 7.1 What counts as a decision
 
 **A profile need not decide every item, but it MUST decide every item that bears on a conformance
 claim it supports.** Suppose a profile supports a claim about evidence and leaves retention
 undecided. Nobody can evaluate that claim.
 
-**A decision MUST be the profile's own.** A profile does not decide an item by requiring the system
-to decide it. Suppose a profile admits "whatever vocabulary the system declares", "whatever outcomes
-its contracts declare", or "whatever namespaces it names". It has restated what the family already
-requires. It has left the item exactly where the family left it, and two systems that agree on
-nothing both satisfy it. This is the more dangerous failure, because it reads as a decision. It
-satisfies §6 in form while inverting it in substance: it hands the constraint back to the party the
-profile constrains.
+**A decision MUST be the profile's own.** A profile does not decide an item by requiring the system to
+decide it. Suppose a profile admits "whatever vocabulary the system declares", "whatever outcomes its
+contracts declare", or "whatever namespaces it names". It has restated what the family already requires.
+It has left the item exactly where the family left it, and two systems that agree on nothing both
+satisfy it. This failure is easy to miss, because it reads as a decision. It hands the constraint back
+to the party that the profile constrains.
 
 **An item is decided only if two systems that disagree on it could not both claim the profile.** If
 they could, the profile has not decided it, whatever the text says.
@@ -173,23 +189,27 @@ evaluate. That is the same failure as leaving retention undecided. Which dischar
 an obligation is a question for the evaluator and the Conformance Model. Whether a system under this
 profile can be subjected to that class at all is a question for the profile.
 
-Three of these items need emphasis, because people commonly assume them instead of deciding them:
+### 7.2 Three decisions that people overlook
 
 - **The trust root.** A profile that does not name what its checking parties accept as an axiom has
   left every attestation chain unterminated (EV-10). Each party will terminate it differently.
 - **Read surface openness.** A system whose read surface is open to everyone has decided that. A
   profile is where the decision is recorded, rather than reached by default (Governed Inspection
-  §11). **A profile decides the policy here, not the determination.** A profile MAY fix which callers
-  its systems admit to which declared read operations, up to and including all callers to all of
-  them. It MUST NOT thereby permit a read to be answered without the determination Governed
-  Inspection §11 requires. The first is the most permissive parameterization available. The second
-  is a widening disguised as a parameterization (NP-11).
+  §11). **A profile decides the policy here, not the determination.** A profile MAY fix which
+  principals hold standing for which declared read operations, up to and including every principal
+  for all of them. It MUST NOT thereby permit a read to be answered without the determination
+  Governed Inspection §11 requires. The first is the most permissive parameterization available.
+  The second is a widening disguised as a parameterization (NP-11). **A declared reach is not this
+  policy.** A profile that states how callers get to the surface has said nothing about who may
+  read it (AI-18).
 - **Reachability of what a selection leaves standing.** Selecting a facility away does not select
   away the obligations that depended on it. A profile that admits no interaction boundary still
   requires a read surface (Governed Inspection §10). Governed Inspection §2.1 obliges the profile to
-  say how that surface is reached. **Excluding a facility decides what a system has. It does not
-  decide how a party obtains what remains.** A read surface that no checking party can reach
+  say how that surface is reached. **A profile that excludes a facility decides what a system has.
+  It does not decide how a party obtains what remains.** A read surface that no checking party can reach
   discharges nothing.
+
+### 7.3 Genesis
 
 **Genesis is in scope wherever a first snapshot is.** Suppose a profile's systems are constituted
 rather than inherited. That profile supports a claim about genesis whether it says so or not. The
@@ -204,8 +224,7 @@ A **platform** is a governed composition that provides a defined governance and 
 for the workloads and domains composed into it, **under a named profile** (Conceptual Model,
 *platform*).
 
-Three consequences follow. They are relocated here from the vocabulary because they are claims about
-profiles, not definitions of a term:
+Three consequences follow:
 
 - **A platform is always constituted under a profile, and different profiles constitute different
   platforms.** Two compositions under two profiles are two platforms, however similar their contents.
@@ -218,13 +237,25 @@ profiles, not definitions of a term:
   contains one. The composition and the profile it was composed under make a platform. Neither one
   is a location (Conceptual Model, *platform*).
 
+### 8.1 What a domain leaves as it is
+
+A domain builds on its platform. It adds names of its own: workflows, record types, principal roles. It
+also adds rules, and each added rule only rules things out (SM-14).
+
+**A domain leaves every declaration of its platform as the platform wrote it** (SM-15). Construction can
+test this. It sets the domain's own names aside and looks at what remains. What remains must be a
+specification that the platform accepts, with each platform declaration unchanged.
+
+A domain may need something that only some platforms offer, such as deadlines. It then chooses among those
+platforms. It changes none of them.
+
 ## 9. Profile identity and change
 
 - **A profile MUST have an identity.** A system uses it to name the profile it claims, and a checking
   party uses it to obtain the same profile (ID-1).
-- **A change to a profile's obligations is a new profile identity.** A system that claims a profile
-  claims it as it was identified. If a profile's obligations could change under a stable identity,
-  nobody could verify any claim against it after the fact.
+- **A claim names the profile together with the snapshot that holds it.** A change to the profile's
+  obligations is then a new claim target. A checking party must obtain exactly the profile a system
+  claimed, and the snapshot's identity guarantees it.
 - **A change to a profile does not retroactively alter systems that claimed its predecessor.** They
   claimed what they claimed. Whether they satisfy the successor is a fresh question, determined
   fresh.
@@ -233,8 +264,8 @@ profiles, not definitions of a term:
 
 ## 10. Profile derivation
 
-A profile MAY be **derived** from another. It adopts the other's selections and obligations, and
-narrows further.
+<a id="term-profile-derivation"></a>**Profile derivation** makes one profile from another. A profile MAY be **derived** from another. It
+adopts the other's selections and obligations, and narrows further.
 
 - **A derived profile MUST NOT widen its base.** The narrowing rule (§3.1) applies transitively. A
   system that conforms to a derived profile conforms to its base, and to the family.
@@ -262,13 +293,13 @@ narrows further.
   incompatible meaning (§4).
 - **NP-4.** A profile MUST NOT weaken, exempt from, or relax any invariant of this family (§4).
 - **NP-5.** A profile MUST NOT introduce a facility the family has no home for (§4).
-- **NP-6.** A profile's additional obligations MUST be enforceable, and an unenforceable one MUST NOT
-  be declared as an obligation (§5).
-- **NP-7.** A profile MUST NOT be authored by a system that claims it (§6).
+- **NP-6.** A profile's additional obligations MUST be enforceable, and a profile MUST NOT declare an
+  unenforceable one as an obligation (§5).
+- **NP-7.** A system that claims a profile MUST NOT author it (§6).
 - **NP-8.** A profile MUST decide every deferred item bearing on a conformance claim it supports
   (§7).
-- **NP-9.** A profile MUST have an identity, and a change to its obligations MUST be a new identity
-  (§9).
+- **NP-9.** A profile MUST have an identity. A claim MUST name the profile together with the
+  snapshot that holds it, so a change to the profile's obligations is a new claim target (§9).
 - **NP-10.** A derived profile MUST name its base by identity and MUST NOT widen it (§10).
 - **NP-11.** A profile MUST NOT use selection, parameterization, or an additional requirement to make
   a behavior the family prohibits appear permitted (§13).

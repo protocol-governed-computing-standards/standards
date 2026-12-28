@@ -2,44 +2,49 @@
 
 ## 1. Scope
 
-This document specifies the **runtime**: the agent that performs execution. It establishes:
+The **runtime** is the agent that performs execution. Whoever builds one is tempted to make it clever.
+This document says what it may decide, and above all what it may not.
 
-- what a runtime consumes;
-- what it may decide;
-- what it must produce;
-- what it must refuse;
-- most important of all, what it may not be.
+| Question | Where to look |
+|---|---|
+| What defines a runtime? | §2, its limits |
+| What does it take in, and what must be ready first? | §3 |
+| What may it decide, and what never? | §§4–5 |
+| What must it produce? | §6 |
+| What if the declarations have no answer? | §7, refusal |
+| Can an operator stop something at once? | §7.2 |
+| Why keep it so limited? | §§8–10 |
 
-The Execution Model says what execution is. This document bounds the thing that performs it. The
-Snapshot Standard says what the runtime consumes. This document states the runtime's obligations
-toward that input. The Capability Standard covers the units the runtime dispatches. Evidence,
-Attestation & Provenance covers what it records.
+**Example (informative).** A request to accept an applicant arrives. The runtime may choose which
+processor runs it and when. It may not choose what happens to an applicant whose state the workflow
+never mentions. There it refuses. The same runtime could run a hospital's system tomorrow, unchanged.
+
+The Execution Model specifies what execution is. The Snapshot Standard specifies what the runtime
+consumes. The Component Standard specifies the units it calls. Evidence, Attestation & Provenance
+specifies what it records.
 
 **A runtime is a role, not a component.** Nothing here requires a program, a process, a service, a
 language, or a count of any of them. A realization satisfies this document by what its execution
 agency does and does not do, however that agency is organized.
 
 This document introduces the terms **governed decision** and **mechanism decision**. The Conceptual
-Model, the Semantic Model or Parts II–III defines every other term it uses.
+Model, the PGC Model or Parts II–III defines every other term it uses.
 
-Keywords MUST, SHOULD, MAY per RFC 2119.
+The keywords MUST, SHOULD and MAY follow RFC 2119.
 
 ## 2. The runtime is defined by what it may not do
 
-Most components are specified by their capabilities. A runtime is specified by its
-**incapacities**. That inversion is the point, not a matter of style.
+Most specifications say what an agent can do. This one says what a runtime **cannot** do.
 
 A runtime:
 
 - holds no domain meaning;
-- makes no governing determination;
+- decides no question of admissibility, and never decides what governs;
 - adds nothing to the representation it executes;
 - originates no governed behavior.
 
-**The exclusions set the boundary. The obligations in this document set the permitted role within
-it.** A specification that started from the runtime's capabilities would have to list them all. It
-would fail closed only by accident. Starting from the exclusions, anything that is neither excluded
-nor obliged is permitted, because it cannot matter (§4).
+**The exclusions set the boundary. The obligations in this document set the permitted role within it.**
+It permits anything it neither excludes nor obliges, because such a thing cannot matter (§4).
 
 ## 3. What a runtime consumes
 
@@ -70,11 +75,23 @@ Two consequences follow:
   unverified content, and it cannot say afterwards what it executed.
 - **Acceptance is not a load.** The runtime performs acceptance as a determination against the
   Snapshot Standard's conditions. A runtime that loads a snapshot and reports nothing has made no
-  determination anyone can check. Evidence, Attestation & Provenance owns how that determination is
-  evidenced.
+  determination anyone can check. Evidence, Attestation & Provenance owns how a runtime evidences
+  that determination.
 
 After acceptance, the runtime treats the snapshot as immutable for as long as it executes against
 it. A runtime MUST NOT modify, extend, annotate, or repair an accepted snapshot.
+
+### 3.2 Ready before the first request
+
+A snapshot declares the governed state its runs need. That state must exist in the declared form before
+any run relies on it. So a runtime establishes three things before it takes its first interaction:
+
+- the store holds each record type as the snapshot declares it (Records & Transactions §10);
+- each binding resolves to its real thing;
+- the means to record evidence and to recover from a crash work.
+
+A system with zero records can be ready. A system with one missing record type is not, and the runtime
+refuses every interaction.
 
 ## 4. What a runtime may decide
 
@@ -83,13 +100,14 @@ claimed the runtime decides nothing would be false, and someone would exploit th
 
 The line is exact:
 
-> **A decision is permitted if and only if varying it cannot vary any declared governed
+> **A runtime may make a decision if and only if varying it cannot vary any declared governed
 > consequence.**
 
-Such a decision is a **mechanism decision**. A decision that can vary a governed consequence is a
-**governed decision**, and a runtime makes none (§5).
+A <a id="term-mechanism-decision"></a>**mechanism decision** is a choice among alternatives that all leave every declared governed
+consequence the same. A <a id="term-governed-decision"></a>**governed decision** is a choice that can vary one of them, and a runtime
+makes none (§5).
 
-These decisions are permitted, because none of them can change what the snapshot determines:
+A runtime may make these decisions, because none of them can change what the snapshot determines:
 
 - when work is scheduled, and how long it takes;
 - how resources are allocated, and how much;
@@ -111,7 +129,7 @@ A runtime MUST NOT determine:
 |---|---|
 | whether something may exist or be admitted | the governance declarations, realized by construction |
 | which step follows a step | declared routing |
-| what an outcome means, or which outcome obtained | the capability's contract |
+| what an outcome means, or which outcome obtained | the component's contract |
 | whether an obligation applies to a subject | the governance closure |
 | what governed state may become | the declared transition |
 | whether to proceed where the declarations do not answer | nothing — it refuses (§7) |
@@ -142,37 +160,31 @@ something outside governance, whether or not the effect was desirable.
 
 Where the declarations do not answer, the runtime **refuses**. This is the only enforcement function
 it performs, and it performs it by declining, not by deciding. It enforces a boundary. It does not
-exercise governance. The runtime governs nothing. Refusing is how it declines to act where nothing
-governs.
+exercise governance. The runtime governs nothing. Where nothing governs, it declines to act by
+refusing.
 
 Refusal does not originate behavior. It is the **enforcement of the declarations' boundary**. Where
 the declarations answer, the runtime realizes. Where they do not, it refuses. In neither case does
 it choose an outcome.
 
-### 7.1 Evaluating a sealed obligation is not making a determination
-
-Two statements in this document might seem to conflict. §2 says a runtime *makes no governing
-determination*. The list below says a runtime refuses on *an obligation, applicable and evaluated,
-that is not satisfied*. They are consistent, and this section says why, so the reader need not work
-it out.
+### 7.1 The runtime applies rules. It never chooses them
 
 **Two acts are distinct, and only the second belongs to the runtime:**
 
 | | The act | When | By what |
 |---|---|---|---|
-| **determination** | establishing *what governs* — which closure applies, under what authority, composing how | before sealing, at construction | governance (Governance Closure & Authority §10.1) |
-| **application** | evaluating a sealed assertion against the sealed declarations, and refusing where it is unsatisfied | at execution | the runtime |
+| **establishing what governs** | deciding which closure applies, under what authority, composing how | before sealing, at construction | governance (Governance Closure & Authority §10.1) |
+| **applying it** | evaluating a sealed assertion against the sealed declarations, and refusing where it is unsatisfied | at execution | the runtime |
 
 A runtime evaluates. **It does not decide what it evaluates, or what follows if the answer is no.**
-Both were settled and sealed before it ran. Evaluating an already-determined obligation originates
-nothing. Run it twice against the same sealed representation and the same governed state, and it
-yields the same answer. Nothing about the answer is the runtime's to supply.
+Construction settled and sealed both before it ran. An evaluation of an already-determined
+obligation originates nothing. Run it twice against the same sealed representation and the same
+governed state, and it yields the same answer. The runtime supplies no part of that answer.
 
-The distinction is checkable, not rhetorical. **A runtime that could have refused differently has
-made a determination**, whatever it is called. It could have done so by consulting anything not in
-the snapshot, by resolving an ambiguity the declarations left, or by selecting among applicable
-obligations. It then broke SN-10 and RT-6. A runtime that could only have refused as it did has
-applied an obligation.
+A party can check the distinction. **A runtime that could have refused differently has decided what
+governs.** It could have done so by consulting anything not in the snapshot, by resolving an ambiguity
+the declarations left, or by selecting among applicable obligations. It then broke SN-10 and RT-6. A
+runtime that could only have refused as it did has applied an obligation.
 
 A runtime MUST refuse, and MUST NOT improvise, default, degrade, retry, or continue, on:
 
@@ -186,6 +198,31 @@ A runtime MUST refuse, and MUST NOT improvise, default, degrade, retry, or conti
 **A runtime with a recovery path nobody declared has a second, undeclared runtime inside it.** That
 second runtime governs the cases that matter most.
 
+### 7.2 An operator's stop
+
+Sometimes a workflow or a component must stop at once, before a new release can arrive. A system may let
+an operator stop it. The system declares the stop as an operation, with the role that may use it. So a
+stop is a governed input, and it acts at the next start and the next commit.
+
+- **A stop only narrows.** It starts nothing, permits nothing and replaces nothing.
+- **It loses nothing.** A request to a stopped workflow fails and may be tried again. Its deliveries wait.
+- **It leaves evidence:** who stopped what, when and why.
+- **It ends.** When the operator lifts the stop, the snapshot applies again as before.
+
+Other permissions end in their own ways:
+
+| What ends | Takes effect |
+|---|---|
+| The proof of who a principal is | at once |
+| A role holding | at the next start (Governance Closure & Authority §3.8) |
+| A consent | at the next start or commit, and within the age limit of each local copy |
+| A grant or a binding | when a new snapshot takes over |
+
+### 7.3 What the runtime tells a caller
+
+**The runtime tells a caller only what a restart cannot take back.** "Accepted for processing" means
+that the request will survive a crash. "Done" means that the changes, the outcome and the event will.
+
 ## 8. Deliberate incapability
 
 A runtime's ignorance is a **property**, not a limitation to engineer around.
@@ -197,7 +234,7 @@ examinable, and it is small enough to reason about.
 It is also a security property, and the strongest one available here: **anything a runtime cannot
 use as a source of governed behavior cannot become an authority path through it.** A runtime with no
 routing logic of its own cannot be manipulated into an alternate route. A runtime with no
-interpretation path for unstructured input cannot be injected through it into behavior. Nobody added
+interpretation path for unstructured input gives nobody a way to inject behavior through it. Nobody added
 these as defenses. They are authority paths that nobody ever built (AI-1, and Architectural
 Invariants §9, *security by construction*).
 
@@ -206,7 +243,7 @@ suffers the ordinary failures of any built thing: resource exhaustion, memory fa
 it is free of is an attacker reaching *behavioral authority* through it, because no path exists by
 which behavior enters.
 
-Every capability given back to a runtime returns surface to an attacker and authority to the engine.
+Every power given back to a runtime returns surface to an attacker and authority to the engine.
 That includes every convenience, every helpful default and every "just in case" fallback.
 
 ## 9. Carrying nothing forward
@@ -246,7 +283,7 @@ executes it is replaceable. The governed system outlives any particular agent th
   Examples are a storage engine, a hardware adapter and a transport binding.
 - **Not a policy point.** Governance is in the snapshot. A runtime that carries policy carries
   governance nobody declared and no closure supplied.
-- **Not a place for correctness.** Whether a capability computes the right answer is not the
+- **Not a place for correctness.** Whether a component computes the right answer is not the
   runtime's question, and cannot be. The runtime dispatches against contracts and knows nothing
   beneath them.
 
@@ -254,18 +291,18 @@ executes it is replaceable. The governed system outlives any particular agent th
 
 - **The internal organization of the agent.** Components, processes, threading, memory and
   concurrency mechanism are unconstrained.
-- **The capability interface.** The Capability Standard owns what a contract is, and how a
-  capability is bound and invoked.
+- **The component interface.** The Component Standard owns what a contract is, and how a
+  component is bound and invoked.
 - **The evidence format.** Evidence, Attestation & Provenance owns what evidence must establish.
 - **The interaction boundary.** The Governed Interaction Boundary owns how an interaction reaches the
   runtime in canonical form.
-- **Performance.** Nothing here constrains speed, throughput or resource use. Nothing here may be
-  traded away to obtain them.
+- **Performance.** Nothing here constrains speed, throughput or resource use. A realization may
+  trade none of this document away to obtain them.
 
 ## 13. Normative invariants
 
-- **RT-1.** A runtime MUST originate no governed behavior, hold no domain meaning, make no governing
-  determination, and add nothing to the representation it executes (§2).
+- **RT-1.** A runtime MUST originate no governed behavior, hold no domain meaning, decide no question of
+  admissibility, and add nothing to the representation it executes (§2).
 - **RT-2.** A runtime MUST consume only an accepted snapshot, an interaction, and declared governed
   state (§3).
 - **RT-3.** A runtime MUST establish every acceptance condition before executing against a snapshot,
@@ -288,6 +325,10 @@ executes it is replaceable. The governed system outlives any particular agent th
   (§10).
 - **RT-13.** A runtime MUST NOT establish what governs a subject. It MUST evaluate obligations
   already determined and sealed, and MUST refuse rather than resolve what they leave open (§7.1).
+- **RT-14.** A runtime MUST refuse every interaction until its governed state, its bindings and its
+  means of evidence and recovery are as the snapshot declares (§3.2).
+- **RT-15.** An operator's stop MUST only narrow what a system does, and MUST leave evidence (§7.2).
+- **RT-16.** A runtime MUST report to a caller only what survives a restart (§7.3).
 
 ## 14. Conformance
 
@@ -311,4 +352,4 @@ A runtime conforms when all of the following hold:
 Neither property is visible from one runtime's behavior on one snapshot. That is exactly where a
 runtime that has quietly gained authority looks most correct.
 
-The Conformance Test Specification owns how these properties are required and evaluated.
+The Conformance Test Specification sets out how to test these properties.

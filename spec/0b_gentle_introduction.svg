@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 850" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
+<title id="t">PGC at a glance: from declared meaning to governed behavior</title>
+<desc id="d">People write declarations of policy, behavior and binding. Construction judges them under a profile chosen from outside the system, and seals a snapshot. After the seal, a request reaches the runtime, which applies the snapshot. The request is done or refused, and evidence records every decision. Inspection reads the evidence and starts nothing. A change begins again from the declarations and leads to a new snapshot.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#24655d"/></marker></defs>
+<rect width="900" height="850" fill="#f7faf9"/>
+<rect x="30" y="30" width="840" height="315" rx="18" fill="#e3edea"/><rect x="30" y="475" width="840" height="345" rx="18" fill="#fbf0cd"/>
+<text x="54" y="62" font-size="14" font-weight="700" letter-spacing="0.6" fill="#46615c">BEFORE THE SEAL: PEOPLE SETTLE WHAT MAY HAPPEN</text>
+<text x="54" y="507" font-size="14" font-weight="700" letter-spacing="0.6" fill="#6b5514">AFTER THE SEAL: THE RUNTIME APPLIES IT</text>
+<rect x="140" y="85" width="400" height="84" rx="12" fill="#ffffff" stroke="#9dbab3" stroke-width="2"/>
+<text x="340.0" y="123.0" text-anchor="middle" font-size="20" font-weight="700" fill="#173b37">Declarations</text>
+<text x="340.0" y="147.0" text-anchor="middle" font-size="15" fill="#173b37">policy · behavior · binding</text>
+<rect x="620" y="220" width="220" height="90" rx="12" fill="#ffffff" stroke="#9dbab3" stroke-width="2"/>
+<text x="730.0" y="250.0" text-anchor="middle" font-size="20" font-weight="700" fill="#173b37">Profile</text>
+<text x="730.0" y="274.0" text-anchor="middle" font-size="15" fill="#173b37">chosen from outside</text>
+<text x="730.0" y="295.0" text-anchor="middle" font-size="15" fill="#173b37">the system</text>
+<rect x="140" y="220" width="400" height="90" rx="12" fill="#ffffff" stroke="#9dbab3" stroke-width="2"/>
+<text x="340.0" y="250.0" text-anchor="middle" font-size="20" font-weight="700" fill="#173b37">Construction</text>
+<text x="340.0" y="274.0" text-anchor="middle" font-size="15" fill="#173b37">judges, and never fills a gap</text>
+<text x="340.0" y="295.0" text-anchor="middle" font-size="15" fill="#173b37">with a guess</text>
+<rect x="140" y="375" width="400" height="70" rx="12" fill="#173b37" stroke="#173b37" stroke-width="2"/>
+<text x="340.0" y="406.0" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">Snapshot</text>
+<text x="340.0" y="430.0" text-anchor="middle" font-size="15" fill="#ffffff">sealed, and named by its content</text>
+<rect x="54" y="560" width="180" height="90" rx="12" fill="#ffffff" stroke="#9dbab3" stroke-width="2"/>
+<text x="144.0" y="590.0" text-anchor="middle" font-size="20" font-weight="700" fill="#173b37">A request</text>
+<text x="144.0" y="614.0" text-anchor="middle" font-size="15" fill="#173b37">a person, an event</text>
+<text x="144.0" y="635.0" text-anchor="middle" font-size="15" fill="#173b37">or the clock</text>
+<rect x="300" y="560" width="240" height="90" rx="12" fill="#ffffff" stroke="#9dbab3" stroke-width="2"/>
+<text x="420.0" y="590.0" text-anchor="middle" font-size="20" font-weight="700" fill="#173b37">Runtime</text>
+<text x="420.0" y="614.0" text-anchor="middle" font-size="15" fill="#173b37">checks who, whether,</text>
+<text x="420.0" y="635.0" text-anchor="middle" font-size="15" fill="#173b37">and every rule</text>
+<rect x="620" y="535" width="220" height="60" rx="12" fill="#ffffff" stroke="#9dbab3" stroke-width="2"/>
+<text x="730.0" y="561.0" text-anchor="middle" font-size="20" font-weight="700" fill="#173b37">Done</text>
+<text x="730.0" y="585.0" text-anchor="middle" font-size="15" fill="#173b37">the whole change commits</text>
+<rect x="620" y="615" width="220" height="60" rx="12" fill="#ffffff" stroke="#9dbab3" stroke-width="2"/>
+<text x="730.0" y="641.0" text-anchor="middle" font-size="20" font-weight="700" fill="#173b37">Refused</text>
+<text x="730.0" y="665.0" text-anchor="middle" font-size="15" fill="#173b37">and it says why</text>
+<rect x="300" y="725" width="240" height="70" rx="12" fill="#ffffff" stroke="#9dbab3" stroke-width="2"/>
+<text x="420.0" y="756.0" text-anchor="middle" font-size="20" font-weight="700" fill="#173b37">Evidence</text>
+<text x="420.0" y="780.0" text-anchor="middle" font-size="15" fill="#173b37">of every decision</text>
+<rect x="620" y="725" width="220" height="70" rx="12" fill="#ffffff" stroke="#9dbab3" stroke-width="2"/>
+<text x="730.0" y="756.0" text-anchor="middle" font-size="20" font-weight="700" fill="#173b37">Inspection</text>
+<text x="730.0" y="780.0" text-anchor="middle" font-size="15" fill="#173b37">asks, and starts nothing</text>
+<path d="M340 169V214" fill="none" stroke="#24655d" stroke-width="3" marker-end="url(#a)"/>
+<path d="M620 265H547" fill="none" stroke="#24655d" stroke-width="3" marker-end="url(#a)"/>
+<path d="M340 310V369" fill="none" stroke="#24655d" stroke-width="3" marker-end="url(#a)"/>
+<path d="M420 445V554" fill="none" stroke="#24655d" stroke-width="3" marker-end="url(#a)"/>
+<path d="M234 605H293" fill="none" stroke="#24655d" stroke-width="3" marker-end="url(#a)"/>
+<path d="M540 590L613 567" fill="none" stroke="#24655d" stroke-width="3" marker-end="url(#a)"/>
+<path d="M540 620L613 643" fill="none" stroke="#24655d" stroke-width="3" marker-end="url(#a)"/>
+<path d="M420 650V719" fill="none" stroke="#24655d" stroke-width="3" marker-end="url(#a)"/>
+<path d="M620 760H547" fill="none" stroke="#24655d" stroke-width="3" marker-end="url(#a)"/>
+<path d="M140 410H88V127H133" fill="none" stroke="#24655d" stroke-width="3" marker-end="url(#a)" stroke-dasharray="7 6"/>
+<text transform="translate(76 268) rotate(-90)" text-anchor="middle" font-size="14" fill="#46615c">a change starts here again</text>
+</svg>

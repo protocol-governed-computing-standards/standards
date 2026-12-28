@@ -2,36 +2,49 @@
 
 ## 1. Scope
 
-This document specifies the **demonstrations** that establish a conformance claim. It covers:
+A claim says that a subject conforms. A **demonstration** shows it, one obligation at a time. This document
+specifies what a demonstration must state, what makes it good enough, and what its result does and does not
+settle.
 
-- what a demonstration must state;
-- what makes a demonstration adequate;
-- what a result does and does not establish.
+| Question | Where to look |
+|---|---|
+| What must a demonstration say? | §2 |
+| Is it enough to show that things work? | §3, no: show refusals and absences too |
+| How do I know that my test is any good? | §4, show that it can fail |
+| How do I demonstrate each class? | §5 |
+| How do I test overlaps, crashes and repeats? | §5.1 |
+| What material does a test need? | §6, fixtures |
+| How much is enough? | §7 |
+| What about the first snapshot? | §9 |
+| What does a pass tell me? | §10 |
 
-This document closes Part VII. The Conformance Model specifies what a claim is, and which discharge
-class establishes which kind of obligation. This document specifies what a demonstration of that
-discharge must look like.
+**Example (informative).** The rule says that only a reviewer may accept an applicant. The tester takes
+three steps:
 
-**This document specifies no framework, no harness, no language and no test suite.** It requires what
-must be shown, and leaves open how it is shown. A demonstration may be an execution, an analysis, a
-comparison, a re-derivation, or an inspection performed by a person.
+1. A reviewer accepts an applicant, and it works. That shows half.
+2. Somebody who is no reviewer sends the same request. The system must refuse, change nothing and record
+   why.
+3. The tester removes the rule from a copy of the system and sends that request again. Now it goes through,
+   and the test reports a failure.
 
-**It also specifies no tests for any particular realization.** A demonstration must name the
-obligation it discharges. One that cannot is not a conformance demonstration. It is a test of an
-implementation, and this document is not about implementations.
+The third step shows that the test is able to fail. Only then does its earlier pass mean something.
+
+**This document specifies no framework, no harness, no language and no test suite.** A demonstration may be
+an execution, an analysis, a comparison, a re-derivation, or an inspection performed by a person.
+
+**It also specifies no tests for any particular realization.** A demonstration must name the obligation it
+discharges. One that cannot is a test of an implementation, and no conformance demonstration.
 
 This document introduces the terms **demonstration**, **fixture**, **negative demonstration**, and
 **demonstration coverage**.
 
-Keywords MUST, SHOULD, MAY per RFC 2119.
+The keywords MUST, SHOULD and MAY follow RFC 2119.
 
 ## 2. What a demonstration is
 
-A **demonstration** discharges one obligation for one subject. *Discharge* is the Conformance Model's
-term. It covers positive obligations, prohibitions and refusals alike (Conformance Model §4).
-
-A demonstration addresses a single obligation for a single subject. It establishes nothing beyond
-them (§10).
+A <a id="term-demonstration"></a>**demonstration** discharges one obligation for one subject. *Discharge* is the Conformance Model's
+term. It covers positive obligations, prohibitions and refusals alike (Conformance Model §4). It
+establishes nothing beyond that obligation and that subject (§10).
 
 Every demonstration MUST state:
 
@@ -44,8 +57,8 @@ Every demonstration MUST state:
 | **what constitutes failure** | the condition establishing it does not |
 
 **A demonstration that states no obligation demonstrates nothing about conformance.** It may be a
-perfectly good test of something. It is not part of a conformance claim. Including it inflates the
-claim without strengthening it.
+perfectly good test of something. It is not part of a conformance claim. A claim that includes it grows
+larger without growing stronger.
 
 ### 2.1 A demonstration is not necessarily an execution
 
@@ -56,6 +69,9 @@ analysis. A demonstration that two runtimes agree is a comparison of two results
 report success over exactly the obligations that matter most.
 
 ## 3. Positive and negative demonstrations
+
+A <a id="term-negative-demonstration"></a>**negative demonstration** shows that a subject upholds a prohibition. Either the subject refuses
+the forbidden thing, or the forbidden thing does not exist.
 
 | | Shows | Required for |
 |---|---|---|
@@ -77,7 +93,8 @@ something once. The demonstration MUST present a subject the obligation refuses,
 - **the refusal occurred**: the act did not proceed;
 - **nothing partly proceeded** (EN-10, GC-6);
 - **the grounds were established**: what was proposed, what refused it, and under what closure and
-  authority (EN-8);
+  authority. For a closure failure, the grounds are the missing prerequisite and the basis for finding it
+  missing (EN-8);
 - **the cause was distinguished**: rule refusal or closure failure (EN-9).
 
 A refusal demonstration that checks only that something failed has established an error, not a
@@ -114,9 +131,8 @@ to find the forbidden thing when the forbidden thing is present, against a fixtu
 
 **A test suite is not evidence that its tests can fail.**
 
-This is the rule the family applies to rules (Enforcement & Refusal §4.2) and to transformation rule
-sets (Governed Transformation §5.1), applied to demonstrations themselves. It is where conformance
-regimes most reliably become ceremony.
+The family applies the same rule to rules (Enforcement & Refusal §4.2) and to transformation rule sets
+(Governed Transformation §5.1).
 
 - **Every demonstration MUST be shown capable of failing.** Exhibit a subject or condition under which
   it does not establish the obligation:
@@ -146,10 +162,22 @@ subject is malformed, absent, or unreadable, and MUST NOT report success (IN-9).
 
 Exercise the subject, and compare its behavior against the obligation.
 
-- The subject MUST be exercised in a state where the obligation applies. A demonstration that
+- The evaluator MUST exercise the subject in a state where the obligation applies. A demonstration that
   exercises a path the obligation does not govern establishes nothing about the obligation.
-- **Both branches MUST be exercised** where an obligation has two: the case that proceeds and the case
-  that refuses.
+- **The evaluator MUST exercise both branches** where an obligation has two: the case that proceeds and
+  the case that refuses.
+
+**Quiet runs show little.** Many obligations apply only when something goes wrong or overlaps. So the
+evaluator makes trouble on purpose. This table is informative.
+
+| Trouble | What must still hold |
+|---|---|
+| two runs change one record at the same time | the result fits some order of single runs (RC-5) |
+| the system crashes between commit and answer | the change is there, and a repeat gives the first outcome (RC-4, RC-7) |
+| an outside system never answers | the change stays accounted for (RC-8, RC-9) |
+| one event arrives twice, or late | it takes effect at most once at each path, and in commit order for its record (IA-8, IA-9) |
+| two events of one join arrive together, and the first commit makes the guard false | one run commits the change (RC-5) |
+| somebody takes one of a crossing's three declarations away | the crossing stops (CO-7, CO-8) |
 
 ### 5.2 Structural
 
@@ -158,8 +186,8 @@ Examine the subject for the absence of a path, without running it.
 - The demonstration MUST state **what path it sought** and **over what** its search was total. A
   structural demonstration that examined part of a subject has established the property over that
   part only, and MUST say so.
-- **Transitive reach MUST be followed** where the obligation is transitive (CP-7). A search that stops
-  at first-level references establishes a first-level property.
+- **The evaluator MUST follow transitive reach** where the obligation is transitive (CP-7). A search
+  that stops at first-level references establishes a first-level property.
 - Where totality cannot be established, the demonstration **fails**. It does not report the property
   as holding over what it managed to examine.
 
@@ -173,8 +201,9 @@ Vary what must not matter, and compare governed consequences.
 - **The variants MUST be genuinely independent.** Two runtimes that share the component under test,
   two protocols that share an adapter, or two environments that differ only in name establish
   nothing. The substitution did not substitute.
-- Observational differences that are not governed consequences MUST be excluded from the comparison
-  by the declared determinative/observational split (EV-5), not by ad-hoc filtering.
+- The evaluator MUST exclude from the comparison each observational difference that is not a
+  governed consequence. It uses the declared determinative/observational split (EV-5), not ad-hoc
+  filtering.
 
 ### 5.4 Derivational
 
@@ -185,29 +214,48 @@ Re-derive from what was supplied, and compare with what was recorded.
 - Where the re-derivation and the record differ, **the difference is the finding**. The demonstration
   MUST NOT reconcile them.
 
+### 5.5 With a checked proof
+
+A checked proof supports a discharge where no set of runs could (Conformance Model §7.6). The demonstration
+has two halves:
+
+- **The argument.** The evaluator runs the checker on the proof, and the checker accepts it.
+- **The premises.** The evaluator establishes each premise for this subject, with the class that fits it.
+
+A proof with an unexamined premise is a demonstration of something else: a model that may differ from the
+system.
+
+**Such a demonstration must be able to fail too** (§4). Present an invalid argument, and the checker must
+reject it. Leave a premise unestablished, and the evaluator must reject the proof as support for that subject
+(CF-16), even where the checker accepts the argument.
+
+Taking a premise away may let a search find a history that breaks the claim. A bounded search that finds none
+shows only that none exists within its bounds.
+
 ## 6. Fixtures
 
-A **fixture** is material a demonstration is performed against.
+A <a id="term-fixture"></a>**fixture** is the material on which a demonstration is performed, such as a prepared input.
 
-- **A fixture MUST be declared and identified**, and MUST be part of what a claim supplies. A
+- **The claimant MUST declare and identify each fixture**, and MUST supply it with the claim. A
   demonstration against material the evaluator cannot obtain is not a demonstration to that
   evaluator.
 - **A negative demonstration needs a fixture that violates the obligation.** A fixture set of only
   well-formed material cannot exhibit a refusal. A claim whose fixtures are all valid has no negative
   demonstrations, however many it lists.
-- **A fixture MUST NOT be repaired to make a demonstration pass.** Suppose a demonstration fails
-  against a fixture believed correct. Then either the fixture or the subject is wrong, and the work is
-  to determine which. Adjusting the fixture until the result turns green destroys the finding.
+- **A claimant or evaluator MUST NOT repair a fixture to make a demonstration pass.** Suppose a
+  demonstration fails against a fixture believed correct. Then either the fixture or the subject is
+  wrong, and the work is to determine which. Adjusting the fixture until the result turns green destroys
+  the finding.
 - Fixtures are versioned with the claim. A demonstration result stands against the fixtures that
   produced it.
 
 ## 7. Coverage
 
-**Demonstration coverage** is the relation between the obligations binding a subject and the
+<a id="term-demonstration-coverage"></a>**Demonstration coverage** is the relation between the obligations binding a subject and the
 demonstrations that establish them.
 
 - **Every obligation binding a claimed subject MUST have at least one demonstration.**
-- **An obligation with no demonstration MUST be reported** as part of the claim, not omitted. A claim
+- **The claim MUST report each obligation that has no demonstration**, and never omit it. A claim
   that silently covers some obligations looks the same as one that covers all of them.
 - **Coverage counts obligations, not demonstrations.** Ten demonstrations of one obligation cover one
   obligation.
@@ -227,31 +275,38 @@ claim with three structural demonstrations that could each have failed.
 ## 8. Demonstrations for a system instance
 
 A system instance claim is discharged by discharging every applicable subject class (CF-3). Its
-demonstrations are those of the applicable subjects, plus one class that exists only over the whole:
+demonstrations are those of the applicable subjects, plus those that exist only over the whole:
 
-- **composition obligations** (GC-11): rules that quantify over the whole, agreement among copies of
-  one identity, and composite identity. No part can demonstrate these. A claim that assembles
-  part-level results has not addressed them.
+- **composition obligations** (GC-11): rules that quantify over the whole, agreement among copies of one
+  identity, and composite identity. No part can demonstrate these. A claim that assembles part-level
+  results has not addressed them;
+- **obligations between members** (Composition & Federation §13): crossings, duties, and the exit of a
+  member.
 
 ## 9. Genesis demonstrations
 
-The first transformation and the first snapshot are governed like any other, and MUST be demonstrated
-like any other (TR-15a, SN-13).
+The first transformation and the first snapshot are governed like any other, and a claim MUST demonstrate
+them like any other (TR-15a, SN-13).
 
-Two demonstrations are specific to genesis:
+Three demonstrations are specific to genesis:
 
 - **that the claimed profile was not authored by what claims it** (NP-7, SN-7). This is a structural
   demonstration about authorship, not a check that a profile was named;
 - **that the first baseline satisfies both conditions**: consistency with its own declared governance,
-  and satisfaction of the claimed profile (Semantic Model §11). A demonstration that establishes only
-  the first has shown self-consistency, and every vacuous genesis also satisfies that.
+  and satisfaction of the claimed profile (PGC Model §11). A demonstration that establishes only
+  the first has shown self-consistency, and every vacuous genesis also satisfies that;
+- **that the first baseline refuses a principal without standing**, at each kind of operation it
+  declares, read operations included (SM-13, AI-18). This is a negative demonstration. Its fixture
+  is a proposal from a principal that no governing element entitles. The first baseline has no
+  domain, so the claimed profile and the platform's own governance are the only sources of standing
+  it can draw on.
 
-**A profile whose systems are constituted rather than inherited is the subject of both.** At genesis,
-the claimed profile is the only constraint on the proposal (Normative Platform Profile §1, SM-11). So a
-profile that supports a claim about a system it constitutes supports a claim about genesis, whether it
-names one or not. Normative Platform Profile §7 requires it to decide what discharges that claim.
-**Such a profile decides what its fixtures are**: which proposal, which authorship record and which
-baseline. It does not decide which discharge class applies. The text above settles that, and it is
+**A profile whose systems are constituted rather than inherited is the subject of all three.** At
+genesis, the claimed profile is the only constraint on the proposal (Normative Platform Profile §1,
+SM-11). So a profile that supports a claim about a system it constitutes supports a claim about genesis,
+whether it names one or not. Normative Platform Profile §7 requires it to decide what discharges that
+claim. **Such a profile decides what its fixtures are**: which proposal, which authorship record and
+which baseline. It does not decide which discharge class applies. The text above settles that, and it is
 the evaluator's question (CF-8).
 
 ## 10. What a result establishes
@@ -262,7 +317,7 @@ the evaluator's question (CF-8).
 - **A failing demonstration establishes a finding.** It is not a flaky result to re-run until it
   passes. A demonstration that passes on repetition after failing has established that something
   varies, and that is itself a finding (GC-10).
-- **An unrun demonstration establishes nothing**, and MUST NOT be reported as anything other than
+- **An unrun demonstration establishes nothing**, and a report MUST NOT present it as anything but
   unrun.
 
 ## 11. What this document does not specify
@@ -290,22 +345,26 @@ the evaluator's question (CF-8).
   was varied and held constant (§5.3).
 - **CD-8.** A derivational demonstration MUST re-derive from supplied material and MUST NOT consult
   the producing system (§5.4).
-- **CD-9.** A fixture MUST be declared, identified, and supplied with the claim (§6).
+- **CD-9.** The claimant MUST declare, identify and supply each fixture with the claim (§6).
 - **CD-10.** A negative demonstration MUST use a fixture that violates the obligation (§6).
-- **CD-11.** A fixture MUST NOT be adjusted to make a demonstration pass (§6).
-- **CD-12.** Every obligation binding a claimed subject MUST have a demonstration, and any obligation
-  without one MUST be reported (§7).
-- **CD-13.** A system instance claim MUST include demonstrations of composition obligations, which
-  MUST NOT be assembled from part-level results (§8).
+- **CD-11.** A claimant or evaluator MUST NOT adjust a fixture to make a demonstration pass (§6).
+- **CD-12.** Every obligation binding a claimed subject MUST have a demonstration, and the claim MUST
+  report any obligation without one (§7).
+- **CD-13.** A system instance claim MUST include demonstrations of composition obligations. The
+  claim MUST NOT assemble them from part-level results (§8).
 - **CD-14.** A genesis claim MUST demonstrate that the claimed profile was not authored by what
   claims it (§9).
-- **CD-15.** A failing demonstration MUST be reported as a finding, and MUST NOT be discharged by
-  repetition (§10).
-- **CD-16.** A demonstration MUST NOT be reported as establishing anything broader than its stated
-  subject, obligation, fixtures, and discharge class (§10).
-- **CD-17.** An obligation forbidding a structural possibility MUST be discharged by an absence
-  demonstration over a stated and totally searched space, and MUST NOT be discharged by a refusal or
-  by observation (§3.2).
+- **CD-15.** An evaluator MUST report a failing demonstration as a finding, and MUST NOT discharge
+  it by repetition (§10).
+- **CD-16.** A report MUST NOT present a demonstration as establishing anything broader than its
+  stated subject, obligation, fixtures, and discharge class (§10).
+- **CD-17.** An evaluator MUST discharge an obligation that forbids a structural possibility by an
+  absence demonstration over a stated and totally searched space. It MUST NOT discharge it by a
+  refusal or by observation (§3.2).
+- **CD-18.** A genesis claim MUST demonstrate that the first baseline refuses a principal without
+  standing, at each kind of operation it declares (§9).
+- **CD-19.** A demonstration that rests on a checked proof MUST show that the checker accepts the proof, and
+  that each premise holds for the subject (§5.5).
 
 ## 13. Conformance
 
@@ -325,5 +384,3 @@ A demonstration set conforms when all of the following hold:
 that has never failed, over a system that has never been wrong, examined by demonstrations none of
 which has been shown able to reject anything. That is not evidence of conformance. It is evidence that
 nothing has been checked. From outside, it looks exactly like the case where everything is correct.
-
-That resemblance is the whole reason this document requires what it requires.

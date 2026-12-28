@@ -13,6 +13,912 @@ carries its `supersedes`.
 
 ---
 
+## `v2` supersedes `v1`
+
+**Predecessor:** `v1`.
+
+**`v2` is declared, and `VERSION` reads `v2`.** A claim may now name `v2`.
+
+**In sum.** One hundred and eight obligations are added: CF-15 to CF-17, CD-19, DP-12 to DP-15, IB-17, IB-18, IN-17, TR-26, SU-14, RC-1 to RC-12, IA-1 to IA-13, CO-1 to CO-15, GO-13, GO-14, MB-16 to MB-19, KV-11, CA-14 to
+CA-18, EN-15 to EN-17, SN-15, SN-16, RT-14 to RT-16, CP-14, CP-15,
+EV-20 to EV-24, ID-16, SU-13, EX-19 to EX-24, IB-16, SM-13 to
+SM-21, AI-18 to AI-25, CA-13 and CD-18. Twenty obligations change: ID-15, SN-4, GC-2, EN-8, EX-11, RT-1, CP-10, ID-5, KV-8, SU-11, NP-9, CA-1, EV-1,
+SM-3, SM-12, AI-7, AI-14, AI-16, AI-21 and AI-22. SM-8 widens through `1b` §13, and its text is unchanged. The envelope loses one element, `version`. Two
+definitions in `1a` are corrected, and two terms are added: *principal* and *standing*. Change 33 restates the definitions of the reserved words. Change 34 says when two parts provide the same capability. Change 35 defines *correct implementation*. Change 36 reconciles the
+chapters for the release. A claim
+discharged against `v1` keeps standing against `v1` (SU-10, `0z` §5.1).
+
+**Occasioned by** the reference realization RI-2. Its evidence is in
+`doc/PROPOSED_STANDARD_REVISION.md` of RI-2's repository `pgc-ri2-transformation`, at the tag `instance-9`.
+Under `v1` every artifact carries a version. A change of meaning must
+then be a new identity, and every artifact that names it must change too, though its own meaning
+stays the same. The snapshot already fixes each artifact's meaning: it is immutable, and its identity
+covers every constituent (SN-1, SN-2). So `v2` versions snapshots, not artifacts.
+
+### Change 1 — an artifact keeps its identity when its meaning changes
+
+**Documents:** `1a` (*artifact*, *version*); `3b` §3; `4c` §2.4 and §9 (ID-5 revised); `4e` §7 and
+§11 (SU-11 revised).
+
+**What changes.**
+
+- **`1a` redefines *version*** as a declared identifier of a snapshot's content. An artifact keeps
+  its identity, and the snapshot that holds it fixes its meaning.
+- **`1a` *artifact*** reads: governed, superseded and referenced one artifact at a time, and versioned
+  one snapshot at a time.
+- **`4c` §2.4 becomes "Identity and snapshot".** Within one snapshot an identity names one semantic
+  object. Two snapshots may hold different semantic objects under one identity, and their canonical
+  forms tell them apart.
+- **ID-5** now requires a change of declared semantics to arrive in a new snapshot that names the
+  snapshot it replaces.
+- **SU-11** now forbids an amendment to change declared semantics within one snapshot.
+- **`4e` §7 keeps both acts.** A designer still supersedes one identity with another when the old
+  name must go. SU-1 to SU-10 still govern that.
+- **`3b` §3** no longer calls two snapshots "two versions of one artifact".
+
+**What it invalidates.** Nothing a `v1` realization did becomes wrong in itself. A realization may
+still give a changed artifact a new identity. `v2` stops requiring it.
+
+### Change 2 — the envelope carries no version
+
+**Documents:** `2c` §6 (the envelope table) and §9 (the kind contract outline).
+
+**What changes.** The envelope carries identity, classification and the governance assertion. The
+`version` row leaves the table. The envelope stays closed (MB-5), so a realization refuses an
+envelope that still carries `version`.
+
+**What it invalidates.** Every artifact that declares `version` must drop it before a `v2` claim.
+
+### Change 3 — a change of meaning is read from canonical forms
+
+**Documents:** `2d` §8 and §10 (KV-8 revised).
+
+**What changes.** KV-8 now requires a realization to determine whether an artifact's semantics
+changed by comparing its canonical forms in the two snapshots. A representation change leaves the
+canonical form, and so the semantics, unchanged.
+
+**What it invalidates.** Nothing. A realization that never raised a version without a change of
+meaning already meets the new KV-8.
+
+### Change 4 — a reference from outside a snapshot names the snapshot
+
+**Documents:** `4c` §6 and §9 (**ID-16** added); `6a` §9 and §12 (NP-9 revised); `0z` §2 (the Identity
+range becomes ID-1 … ID-16).
+
+**What changes.** ID-16 requires a reference from outside a snapshot to name the snapshot that holds
+the artifact, together with its identity. NP-9 requires a claim to name the profile together with
+the snapshot that holds it.
+
+**What it invalidates.** A record or claim that names an artifact or profile without its snapshot
+does not conform to `v2`.
+
+### Change 5 — each snapshot names the snapshot it replaces
+
+**Documents:** `4e` §3, §9 and §11 (**SU-13** added); `0z` §2 (the Supersession range becomes SU-1 …
+SU-13).
+
+**What changes.** SU-13 requires a snapshot that replaces another to name it, on the successor. The
+artifacts whose canonical forms differ between the two follow from the two snapshots, never from a
+hand-written list.
+
+**What it invalidates.** A realization that seals a later snapshot with no named predecessor does not
+conform to `v2`.
+
+### Change 6 — two definitions in `1a` agree with the rules
+
+**Documents:** `1a` §4 (*Protocol-Governed Computing*) and §7 (*construction*).
+
+**Occasioned by** Change 1 and by `4a` §5.1. The definition of PGC called declarations
+"versioned", though only snapshots carry versions now. The definition of construction said it
+"discovers", though GC-4 forbids anything to enter construction by discovery.
+
+**What changes.**
+
+- ***PGC*** reads: "explicit, machine-consumable declarations, sealed into versioned snapshots".
+- ***Construction*** "admits, resolves, validates, constructs, projects, verifies and attests".
+
+**What it invalidates.** Nothing. Both definitions now say what the rules already required.
+
+### Change 7 — a store declares its entities and their relations
+
+**Documents:** `3a` §6.3 (new) and §16 (**EX-19** and **EX-20** added); `6c` §5 (the *its stores*
+row); `0z` §2 (the Execution Model range becomes EX-1 … EX-21).
+
+**Occasioned by** RI-2's laws S1 and S3. RI-2 refuses an object type that declares no identity, or
+whose identity a mutable field could alter, and a link that does not join two declared object types
+or state its cardinality. No requirement of `v1` backed either refusal. `3a` §6 said declarations
+settle which entities are stored, and said nothing of what that declaration holds.
+
+**What changes.**
+
+- **EX-19** requires a governed store to declare each kind of entity it holds, with a closed set of
+  typed fields and the fields that identify an entity. Every transition leaves those fields
+  unchanged.
+- **EX-20** requires each relation between stored entities to name the two kinds it joins and its
+  cardinality.
+
+**What it invalidates.** A store whose contents are settled only by the code that writes it does
+not conform to `v2`.
+
+### Change 8 — a declared lifecycle is coherent
+
+**Documents:** `3a` §6.3 and §16 (**EX-21** added).
+
+**Occasioned by** RI-2's law S4. RI-2 refuses a lifecycle with a state no transition reaches, or a
+non-final state no transition leaves. Either one is a defect that only a run would otherwise find.
+
+**What changes.** **EX-21** requires every declared state to be reachable from an initial state,
+and every non-final state to have a declared transition out of it.
+
+**What it invalidates.** A lifecycle with a dead or trapping state does not conform to `v2`.
+
+### Change 9 — authority reaches the record
+
+**Documents:** `5a` §6 and §15 (**IB-16** added); `0z` §2 (the Interaction Boundary range becomes
+IB-1 … IB-16).
+
+**Occasioned by** RI-2's law G3. RI-2's runtime refuses an operation on a record the caller does
+not own. `v1` governs authority over an operation, and over a store (EX-9), but never over the one
+record an interaction names.
+
+**What changes.** **IB-16** requires an interaction that names a record of governed state to carry
+context requirements that cover authority over that record. Execution refuses a caller who lacks
+it, even when the caller may invoke the operation.
+
+**What it invalidates.** A boundary that authorizes the operation alone, and lets any permitted
+caller act on any record, does not conform to `v2`.
+
+### Change 10 — a proposal names its principal, and admission rests on standing
+
+**Documents:**
+
+- `1a`: §3.2 gains the relation *entitles*, and §5 defines **principal** and **standing**.
+- `1b`: §4, §6, §7.1, §11, §13 and §17 change, and §16 adds **SM-13**.
+- `1c`: §4 adds **AI-18**.
+- `3e`: §3.1 adds a sixth point, so **EV-1** is revised.
+- `0z` §2: the ranges become SM-1 … SM-13 and AI-1 … AI-18.
+
+**Occasioned by** RI-2's Genesis snapshot. Its platform declares a read operation and has no domain,
+so it has no actors. Its profile sets the read surface to `operator_only`. The inspector enforced
+that by listening on the local host, so any local process could read. RI-1 showed the same defect
+in the realization map (finding 9, IN-16).
+
+`v1` already held that reachability is not permission (CP-11, `5b` §11). It left two gaps:
+
+- **It never named who presents a proposal.** "Caller" and "actor" appear in normative text, and
+  `1a` defined neither. So no rule could require a requester to be entitled.
+- **It never said what an established closure with no rule decides.** SM-4 covers a closure that
+  cannot be established. A realization read the empty case as "admit".
+
+**What changes.**
+
+- `1a` defines a **principal** as the party on whose behalf someone presents a proposal. It defines
+  **standing** as a principal's entitlement to present a class of proposal, which only a governing
+  element declares.
+- **SM-13** requires every proposal to name its principal. A realization admits a proposal only
+  where its closure gives that principal standing. A closure without standing is a closure failure,
+  so SM-4's path refuses it.
+- At genesis, the claimed profile states which principals may hold standing in the first baseline
+  (`1b` §11).
+- **AI-18** states the same rule as a property of a realization. Reach, host, network position and a
+  principal's own claim give no standing.
+- Evidence also records the principal, by name or by class, and the element that gave it standing
+  (`1b` §13, `3e` §3.1, EV-1).
+
+**What it invalidates.**
+
+- A realization that admits a proposal whose principal no governing element entitles does not
+  conform to `v2`.
+- Evidence that omits the principal and the source of its standing no longer satisfies SM-8 or EV-1.
+- A genesis profile that leaves standing undecided gives the first baseline no way to admit anything.
+
+### Change 11 — standing comes from jurisdiction
+
+**Documents:**
+
+- `2e`: §2 becomes "Eight concepts", and §3.6 "Standing" is added.
+- `2e`: §10.1 gains step 5, and §10.4 gains "the principal without standing".
+- `2e`: §11 revises **CA-1** and adds **CA-13**, and §12 gains a matching condition.
+- `0z` §2: the range becomes CA-1 … CA-13.
+
+**What changes.** **CA-13** lets a governing element give standing only within its authority's
+jurisdiction, and only to a stated set of principals. Composition never widens standing. A domain
+gives standing on its own surfaces, never on the platform's. **CA-1** adds standing to the concepts
+a system must keep separately determinable.
+
+**What it invalidates.**
+
+- A domain that gives standing on a platform surface does not conform to `v2`.
+- So does an element that entitles "whoever can reach this".
+
+### Change 12 — a declared reach gives no standing
+
+**Documents:**
+
+- `5b` §11 changes.
+- `6a` §7 gains two rows in the decisions table, and its read-surface paragraph changes.
+- `3d` §9 and `2a` §4.2 now say *principal* where they said *actor*.
+- `5a` §6 now says context requirements cover standing. IB-16 now says *principal* where it said
+  *caller*.
+- `3e` §9 and EV-15 now say *principal identity* where they said *actor identity*. The two named
+  one concept, which CM-3 forbids.
+
+**What changes.**
+
+- A profile's read policy names which principals hold standing for which read operations. A
+  declared reach is not that policy.
+- A profile decides how a system identifies a principal. It also decides which principals may hold
+  standing at genesis.
+- IB-16 is new in `v2`, so no `v1` claim rests on its old wording. A reader checked that it binds
+  the same party.
+- EV-15 keeps its force words and binds the same four identities. Only the fourth one's name
+  changes.
+
+**What it invalidates.** A profile or realization that treats "reachable only from this host" as
+"operator only" does not conform to `v2`.
+
+### Change 13 — genesis demonstrates refusal without standing
+
+**Documents:**
+
+- `7b` §9 gains a third genesis demonstration, and §12 adds **CD-18**.
+- `0z` §2: the range becomes CD-1 … CD-18.
+
+**What changes.** **CD-18** requires a genesis claim to show that the first baseline refuses a
+principal without standing. The claim shows this at each kind of operation the baseline declares,
+read operations included.
+
+**What it invalidates.** A genesis claim without that demonstration is incomplete under `v2`.
+
+### Change 23 — the family takes in the model of a governed system: Part I
+
+**Documents:** `1a` §3 to §8; `1b`, renamed *PGC Model*, §1 and §2 (SM-14 to SM-21 added); `1c` §4 to §6 and §9 (AI-19 to AI-24 added); `0z` §2. Every document that named the *Semantic
+Model* now names the *PGC Model*.
+
+**Occasioned by** RI-2's model, which the owner closed and RI-2 then proved on a running system. `v1` says
+what makes a change governed. It does not say what a governed system is made of, or who answers for each
+part. RI-2 needed both, and found rules that no document carries.
+
+**A ruling comes first.** Where `v1` and the model disagree, the family takes the model's meaning. The owner
+made this ruling for this change alone. `0z` §3 stands: a realization occasions a revision, and a ruling
+decides it.
+
+**What changes in `1a`.**
+
+- **Terms added:** business intent, business capability, policy, behavior, binding, subdomain,
+  atomic workflow, trigger, run, component contract, component, record type and record.
+- **Terms retired:** *capability* and *contract*, in favor of *component contract* and *component*. A
+  *business capability* is what a system can do for its stakeholders, and the short word fitted both.
+- **Policy changes meaning.** `v1` said a policy states intent. A policy is now the part of governance that
+  says what must hold, and something always enforces it.
+- **§3.1 speaks of four *senses* of governance,** no longer of four levels.
+- **§3.2 gains seven relations:** narrows, belongs to, carries, starts, calls, realizes and binds.
+
+**What changes in `1b`.** §3 to §14 keep their subjects and their numbers. The model of the whole system joins
+them in §2, ahead of the governed transition. Change 24 revises §7, §8, §13 and §14.
+
+| Section | Says | Requirements |
+|---|---|---|
+| §2 to §2.5 | The five layers: language, rules, specification, execution and binding | SM-14 to SM-18 |
+| §2.6, §2.9 | How a system divides, and that each capability has one owner. The stakeholder's view and the governance view | SM-19 |
+| §2.8 | Policy encloses behavior | SM-20 |
+| §2.7 | Decision, state and interaction, each with one owner | SM-21 |
+
+The sections on omissions, invariants and conformance become §15 to §17. A term index follows them.
+
+**What changes in `1c`.** AI-19 to AI-24 restate the new requirements as properties of a built system, each
+with what violates it and what shows the violation.
+
+**What stays.** Under this change, SM-1 to SM-13, AI-1 to AI-18 and CM-1 to CM-8 keep their obligations. A
+realization still chooses its
+own kinds (KV-9). The model names concepts and requires no artifact for any of them.
+
+**What it invalidates.** A claim against `v2` has to show the fourteen new requirements. A realization that lets
+two workflows take one decision, or hides a business rule in a component, now fails to conform. A claim
+discharged against `v1` keeps standing against `v1`.
+
+**What must be examined again (CM-7).** Later parts of this change settle each of these:
+
+- *Capability*, in `3d` and the fourteen other documents that use the word.
+- *Specification*, which `7a` §3 uses for a document of this family.
+- *Complete*, which `3b` §2 defines for a snapshot.
+- *Binding*, which `1a` now defines and `3d` §6 refines. `3d` still speaks of contracts alone.
+- The categories of `2b` §3, which have no place for a binding yet (Change 20).
+
+### Change 24 — a party can verify a refusal for closure failure
+
+**Documents:** `1b` §7.1, §8 (§8.4 added), §9, §11.3, §13 (§13.2 added), §14 and §16 (SM-3 and SM-12
+revised); `1c` AI-14 and AI-16.
+
+**Occasioned by** a review of Part I, which found a contradiction already present in `v1`. SM-4 requires a refusal
+when the system cannot establish a closure. Yet §8 asked every governed transition for an established
+closure, §13 asked for the result of every predicate, and §14 asked a checker to re-evaluate the recorded
+closure. So a correct refusal under SM-4 could never count as governed, and no checker could verify it.
+
+**What changes.**
+
+- **§8.4 gives a closure-failure refusal its own five tests.** The failure is real, the system evaluated no
+  rule, the determination is `refuse`, the state is unchanged, and the evidence shows all four.
+- **§13.2 says what the evidence must hold** in that case: the proposal and its principal, the state and the
+  pinned sources, the missing prerequisite, the basis for finding it missing, and the refusal.
+- **SM-3** applies its complete rule set where a closure is established.
+- **SM-12** adds that a check re-examines the recorded basis of a closure failure. The ban on rediscovering a
+  closure covers both cases.
+- **AI-14 and AI-16** say the same of a built system.
+
+**What stays.** The system still refuses whenever it cannot establish the closure or the principal's standing.
+An admission still needs every test of §8. The new tests support only a refusal.
+
+**What it invalidates.** A realization whose evidence of a closure failure carries only a refusal label no
+longer has adequate evidence (SM-8).
+
+**What must be examined again.** These state the established-closure case alone:
+
+- `3e` §3.1 and EV-1, in Part III;
+- `7a` §7, whose row for SM-12 re-derives from the closure and rules, in Part VII.
+
+CA-12 and EN-9 already require a system to tell the two refusals apart, and they agree with this change.
+
+### Change 25 — Part I says one thing about behavior, identity, comparison and ownership
+
+**Documents:** `1a` §3.1, §3.3, §8 (*runtime*, *component contract*), §9 (*trace*) and §10 (*version*); `1c` §3,
+§9, AI-1, AI-2, AI-7, AI-9, AI-11, AI-12, AI-21, AI-22 and **AI-25** (added); `0z` §2.
+
+**Occasioned by** the same review of Part I. The owner accepted the proposed answers on 2026-12-26.
+
+**What changes in `1a`.**
+
+- **Behavior** means only what the declarations say. The fourth sense in §3.1 becomes *execution of declared
+  behavior*.
+- **Runtime.** It applies the determinations the snapshot prescribes and evaluates the conditions of its run.
+  The old text, "makes no governing determination", seemed to forbid what AI-3 allows.
+- **Component contract.** A replacement must meet the contract and every obligation of the binding. A matching
+  interface alone is insufficient.
+- **Trace.** An absent occurrence proves something only once a party has established that the trace is complete
+  for its scope.
+- **Version** separates a snapshot's identity from an artifact's identity.
+
+**What changes in `1c`.**
+
+- **§3 names five things that every comparison of two runs holds the same.** AI-1, AI-2, AI-11 and AI-12 use
+  them. The fifth is the governance *declared* to apply, rather than the closure the system established. A
+  system with ambient authority establishes a different closure from each position, and AI-2 must catch that.
+- **AI-7** covers conjunction (SM-5a).
+- **AI-9** names its subject, the sealed representation.
+- **AI-21** covers the evidence obligation (SM-18).
+- **AI-22** covers one subdomain for each workflow, and the receiver's ownership of an interaction (SM-21).
+- **AI-25** restates SM-7a and SM-7b for a built system. AI-8 speaks of refusals alone.
+- **§9** states the premises of each property. Execution still enforces grants and declared conditions.
+
+**What it invalidates.** A claim that rested on a matching interface, or on absence from an incomplete trace, no
+longer holds. AI-25 adds an observation to show. The obligation behind it is already SM-7a and SM-7b.
+
+**What must be examined again (CM-7).** Part III settles each of these:
+
+- `3c` §2 and RT-1, which still say that a runtime makes no governing determination;
+- `3d` §3.1 and §8, which rest replacement on the contract alone;
+- `3e` §4, which says that what is not evidenced did not happen.
+
+### Changes 14 to 18 — how domains join into one system
+
+**Documents:** `2g` *Composition & Federation* (new, CO-1 to CO-15); `2e` §9; `2b` §7.2 and §10; `6c` §7; `0z` §2.
+
+**Occasioned by** RI-2, which joins six domains under three authorities through sealed manifests. `v1` names
+federation as a relation, and leaves open whether it is also a governed subject.
+
+| Change | Rule | Requirements |
+|---|---|---|
+| 14 | A manifest joins domains. The result is a federation when its members answer to two or more authorities, and each one accepts it | CO-1, CO-2, CO-4 to CO-6 |
+| 15 | A domain declares each event that others may depend on as published | CO-9 |
+| 16 | A crossing needs the manifest's permission and the receiver's own governance | CO-7, CO-8 |
+| 17 | An event leaves every erasable value out | CO-10 |
+| 18 | Each manifest version names the version it replaces | CO-3 |
+
+`2g` also takes in the model's rules about local copies (CO-11), duties (CO-12 to CO-14) and a member's exit
+(CO-15).
+
+**It answers a question that `v1` left open.** Federation stays a relation. The manifest that records it is the governed
+subject, and its category is Normative.
+
+**What it invalidates.** A claim about a system that joins domains without a manifest. A system with one domain keeps its
+claim.
+
+### Change 20 — binding is a semantic category
+
+**Documents:** `2b` §2.4, §3, §4, §5 and §11 (GO-13 and GO-14 added).
+
+**Occasioned by** RI-2, whose identifications, grants, realization bindings and evidence obligations fit none of the six
+categories. Each one only ties a name to a real thing.
+
+**What changes.** The ontology gains a seventh category, *Binding*. §3.2 names three tracks, policy, behavior and
+binding, and says which categories each admits. §2.4 names four levels of description. §5 now uses only the relations of
+`1a` §3.2 (CM-6).
+
+**What it invalidates (`2b` §9).** Each classification that placed such an element in another category. The contracts of the
+other six categories keep their obligations. `3d` §6 names the category when Part III is revised.
+
+### Change 22, Part II — the model's own rules
+
+| Rule | Requirement | Section |
+|---|---|---|
+| Each value, reference, relation and whole has a declared shape, and a term has one meaning in its subdomain | MB-16 to MB-19 | `2c` §12.1 |
+| The vocabulary places each kind by level, road, track and category | KV-11 | `2d` §3.1 |
+| An authority names the role that accepts for it | CA-14 | `2e` §3.7 |
+| Role holdings have a declared start and end. Policy keeps some roles and some acts apart | CA-15, CA-16 | `2e` §3.8 |
+| A use that policy ties to consent needs that consent | CA-17 | `2e` §3.9 |
+| The new owner, the outgoing owner and a steward sign a change of a domain's owner | CA-18 | `2e` §3.7 |
+| An evaluation ends and reads only declared inputs | EN-15 | `2f` §3.3 |
+| Each obligation has one accountable source and a record of its checks | EN-16 | `2f` §4.3 |
+| A step that checks rules has a rule to check | EN-17 | `2f` §4.1 |
+
+**What it invalidates.** A claim against `v2` has to show each of these. RI-2 still declares three rules of Part II as open or held in
+part: consent (CA-17), the age limit of a local copy (CO-11) and a member's exit (CO-15).
+
+CA-18 comes from RI-2's design. No rule of its model names it, and RI-2 has not built it. The owner ruled on 2026-12-26
+that the family takes it. RI-2 must declare it open when it follows `v2`.
+
+The owner then added the outgoing owner's signature, on the same day. RI-2's design asks for the new owner and the steward alone.
+Where the outgoing owner cannot act, the act states why.
+
+### Change 26 — a refusal shows the grounds for its own cause
+
+**Document:** `2f` §6.1, §8 and EN-8.
+
+**Occasioned by** Change 24. EN-8 asked every refusal for the obligation that refused it and the closure it came from. A
+closure failure has neither. EN-8 now asks it for the missing prerequisite and the basis for finding it missing.
+
+**What must be examined again.** `3e` §3.3, which cites EN-8, joins the Part III list of Change 24.
+
+### Changes 19 and 21 — an event starts a run only along a declared path, under a grant
+
+**Documents:** `3g` *Interaction* (new, IA-1 to IA-13); `3a` §8 and EX-11.
+
+**Occasioned by** RI-2, where runs start one another through events, requests, replies and deadlines. EX-11 said that an event
+must not trigger execution. `3a` §8 let later activity arise from a declared interaction. The two read as a conflict, and no
+document said what permits a start.
+
+**What changes.**
+
+- **EX-11 is revised.** An event by itself triggers nothing. A run may begin on an event along a start path that the receiver
+  declares, under a grant that the receiver's governance admits.
+- **`3g` defines the start path and the grant.** It specifies five triggers, the order of checks, what an event carries, how a system
+  delivers it, how a process waits and how a start ends.
+
+**What stays.** An event is evidential and governs nothing. EN-13 and EV-4 keep their rule: no determination reads the evidence of an
+earlier one.
+
+**What it invalidates.** Under `v1`, no event starts a run, so a claim about such a system stands on EX-11. A claim against `v2` has to
+show IA-1 to IA-13 for each way a run starts.
+
+### Change 22, Part III — the model's own rules
+
+**Documents:** `3f` *Records & Transactions* (new, RC-1 to RC-12); `3a` §3.3, §3.4; `3b` §7; `3c` §3.2, §7.2, §7.3; `3d` §6, §8; `3e` §12
+to §14.
+
+| Subject | Requirements | Section |
+|---|---|---|
+| Who changes records, one transaction for each run, repeats, outside changes, erasure | RC-1 to RC-12 | `3f` |
+| What a step calls, and which inputs a workflow takes | EX-22 to EX-24 | `3a` §3.3, §3.4 |
+| A snapshot sealed in parts, and verification by a stranger | SN-15, SN-16 | `3b` §7 |
+| Readiness, an operator's stop, and what a caller hears | RT-14 to RT-16 | `3c` |
+| One component for each call, with a stated cost and basis of fitness | CP-14, CP-15 | `3d` §6 |
+| Claims that a verifier can settle, protected values, reviews | EV-20 to EV-24 | `3e` §12 to §14 |
+
+EX-19 to EX-21 stay in `3a`, where they keep their identifiers. `3f` builds on them.
+
+**What it invalidates.** A claim against `v2` has to show each of these. RI-2 still declares four as open or held in part: the
+operator's stop (RT-15), evidence obligations and reviews (EV-20, EV-21, EV-24), a hidden protected input (EV-23), and equal obligations
+after a replacement (CP-10).
+
+### Change 27 — *component* replaces *capability* as the unit of work
+
+**Documents:** `3d`, renamed *Component*; every document that used *capability* for a unit of work.
+
+**Occasioned by** Change 23, which retired *capability* in favor of *component contract* and *component*. A *business capability* is what a
+system can do for its stakeholders, and the short word fitted both.
+
+**What changes.** The word, and the address `3d_component.md`. The CP requirements keep their identifiers and, apart from CP-10, their
+obligations.
+
+**Part III also follows Changes 24 to 26:**
+
+- `3e` §3.1, §3.3 and EV-1 cover a closure failure. EV-1 now asks for every point that §3.1 requires for its case.
+- `3c` §2 and RT-1 say that a runtime decides no question of admissibility. RT-13 still says that it never establishes what governs.
+- `3d` §8 and CP-10 rest a replacement on the contract and on every obligation of the binding.
+- `3e` §4 says that absence proves something only in a complete record.
+- `3d` §6 names the category *Binding*.
+
+**`3g` and `3c` §7.2 say *principal* for the party that asks.** `1a` keeps that word apart from *caller*, which carries the request.
+IA-2 and IA-5 follow, with the same obligations. `3f` §7 ties a request identity to the principal, by the owner's ruling of
+2026-12-26. RC-7 keeps its text.
+
+### Change 22, Part IV — the model's own rules
+
+| Rule | Requirement | Section |
+|---|---|---|
+| Each phase records its decisions, the need or rule behind each, and the questions that remain | TR-26 | `4d` §4 |
+| A change keeps what its dependents use, moves them in the same release, or takes a new identity | SU-14 | `4e` §7.1 |
+
+`4d` §13.1 lists the questions that show whether a specification is complete, and names the document that owns each one.
+`4c` §2.5 shows when a thing keeps its identity. Both restate rules that other sections hold.
+
+**What it invalidates.** A claim against `v2` has to show both. SU-14 adds to SU-11 and SU-13: they fix where a changed meaning
+appears, and SU-14 fixes what it may do to those who rely on it.
+
+### Change 22, Part V — the model's own rules
+
+| Rule | Requirement | Section |
+|---|---|---|
+| A grant relies only on an identification that the platform's boundary supports | IB-17 | `5a` §6.2 |
+| Every outcome, and every ending without one, has a declared result class | IB-18 | `5a` §7 |
+| Permission to read declarations or evidence opens no business record, and each record type is settled on its own | IN-17 | `5b` §11 |
+
+`5a` §6.1 shows how the ingress contract meets the start path and the grant of `3g`. `5b` §2.1 says that a workflow that only reads is
+an execution, and so no read operation. `5b` §11 applies EV-22 to refusals. These three restate rules that other sections hold.
+
+**What it invalidates.** A claim against `v2` has to show IB-17, IB-18 and IN-17.
+
+### Change 22, Part VI — the model's own rules
+
+| Rule | Requirement | Section |
+|---|---|---|
+| A domain's policy states the business capabilities it requires and the ones it permits | DP-12 | `6c` §5.1 |
+| A domain declares its subdomains, and each workflow and record type names one of them | DP-13 | `6c` §5.2 |
+| A relation between records stays inside one subdomain, and a reference may cross | DP-14 | `6c` §5.3 |
+
+SM-15, SM-20 and SM-21 already hold the general rules. DP-12 and DP-13 say what a domain must declare so that construction can check
+them. `6a` §8.1 explains how construction tests SM-15. `6c` §10.1 shows how a subdomain becomes a domain.
+
+`6a` §7 lists four more decisions that Parts II and III leave to a profile: the forms of call, how long a request identity lasts,
+how many attempts a delivery gets, and how a member proves its identity. Its row on principals now covers the accepted methods of proof.
+
+**What it invalidates.** A claim against `v2` has to show DP-12 to DP-14. A profile has to decide each of the four where a claim it
+supports depends on it (NP-8).
+
+### Change 22, Part VII — the model's own rules
+
+| Rule | Requirement | Section |
+|---|---|---|
+| A claim that rests on a checked proof states its claim, model, premises, checker and what stays open | CF-15 | `7a` §7.6 |
+| Each premise holds for the subject, and construction checks those about declarations in every release | CF-16 | `7a` §7.6 |
+| A claim says where a bounded search or a review stands in for a proof | CF-17 | `7a` §7.6 |
+| A demonstration with a proof checks both the argument and the premises | CD-19 | `7b` §5.5 |
+
+A checked proof adds no discharge class. The four classes of `7a` §7 stay, and so do CF-8 to CF-10 and CF-13.
+
+**Part VII also settles three points that earlier changes left to it:**
+
+- Change 23: `7a` §3 calls its first class *family document*. It said *specification*, which `1b` §2.3 now defines as the declarations
+  of a system. `1b` and `7b` name the class nowhere.
+- Change 24: `7a` §7.4 gives SM-12 one row for each of its two cases. `7b` §3.1 names the grounds of a closure failure.
+- Change 29: `7a` §2 says how a claim treats a domain profile.
+
+`7a` §3 also places `2g`, `3f`, `3g` and `4e` in the table of subject classes. `4e` had no row before.
+
+**What it invalidates.** A claim against `v2` that rests on a proof has to show CF-15, CF-16 and CD-19.
+
+### Change 28 — *generation* names the act, and *realization* only the implementation
+
+**Documents:** `4d` (TR-7, TR-17, TR-18, TR-20, TR-21); `4a` §4.2 and GC-2; `6a` §7; `0c`.
+
+**Occasioned by** two uses of one word. `4d` called the act that turns a design into declarations *realization*. Everywhere else, a
+realization is an implementation of this family. One sentence of `4d` used both.
+
+**What changes.**
+
+- `4d` calls the act **generation**, and defines the word. TR-17, TR-18, TR-20 and TR-21 keep their obligations.
+- TR-7 says *artifact* where it said *capability*, a word that Change 27 retired.
+- GC-2 says that construction must not execute a **component** to determine admissibility. It said *a realization*. `4a` §4.2 always
+  spoke of the implementation under judgment, so the rule now names it.
+- `4d` §1.1 no longer lists terms of earlier working material. An example takes its place.
+
+**What it invalidates.** Nothing. A realization that met these requirements still meets them.
+
+### Change 29 — a domain writes its own domain profile
+
+**Documents:** `6c` §1.1 (new) and DP-15 (new); `6a` §6.
+
+**Occasioned by** a conflict inside this draft. `6c` §1 said that the system that claims a domain profile does not author it. CO-4 rests on
+a domain's *own sealed profile*, which names the compositions the domain accepts. RI-2's design also has each domain declare its
+own profile. The design wins such a conflict, by the owner's ruling for this revision (Change 23).
+
+**What changes.** The domain's owner accepts the domain profile, and the domain's own snapshot seals it. DP-15 adds the safeguard: a
+snapshot never claims a domain profile in place of the outside profile that SN-7 requires. So a domain can add restrictions, and can
+remove none.
+
+**What stays.** SN-7 and NP-7 keep their text and their force for the claimed profile. DP-1 and DP-2 still keep a domain from
+weakening what governs it.
+
+**What it invalidates.** Nothing that a requirement held, because no DP requirement stated the old sentence.
+
+**What must be examined again.** `7a`, in Part VII: a claim against a domain profile.
+
+The owner confirmed this change on 2026-12-26.
+
+### Change 30 — three relations join the closed set
+
+**Document:** `1a` §3.2.
+
+**Occasioned by** `3f` and `3g`. Both rest on facts that §3.2 had no relation for, and CM-6 admits no other relation. The owner accepted
+the additions on 2026-12-26.
+
+**What changes.**
+
+- *Reads*, *changes* and *announces* join the set. It now has 24 relations.
+- *Belongs to* also holds between a transition or an interaction and its atomic workflow (RC-2, SM-21).
+
+**What stays.** CM-6 keeps its text, and the set stays closed.
+
+**What it invalidates.** Nothing. RC-2, RC-3, IA-6 and SM-21 already state the obligations that use these relations.
+
+### Change 31 — Part 0 takes three documents, and the annex goes
+
+**Documents:** `0a` *Why Protocol-Governed Computing* and `0b` *A Gentle Introduction* (new); `0z` §§1, 2, 3, 4 and 7. Removed: *Problem and
+Motivation*, *Diagnosis and Principles*, *Visual Representation of the Standard*, *Implementation Guidance* (`8a`) and *Migration and
+Adoption* (`8b`).
+
+**Occasioned by** the owner's review of the non-normative documents. Several said the same things as the normative parts, and the family
+gave a new reader no easy way in.
+
+**What changes.**
+
+- **`0a`** joins the problem and the diagnosis in one argument. It drops the list of principles. `1b` and `1c` state what those principles
+  led to, as requirements with identifiers.
+- **`0b`** follows one order through a small shop, and points to the document that states each part exactly. It takes the place of the visual
+  representation, with a new figure, and draws on RI-2's design 1c. The five layers stay in `1b` §2 alone.
+- **The annex goes.** RI-2's own documents now hold the implementation material. `1c` §2.2 already separates techniques from invariants.
+- **`0z` §3 gains the test for an over-specified document,** from `8a` §4.7. The test now stands among the rules for the family's documents. It
+  states no MUST.
+- ***Migration and Adoption* leaves the family.** RI-2 keeps it, as advice.
+
+**What stays.** No normative document changes, and no requirement changes. `0z` states no new requirement of a governed system.
+
+**What it invalidates.** No claim, because every removed document was non-normative. A citation of a removed document names it as `v1`
+holds it.
+
+### Change 32 — each document marks the terms it reserves
+
+**Documents:** `0z` §4 and §7. The documents that define terms gain marks.
+
+**Occasioned by** the owner's request for one alphabetical list of terms, each with a link to its definition.
+
+**What changes.**
+
+- An invisible mark stands in front of the words that define a term, 215 in all. The mark declares two facts: the word is reserved, and this
+  is its definition.
+- `0z` §4 states the convention, without a MUST.
+- `projections/terms_a_to_z.md` lists every marked term and links to its mark. The list does not claim to be complete.
+- The terminology tool reads the marks. It no longer searches for definitions by their wording.
+- The page replaces `terminology_index.md` and `vocabulary_violations.md`. The tool prints its findings, and `tools/checks.sh` fails on a defect. Two
+  notes on earlier versions of the index, `vocabulary_triage.md` and `vocabulary_locality.md`, go as well. The `v1` tag keeps them.
+
+**What stays.** Outside `0z`, a script compared each document with its text before the change. With the marks removed, every document is the same, byte
+for byte. No requirement changes.
+
+**What it invalidates.** Nothing.
+
+### Change 33 — each reserved word has a definition that stands alone
+
+**Documents:** `1a`, `1b`, `2a` to `2g`, `3a` to `3g`, `4a`, `4b`, `4d`, `4e`, `5a`, `5b`, `6a`, `6b`, `7a` and `7b`.
+
+**Occasioned by** the owner's review of the terms from A to Z. A link often opened at a table row, a question or an example, and the reader
+had to work out the meaning from the text around it.
+
+**What changes.**
+
+- **Each mark stands at a definition.** Where it stood at a table row or a rule, the document now states the definition first. The tables and
+  rules stay.
+- **Six definitions in `1a` now agree with the rules.**
+  - *Outcome*: a realization that can produce another outcome does not meet the contract. The old text blamed the contract. *Declaration*
+    already says that a system which diverges from its declaration is in violation.
+  - *Refusal* covers a closure that the system cannot establish, as `1b` §7.1 does.
+  - *Transformation* covers genesis, which produces the first baseline (`1b` §11).
+  - *Trigger* names the five forms of `3g` §3.
+  - *Attestation* covers any stated property, as `3e` §6 does. It is a *statement*, because *assertion* has a meaning of its own in `2f`.
+  - *Policy* bounds bindings as well as behavior, as `1a` already said under *binding*.
+- **`5b` uses *caller* as `1a` does.** A caller is whatever reaches a surface and asks for a principal. In `5b` it issues a read operation.
+- **`2f` tells an *assertion* from a *rule*.** An assertion becomes a rule of a determination when the applicable closure supplies it.
+- **Seven declared words gain a mark:** *attesting party*, *complete*, *declared extension*, *grounding*, *parameterization*, *read surface*
+  and *semantic owner*. *Selection* and *constraint* stay unmarked. The family also uses both words in their plain sense.
+
+**What stays.** Every requirement keeps its identifier, its words and its force.
+
+**What it invalidates.** No claim. A reader who relied on the old *outcome* now finds the realization at fault, and not the contract.
+
+### Change 34 — one test for "the same capability"
+
+**Documents:** `1a` (*business capability*, *governed state*); `1b` §2.9 and §16 (SM-20).
+
+**Occasioned by** a study of how the reserved words depend on one another. It found two gaps.
+
+**What changes.**
+
+- **Two parts provide the same capability only when both name one declared capability.** `1b` §2.9 joins the capabilities of several
+  parts, and SM-20 compares them. Neither said when two capabilities are one. SM-20 now requires a check to compare declared identities,
+  and forbids it to compare descriptions. SM-16 already asks each check for one answer from fixed inputs, and a comparison of wording cannot give that.
+- **`1a` says where a capability gets its identity:** from its declaration, where people fix its meaning and scope.
+- **`1a` defines *governed state* through permitted *changes*.** The old text said *transitions*. A transition needs a determination, a
+  determination needs a proposal, and a proposal needs governed state, so the four definitions ran in a circle.
+
+**What stays.** SM-20 keeps its identifier and its earlier obligations. SM-19 still gives each capability one workflow within a domain.
+
+**What it invalidates.** A claim against the `v2` draft that matched capabilities by their descriptions. `v1` has no SM-20, so no claim
+against `v1` changes.
+
+### Change 35 — what a correct implementation is
+
+**Documents:** `1b` §2.10, new; `7a` §7.6 and §11.
+
+**Occasioned by** the owner's question: how can anyone say that software does what its specification says in every possible case, and not
+only in the cases that ran? `7a` §7.6 already says what a checked proof must state. No document said what a proof of the whole system would show.
+
+**What changes.**
+
+- **`1b` §2.10 defines *correct implementation*** through three claims. *Sound design*: every history the specification allows satisfies the
+  rules about runs. *Faithful realization*: the specification allows every history the real system can produce. *Progress*: every
+  trigger reaches one of the five endings of `3g` §9.
+- **The section states three limits.** A correct implementation rests on its premises, is relative to the specification and its contracts, and is only as
+  strong as its support.
+- **`7a` §7.6 points to the three claims**, and `7a` §11 tells a correct implementation from a system that does what people wanted.
+
+**What stays.** Every requirement keeps its identifier, its words and its force. No system has to be proved a correct implementation.
+
+**What it invalidates.** Nothing.
+
+### Change 36 — the chapters agree before the release
+
+**Documents:** `0a`, `0b`, `0z`, `1a`, `1b`, `2b` to `2g`, `3a`, `3b`, `3e` to `3g`, `4a`, `4c` to `4e`, `5a`, `5b`, `6a`, `6b`, `7a` and
+`7b`.
+
+**Occasioned by** the owner's release review of the whole family.
+
+**Four changes of substance.**
+
+- **Endings belong to attempts** (IA-8, IA-13, `3g` §9). One event may reach two paths, where one commits and the other fails and tries
+  again. The old text gave the trigger one ending. Each attempt now has one. An event takes effect at most once at each path. The system
+  handles each delivery or parks it. A parked delivery stays open until its named party releases it, and the standard does not promise that
+  the party will act.
+- **A composite identity covers content** (ID-15, `4c` §7). The old text derived it from the constituents' identities alone. Since Change 1 an
+  artifact keeps its identity when its meaning changes, so identities alone would miss an amendment. SN-2 already asks for content.
+- **A correct implementation carries over fewer rules than Change 35 said** (`1b` §2.10). A rule that limits each history, or compares each
+  pair, still holds when histories are taken away. A rule that requires some other history to exist may not. A history now also holds the
+  attempts that started no run and the triggers that still wait.
+- **Execution closure says what lies outside it** (SN-4, `3b` §5): a run's declared inputs and the physical substrate.
+
+**Requirements that say the same thing more exactly.**
+
+| Requirement | What the text now says |
+|---|---|
+| RC-7 | A repeat is judged again where nothing has committed, as `3f` §7 already said |
+| CO-3 | Only the versions after the first name the version they replace |
+| CO-9 | The limit on what a receiver depends on speaks of events. Service contracts cover replies |
+| TR-15 | Genesis is the exception, as TR-15a already said |
+| MB-1, EN-10, EX-6, EX-10, EX-13, SN-10, GC-4, GC-5, TR-15a, SU-5, SU-8, IB-1, IB-10 | The same prohibition, with *MUST NOT* in place of "no … MUST" or "nothing … MUST" |
+
+**Conformance sections that disagreed with their own rules.** `2b` §12 asks one provenance of each element, not of each kind. `4a` §15 and
+`6b` §12 no longer claim that one comparison rules out every undeclared input. `5b` §16 allows an empty answer that is correct. `1a` leaves the
+classes of conformance subject to `7a` §3. `7b` §5.5 says what a search without a counterexample shows.
+
+**CO-10 stays as it was.** Only the run that asked may use an erasable value from a reply. `2g` §7.4 now says that a later run may not.
+
+**`6a` marks *selection* and *constraint*.** Change 33 left them unmarked. The document introduces both terms, so `0z` §4 asks for the mark.
+
+**`0a` has a new file name**, `0a_why_protocol_governed_computing.md`. Its file code stays.
+
+**What it invalidates.** A claim that derived a composite identity from names alone. A claim against the `v2` draft that counted one ending for
+each trigger.
+
+### Considered, and left unchanged
+
+- **RI-2's law K2** (each state change is a declared transition) is already EX-8.
+- **RI-2's law N1** (a name mirrors the reference it rests on) is a naming convention that kinds
+  define and enforce. `2c` §6.1 already permits that, and `2d` keeps any kind from deriving from a
+  name. N1 stays a property of RI-2's kind contracts, not of the family.
+- **A four-part "Governance Model"** (semantic, kinetic, identity and authorization models) in place
+  of `1b`. `1b` already gives the semantics of change, which is what "kinetic" names. Artifact
+  identity already lives in `4c`. Authorization is part of governance in this family, not a separate
+  dimension. Changes 10 to 13 close the gap that the proposal exposed, and they renumber nothing.
+- **Learnings from the PGSpec-RI1 domain-specification work.** Most of them concern how a domain
+  specification is written, and the family already covers those that apply. Explicit time conflicts
+  with `1b` §15 and waits for a ruling (*Open questions*, below).
+
+### Restatement — plainer wording, no obligation changed
+
+**Documents:** every normative document of Parts I to VII, `1a` to `7b`.
+
+**What changes.** The text follows the writing rules of this repository. Each requirement names the
+party it binds, such as a realization, construction, an evaluator or a claimant. A passive rule
+becomes active: "A realization MUST refuse it" replaces "It MUST be refused". Sentences that open
+with an "-ing" subject name their actor instead. Long sentences split, and double negatives become
+positive statements. A copyedit then cut sentences that restated a point, merged paired "also"
+sentences, and replaced roundabout phrasing with plain words.
+
+**What stays.** Every requirement keeps its identifier and its sequence of force words. A script
+compared each requirement, and the force words of each document's prose, between `v1` and this
+draft, and found no difference. A force-word comparison cannot see a party narrowed or a rule
+reversed, so a reader also checked each changed requirement for scope. No obligation is added,
+removed, weakened or strengthened.
+
+**What it invalidates.** Nothing. A claim discharged against `v1` text discharges the same
+obligation in this wording.
+
+**A second pass on `4b`.** A copyedit of `4b`, every section, made the wording plainer still. A
+reviewer then compared each sentence old against new. The reviewer kept the edits that only clarify.
+The reviewer reverted those that would have changed meaning. Examples: lowercase "must" in
+explanatory text, "may have its own contract" where PJ-3 requires one, "add" in place of the
+defined term "author", and an added claim about caches. The force words and every identifier and
+section reference match `v1`. No obligation changes, and this pass invalidates nothing.
+
+**A third pass on Part I.** A review found that `1a`, `1b` and `1c` asked too much of a first reading. This pass
+changes order and wording:
+
+- `1a` gains a reading guide and an example. §3.2 groups its 21 relations, §3.3 shows the activities in a table,
+  and signposts group the 66 definitions.
+- `1b` puts the five layers first, carries one example throughout, and explains each formula in words.
+- `1c` gives every invariant the same layout, and gains an index of review questions.
+
+A script compared each requirement, definition and relation old against new. CM-1 to CM-8 and all 21
+relations are unchanged. Three definitions (*artifact*, *candidate* and *promotion*) and one note under
+*determinism* have plainer wording. Change 25 revises four more definitions. The SM requirements keep their text apart from section references, SM-3 and SM-12 (Change 24). This pass changes no other obligation.
+
+**A pass on Part II.** `2a` to `2f` open with a table of questions and an informative example, mostly the applicant example of
+`1b`. Dense explanations are shorter and use active sentences. Section numbers stay. Each existing requirement keeps its text,
+apart from EN-8 (Change 26).
+
+**A pass on Part III.** `3a` to `3e` open with a table of questions and an informative example. Dense explanations are shorter. Section
+numbers stay, except in `3e`, where the last three sections move to §15 to §17.
+
+**A pass on Part IV.** `4a` to `4e` open with a table of questions and an informative example. Dense explanations are shorter. Section
+numbers stay. Each existing requirement keeps its text, apart from those that Change 28 names. The numbered examples in `2g` §2 and
+`3g` §2 had run together, and each step has its own line again.
+
+**A pass on Part V.** `5a` and `5b` open with a table of questions and an informative example. Dense explanations are shorter. Section
+numbers stay, except that `5a` §1.1 becomes §1.2. Each existing requirement keeps its text. Two wordings follow earlier changes:
+
+- `5a` §4 calls its first relationship *selection*. It said *identification*, which `1b` §2.5 now uses for the binding that ties a
+  declared party to a principal.
+- `5a` §11 gives a *snapshot* as an example of a scope, where it gave a *version* (Change 1).
+
+**A pass on Part VI.** `6a` to `6c` open with a table of questions and an informative example. Dense explanations are shorter. Section
+numbers stay, and new subsections divide `6a` §7. Each existing requirement keeps its text. The requirement lists of `5a` and `5b`
+lose one stray blank line each.
+
+**A pass on Part VII.** `7a` and `7b` open with a table of questions and an informative example. Dense explanations are shorter. `7b`
+§5.1 gains a table of the trouble that a test should make. Section numbers stay. Each existing requirement keeps its text.
+
+### Outside `spec/`
+
+- `doc/` leaves the repository. `realization_map.md` measured RI-1, which is frozen at `v1`, and its check goes with it. The README now
+  asks for review. *Open questions*, below, holds the two rulings still open. The `v1` tag keeps the folder as `v1` had it.
+- `profile_authoring/` leaves the repository. It held a worksheet, scripts and examples built on RI-1, and it never had authority. The `v1`
+  tag keeps it. RI-2's platform ledger asks the same kind of questions.
+- `projections/` is regenerated.
+
+### Open questions
+
+`v2` leaves both questions open. Each waits for the owner's ruling, and a ruling is a later revision.
+
+**1. Who wrote a generated declaration?** The ontology gives every element one provenance: authored, derived or produced (GO-2). A person
+answers a design, and a generator writes a declaration from the answers. GO-2 does not say which value that declaration takes.
+
+- If it is *authored*, its provenance hides the generator, and EV-12 loses its subject.
+- If it is *derived*, nobody may edit it (PJ-8), and it can confer no authority (GO-9). That suits a workflow. It does not suit a
+  generated constitution.
+
+*Candidate answer:* a realization admits one layer as the source, and only that layer is *authored*. Every layer generated from it is
+*derived*. The question becomes live when a generator writes a governing element, or when a claim must state where a generated declaration
+came from. A ruling would change `2b` §6.
+
+**2. Does the model need explicit time?** The PGC Model orders a determination before its transition, and says nothing about duration
+(`1b` §15). The PGSpec-RI1 work on domain specifications found three needs: each rule states when it applies from, a timer or an open question bounds
+each state that waits, and a timer can start on a transition. `3g` §8.3 now covers deadlines. The rest may belong in a domain profile
+(`6c`) or in the execution model (`3a`).
+
+Two more findings of that work need the same check: its three conformance levels against `7a`, and a person's attestation shown apart from a machine check against
+`3e`.
+
+---
+
 ## `v1` supersedes `v0`
 
 **Predecessor:** `v0`.

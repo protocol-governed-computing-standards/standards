@@ -2,29 +2,51 @@
 
 ## 1. Scope
 
-This document specifies how a **domain**, a business or application region of a governed system,
-declares three things:
+A system usually covers several parts of a business: people, orders, accounts. A **domain** is one such
+part, with an owner who answers for it. A <a id="term-domain-profile"></a>**domain profile** states what the domain governs, what it may
+do and what it accepts as part of a larger whole. This document specifies that profile. It also draws the
+line between what a platform governs and what a domain decides.
 
-- what it governs;
-- what it may do;
-- what it accepts by being part of a larger whole.
+| Question | Where to look |
+|---|---|
+| Who writes a domain profile? | §1.1 |
+| What makes something a domain? | §2 |
+| Who decides what: platform or domain? | §3 |
+| Is a domain an authority of its own? | §4 |
+| What does it declare? | §5 |
+| How is a domain divided inside? | §5.2, §5.3, subdomains |
+| What must it accept? | §6 |
+| How do domains deal with each other? | §7 |
+| How does a domain arrive, split or go? | §10 |
 
-This document closes Part VI. The Normative Platform Profile specifies what a profile is. Execution
-Environment Profiles specifies profiles whose subject is a substrate. This document specifies
-profiles whose subject is a **region of the system itself**. It also specifies the boundary between
-what a platform governs and what a domain does.
+**Example (informative).** The people domain of an applicant system lists three capabilities: register,
+accept and reject. Its policy permits no others. A designer then writes a workflow that merges two
+applicants. Construction refuses it, because the policy leaves that capability out. The owner may change
+the policy first. That is a decision of its own, on record.
 
-A domain profile is a **profile** in the sense the Normative Platform Profile specifies, and every
-rule there applies unchanged. It narrows and never widens. It redefines nothing and exempts nothing.
-The system that claims it does not author it. It selects and constrains domain-level declarations.
-**It extends neither the authority of the platform profile nor that of the family.**
+### 1.1 Who writes it
+
+A domain profile is a **profile** in the sense the Normative Platform Profile specifies. It narrows and
+never widens. It redefines nothing and exempts nothing. **It extends neither the authority of the platform
+profile nor that of the family.**
+
+One thing differs. **The domain's owner accepts the domain profile, and the domain's own snapshot seals
+it.** For a domain that is a concern, the authority above it accepts (§4). That is safe, because the domain
+profile never judges the domain alone:
+
+| Profile | Written by | What it does for the domain's snapshot |
+|---|---|---|
+| **platform profile** | a party outside the domain | the snapshot claims it, and is judged against it (SN-7, NP-7) |
+| **domain profile** | the domain | adds restrictions of the domain's own |
+
+So a domain can bind itself further, and can never free itself.
 
 **A domain is a subject of profiling.** Whether that subject is itself an authority is determined
-under Governance Closure & Authority. Calling it a domain does not settle the question (§4).
+under Governance Closure & Authority. The name "domain" does not settle the question (§4).
 
 This document introduces the term **domain profile**.
 
-Keywords MUST, SHOULD, MAY per RFC 2119.
+The keywords MUST, SHOULD and MAY follow RFC 2119.
 
 ## 2. What a domain is
 
@@ -47,15 +69,12 @@ and neither constitutes an authority (Execution Environment Profiles §4, CA-2).
 
 ## 3. The ownership boundary
 
-The central question this document answers is where platform governance ends and domain governance
-begins.
+Where does platform governance end, and where does domain governance begin?
 
 | | Owns | Examples of what it settles |
 |---|---|---|
 | **platform** | how anything is governed, constructed, executed, and evidenced | the declaration surface, the kind vocabulary, the closure mechanism, the execution model, the boundary contracts |
-| **domain** | what its own subjects are, and what may be done with them | its workflows, its capability contracts, its stores, its obligations over its own subjects |
-
-Most systems draw the line elsewhere, so the distinction must be stated clearly:
+| **domain** | what its own subjects are, and what may be done with them | its workflows, its component contracts, its stores, its obligations over its own subjects |
 
 > **The platform governs the *form* of governance. The domain governs its own *subjects*.**
 
@@ -96,8 +115,9 @@ governed, with no jurisdiction of its own. That is an ordinary and correct arran
 
 What is not permitted is the third case:
 
-- **A domain MUST NOT be treated as an authority without satisfying the test.** It MUST NOT acquire
-  jurisdiction by being named, bounded, deployed separately, or owned by a different team (CA-2).
+- **A realization MUST NOT treat a domain that fails the test as an authority.** A domain MUST NOT
+  acquire jurisdiction by being named, bounded, deployed separately, or owned by a different team
+  (CA-2).
 - **A concern classification MUST NOT constitute an authority** (CA-6).
 
 Whether the domains of a particular system are authorities or concerns is a determination about that
@@ -111,16 +131,66 @@ A domain profile declares, for the domain it profiles:
 | Declares | Meaning |
 |---|---|
 | **its subjects** | what the domain owns and is responsible for |
+| **its capabilities** | the business capabilities its policy requires, and the ones it permits (§5.1) |
+| **its subdomains** | the parts it divides into (§5.2) |
 | **its governance** | the obligations applicable to its subjects under the governing authority — its own, where it has constituted authority (§4) |
-| **its capabilities** | the contracts through which its work is reached (Capability Standard) |
+| **its component contracts** | the contracts through which its work is reached (Component Standard) |
 | **its workflows** | the structures through which its work is ordered (Execution Model) |
-| **its stores** | the governed state it owns, and what may write to it (Execution Model §6.2) |
+| **its stores** | the governed state it owns, what may write to it, and the entities, relations and lifecycles each store declares (Execution Model §6.2, §6.3) |
 | **its boundary exposure** | what of it is reachable from outside, and how (Governed Interaction Boundary, Governed Inspection) |
+| **its compositions** | each composition it agrees to join (Composition & Federation §6) |
 | **its authority claim** | whether it claims to be an authority, and on what basis (§4) |
 
 The last row is not optional. **A domain profile that does not state whether the domain is an
 authority or a concern has left the question to whoever needs an answer.** Different parties will
 answer it differently, each reasonably.
+
+### 5.1 The capabilities it requires and permits
+
+A domain's policy lists two sets of business capabilities. Some it **requires**. Others it only
+**permits**. Construction compares the lists with the workflows (PGC Model §2.8):
+
+| Construction finds | Result |
+|---|---|
+| a required capability that no workflow carries | refuse: something is missing |
+| a workflow whose capability the policy leaves out | refuse: nobody allowed it |
+| a permitted capability that no workflow carries | admit: the domain may add it later |
+
+Without the lists, construction could compare nothing. Nobody could then tell a missing workflow from one
+that the owner never wanted.
+
+### 5.2 Subdomains
+
+A domain divides into **subdomains** (Conceptual Model). Each covers one part of the domain's business,
+and owns the record types and the atomic workflows of that part. A small domain has one.
+
+| | Domain | Subdomain |
+|---|---|---|
+| **Question it answers** | Who decides the policy? | Which records change together? |
+| **Authority** | its own, or that of the authority above it (§4) | none of its own; it acts under the domain's |
+| **Released** | as a whole, in a snapshot | with its domain |
+
+Each atomic workflow and each record type names its subdomain. The subdomain declares its name and its
+purpose, and holds no list of its members. Inside it, each term has one meaning (MB-19).
+
+**A subdomain bounds every change.** One run changes records in one subdomain (RC-4). So the designer puts
+facts that must change together into one subdomain.
+
+### 5.3 Across subdomains
+
+| What a workflow needs from another subdomain of its domain | How it gets it |
+|---|---|
+| a fact | a declared read (RC-3) |
+| a change | an event, on which a workflow over there decides and commits by itself (Interaction §6) |
+| a lasting connection to a record | a reference |
+
+A **relation** between records and a **reference** differ. A relation joins two records, and either side
+can end it. If its ends sat in two subdomains, a run in one could change the other. So a relation stays
+inside one subdomain. A reference is a field that names another record. It changes nothing over there. When
+the other record goes, its subdomain announces that, and the holder of the reference decides what to do.
+
+**Many reads across a boundary are a warning.** When most workflows of one subdomain read the records of
+another, the designer has probably cut in the wrong place.
 
 ## 6. What a domain accepts
 
@@ -131,7 +201,7 @@ By being part of a governed system, a domain accepts obligations it cannot decli
 - **Its changes are transformations.** A domain evolves through governed transformation against a
   baseline, not by editing what it owns (TR-1, TR-15).
 - **Its effects are enumerable.** Everything it can do to the world passes through declared effecting
-  capabilities (CP-8). Its reach is part of what the composed system can state about itself.
+  components (CP-8). Its reach is part of what the composed system can state about itself.
 - **Its state is owned, and its writes are authorized** (Execution Model §6.2). Owning a store means
   controlling what may write to it, not merely holding it.
 - **It is subject to composition obligations.** Rules that quantify over the whole are determined over
@@ -143,21 +213,23 @@ By being part of a governed system, a domain accepts obligations it cannot decli
 
 A domain is bounded, and the boundary means something:
 
-- **Reads across a boundary MAY be declared and permitted.** What one domain exposes to another is a
-  declared surface. Only what is exposed is reachable (Conceptual Model, *surface*).
-- **Writes across a boundary are authorized by the governance applicable to the store, never by
-  reach** (Execution Model §6.2). A domain that can address another domain's state has not thereby
-  gained the right to change it. An owner that does not control its own writes does not own the
-  state.
+- **A system MAY declare and permit reads across a boundary.** What one domain exposes to another is a
+  declared surface. Only what is exposed is reachable (Conceptual Model, *surface*). Between members of a
+  composition, a fact travels as a published event or as the reply to a service request (CO-7).
+- **The governance applicable to the store authorizes a write across a boundary. Reach never does**
+  (Execution Model §6.2). A domain that can address another domain's state has not thereby gained the
+  right to change it. A run changes records only in its own subdomain (RC-4). So another domain can only
+  ask, and a workflow of the owner decides.
 - **A domain MUST NOT depend on another domain's internals.** It may depend on what the other
-  declares. It is not entitled to depend on what the other happens to do.
+  declares. What the other happens to do gives it no promise.
 - **Cross-domain dependence is declared, and so it is visible.** A composition can state which domains
   depend on which, because every dependence passed through a declaration.
 
-Where two domains are two authorities, the relation between them is **federation** (Governance
-Closure & Authority §9). Where they are two concerns of one authority, it is not federation. They are
-that authority's concerns. Calling the relation federation would assert two jurisdictions that nobody
-constituted.
+Where two domains are two authorities, the relation between them is **federation** (Governance Closure &
+Authority §9). Where they are two concerns of one authority, they remain that authority's concerns.
+
+Composition & Federation specifies how domains join through a manifest, what may pass between them and
+how a domain leaves.
 
 ## 8. Domain kinds
 
@@ -179,7 +251,7 @@ A domain's business may itself be governing something in the world, such as agen
 licences, access or people.
 
 **Such a domain is an application built with this family. It is not the governance this family
-defines**, and the two MUST NOT be conflated (Conceptual Model §5).
+defines**, and a reader MUST NOT conflate the two (Conceptual Model §5).
 
 | | Is | Governed by |
 |---|---|---|
@@ -194,7 +266,7 @@ that.
 
 ## 10. Adding and removing a domain
 
-- **Adding a domain is a governed transformation** of the system it joins (TR-1). The domain's
+- **A new domain arrives by a governed transformation** of the system it joins (TR-1). The domain's
   declarations are candidates. Each is determined admissible or refused like any other.
 - **A domain MUST NOT claim genesis.** A system's first transformation is its only one without a
   baseline (TR-15a). A domain introduced later, however whole and self-contained, is introduced by
@@ -202,6 +274,21 @@ that.
 - **Removing a domain is also a transformation.** It invalidates every reference to what it removed.
   A composition that keeps a reference to a removed domain's subject is inadmissible. The removal is
   what must be determined complete, not the absence noticed later.
+
+### 10.1 A subdomain becomes a domain
+
+A subdomain may one day need its own owner, its own releases, its own regulator or its own place to run.
+It then becomes a domain. Little changes, because its records and transactions already kept to themselves.
+
+| Before | After |
+|---|---|
+| its declarations belong to the old domain | each one has a new identity that names what it supersedes (Identity & Addressing §2.5) |
+| declared reads between the two | local copies, each with a source and a limit of age (CO-11) |
+| events inside one domain | published events between two members, under a manifest (CO-9) |
+| the old domain's owner decides | the new domain's owner decides, and its profile says which compositions it joins |
+
+The new domain's first snapshot is no genesis. Construction judges it against the platform's baseline
+(DP-11).
 
 ## 11. What this document does not specify
 
@@ -220,16 +307,16 @@ that.
   (§3.1).
 - **DP-2.** A domain's declarations MUST compose with applicable governance by dominance. A domain
   MUST NOT declare an obligation that contradicts one already applicable (§3.1).
-- **DP-3.** A domain MUST NOT be treated as an authority without satisfying the authority test, and
-  MUST NOT acquire jurisdiction by being named, bounded, deployed separately, or separately owned
+- **DP-3.** A realization MUST NOT treat a domain that fails the authority test as an authority, and a
+  domain MUST NOT acquire jurisdiction by being named, bounded, deployed separately, or separately owned
   (§4).
 - **DP-4.** A domain profile MUST state whether the domain claims to be an authority or is a concern
   (§5).
-- **DP-5.** A domain MUST have no private admission path. Its declarations are admitted as any others
-  are (§6).
+- **DP-5.** A domain MUST have no private admission path. Construction admits its declarations as it
+  admits any others (§6).
 - **DP-6.** A domain MUST change only through governed transformation against a baseline (§6, §10).
-- **DP-7.** A write across a domain boundary MUST be authorized by the governance applicable to the
-  store written, and MUST NOT be authorized by reach (§7).
+- **DP-7.** The governance applicable to the store written MUST authorize a write across a domain
+  boundary. Reach MUST NOT authorize it (§7).
 - **DP-8.** A domain MUST NOT depend on another domain's internals. Dependence MUST be on what the
   other declares (§7).
 - **DP-9.** Admitting a domain kind MUST NOT require an ontology revision, and a domain MUST NOT hold
@@ -237,6 +324,13 @@ that.
 - **DP-10.** A domain whose subject matter is governance MUST NOT thereby acquire authority over the
   platform (§9).
 - **DP-11.** A domain MUST NOT claim genesis (§10).
+- **DP-12.** A domain's policy MUST state the business capabilities it requires and the ones it permits
+  (§5.1).
+- **DP-13.** A domain MUST declare each of its subdomains and its purpose. Each atomic workflow and each
+  record type MUST name a declared subdomain of its own domain (§5.2).
+- **DP-14.** A declared relation between records MUST join record types of one subdomain. A record MUST
+  name a record of another subdomain only by reference (§5.3).
+- **DP-15.** A snapshot MUST NOT claim a domain profile in place of the profile that SN-7 requires (§1.1).
 
 ## 13. Conformance
 
@@ -245,7 +339,8 @@ claims, and what it accepts.
 
 A domain profile conforms when all of the following hold:
 
-- it declares its subjects, its governance and its authority position;
+- it declares its subjects, its capabilities, its subdomains, its governance and its authority position;
+- it stands beside the claimed platform profile, and never in its place;
 - it adds restriction without relaxing anything;
 - it holds no private admission path or vocabulary;
 - it depends on other domains only through what they declare;

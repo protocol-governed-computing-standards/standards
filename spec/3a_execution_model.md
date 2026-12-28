@@ -2,30 +2,50 @@
 
 ## 1. Scope
 
-This document specifies the semantics of **governed execution**. It covers:
+A run carries out one workflow. This document specifies what a run may do, and what anyone can conclude
+from it.
 
-- what happens when a governed system acts;
-- how workflows, capabilities, state, effects, events and outcomes relate to one another;
-- what a party may conclude about a run.
+| Question | Where to look |
+|---|---|
+| What is a run, in terms of the PGC Model? | §2 |
+| Who decides what happens next? | §3, traversal |
+| What does a step report, and what if it fails? | §4, outcomes |
+| Where do a step's inputs come from? | §5 |
+| How does a run change records or the world? | §§6–7 |
+| What is an event? | §8 |
+| Can a workflow contain other work? | §9, composition |
+| What if the declarations have no answer? | §11, refusal |
+| How do we check a run afterwards? | §12 |
 
-This is the first document of Part III. The Snapshot Standard governs what execution consumes. The
-Runtime Standard bounds the agent that performs it. The Capability Standard covers the units it
-dispatches. Evidence, Attestation & Provenance states what it must record. This document says what
-execution *is*.
+**Example (informative).** The workflow that accepts applicants has three steps.
 
-This document defines observable execution consequences **independently of the physical
-environment**. Nothing here assumes a process, a machine, a scheduler, a network or a number of
-nodes.
+> 1. Check the inputs. The step reports *passed* or *failed*.
+> 2. Read the applicant. The step reports *found* or *not found*.
+> 3. Move the applicant to *accepted*. The step reports *updated* or *not pending*.
+>
+> For each outcome, the workflow already states the next step or the end. The run reads that route and
+> follows it. Nobody decides the route while the run is under way.
+
+This is the first document of Part III. The others build on it:
+
+- the Snapshot Standard specifies what execution consumes;
+- the Runtime Standard bounds the agent that performs it;
+- the Component Standard specifies the units of work that steps call;
+- Evidence, Attestation & Provenance specifies what a run must record;
+- Records & Transactions specifies what a run changes;
+- Interaction specifies how a run starts.
+
+This document assumes no process, machine, scheduler, network or number of nodes.
 
 This document introduces the terms **traversal**, **routing**, **outcome vocabulary**, **declared
-composition** and **continuation**, and refines the Conceptual Model's **step**. The Conceptual Model, the Semantic Model or Part II defines
-every other term it uses.
+composition** and **continuation**, and refines the Conceptual Model's **step**. The Conceptual Model,
+the PGC Model or Part II defines every other term it uses.
 
-Keywords MUST, SHOULD, MAY per RFC 2119.
+The keywords MUST, SHOULD and MAY follow RFC 2119.
 
 ## 2. Execution as a governed transition
 
-Execution is the Semantic Model's transition schema applied to one subject:
+Execution is the PGC Model's transition schema applied to one subject:
 
 | | In execution |
 |---|---|
@@ -35,37 +55,28 @@ Execution is the Semantic Model's transition schema applied to one subject:
 | `S′` | the governed state after |
 | `ε` | the evidence of what was determined and what occurred |
 
-Everything the Semantic Model requires of a governed transition holds here without amendment:
+Everything the PGC Model requires of a governed transition holds here without amendment:
 
 - determination precedes effect;
-- the closure is evaluated completely;
+- the determination evaluates every rule the closure supplies;
 - a refused interaction leaves no residue;
-- evidence is produced.
+- every determination produces evidence.
 
-**Execution adds no semantics of its own.** It is not a second kind of governance operating at run
-time. It is the same determination, over a different subject, at a different moment.
+**Execution adds no semantics of its own.** It is the same determination, over a different subject.
 
 ## 3. Traversal without decision
 
-**Execution includes traversal.** Traversal is the execution of a declared workflow structure. In a
-traversal:
+<a id="term-traversal"></a>**Traversal** is the execution of a declared workflow structure. The system admits an interaction. It
+then follows the workflow step by step. Each step calls one operation. State changes and effects occur
+as declared, and the system writes evidence. No step invents behavior.
 
-- an interaction is admitted;
-- a workflow is traversed;
-- capabilities are dispatched;
-- results are produced;
-- state transitions and effects occur as declared;
-- evidence is written.
-
-No step invents behavior.
-
-*Refining the Conceptual Model's* **step**: within a run, a step is the unit traversal advances
-through, and the position at which a capability is dispatched. The Conceptual Model states what a
-step is. Execution adds where a step comes from: a step is a position the sealed representation
-carries, and it stays fixed for the duration of the run (§3.2).
+*Refining the Conceptual Model's* **step**: within a run, a step is the unit traversal advances through,
+and the position from which it calls one operation. The Conceptual Model states what a step is.
+Execution adds where a step comes from: a step is a position the sealed representation carries, and it
+stays fixed for the duration of the run (§3.2).
 
 ```
-sealed representation  →  workflow  →  capability  →  contract  →  effect
+sealed representation  →  workflow  →  step  →  declared operation  →  outcome
 ```
 
 The path taken is **a reading of the declarations, not a computation over them**.
@@ -82,37 +93,54 @@ The path taken is **a reading of the declarations, not a computation over them**
 
 Each step faithfully realizes behavior already determined (AI-1).
 
-**Behavioral origination is forbidden. Computation is not.** A capability may compute whatever its
-contract requires. That includes determining which of its declared outcomes obtains. Execution may
-not originate the behavioral rules that govern those computations, or the routing that follows them.
-The prohibition is on inventing the rules, not on evaluating under them.
+**A step may compute. It may not invent rules.** A component may compute whatever its contract requires.
+That includes which of its declared outcomes obtains. The declarations supply the rules for that
+computation and the routing that follows it.
 
 ### 3.2 Routing is data
 
-A workflow is a **governed structure of steps**. Traversal advances by *declared routing*. A step
-completes and reports one of its enumerated outcomes. That outcome selects the next step, by routing
-settled before execution began.
+A workflow is a **governed structure of steps**. <a id="term-routing"></a>**Routing** is the declared mapping from each
+outcome of a step to what follows it. Traversal advances by *declared routing*. A step completes and
+reports one of its enumerated outcomes. That outcome selects the next step, by routing settled before
+execution began.
 
-**Execution performs no routing logic of its own.** It does not decide where to go. It reads where to
-go. That is the difference between orchestration and traversal. It is also what makes a run a
-property of the sealed representation, not of the engine.
+**Execution reads where to go. It never decides.** So the sealed representation determines a run, and
+the engine does not.
 
 - Routing MUST be resolvable from the sealed representation alone.
-- Routing MUST NOT be computed from a payload, an environment, an accumulated state, or the identity
-  of a caller.
-- A step MUST NOT be added, removed, or rerouted during a run (AI-11).
+- An executing agent MUST NOT compute routing from a payload, an environment, an accumulated state,
+  or the identity of a caller.
+- An executing agent MUST NOT add, remove, or reroute a step during a run (AI-11).
+
+### 3.3 What a step may call
+
+Each step resolves to **one** operation. The profile states which forms of call its platform admits.
+Common forms are:
+
+- a component contract, which computes something or acts outside the system (Component Standard);
+- a state operation, which reads or changes a record (Records & Transactions §4);
+- a service request, which asks another member (Composition & Federation §7.3).
+
+### 3.4 What a workflow takes in
+
+**A workflow takes only the inputs it uses.** Each input serves a decision, a change or a computation of
+that workflow. An input that serves none only collects facts about people. An optional input states the
+value it has when it is empty.
+
+**A workflow that changes an existing record names that record in an input.** The system then knows,
+before the run starts, which record the run concerns. It can keep runs on that record in order.
 
 ## 4. Outcomes
 
 An **outcome** is one of the enumerated results a step's contract declares. The set of outcomes a
-contract declares is its **outcome vocabulary**, and that set is closed.
+contract declares is its <a id="term-outcome-vocabulary"></a>**outcome vocabulary**, and that set is closed.
 
 ### 4.1 Outcomes are the only routing signal
 
 Traversal advances on outcomes and on nothing else. Execution MUST NOT route on a returned value, an
 error class, a state inspection, or anything a contract did not declare as an outcome.
 
-A conforming capability produces only outcomes its governing contract declares. A realization can
+A conforming component produces only outcomes its governing contract declares. A realization can
 still produce a result that is not a declared outcome. That is why refusal exists. When it happens,
 the execution is non-conforming, and execution **MUST NOT route on that result**. Three things are
 distinct here and MUST stay so:
@@ -123,20 +151,19 @@ distinct here and MUST stay so:
 
 **The obligation falls on the second and third, never on the first.** No obligation of this family
 forbids a realization from *producing* an undeclared result. Nothing could enforce that, and an
-obligation nothing can refuse is not in force (EN-1). What is forbidden is **admitting** one. Admitting
-means routing on it, recording it as an outcome, letting an effect follow from it, or treating it as
+obligation nothing can refuse is not in force (EN-1). The family forbids **admitting** one. To admit
+one means routing on it, recording it as an outcome, letting an effect follow from it, or treating it as
 anything but the occasion for refusal. **Execution must detect an undeclared result. It must not
 tolerate one.** A realization that could not detect it could not refuse it either.
 
 ### 4.2 Failure is a declared outcome
 
-**The negative path is as declared as the positive one.** A capability that can fail declares its
-failure outcomes alongside its successes. The routing for each is settled before execution.
+**The negative path is as declared as the positive one.** A component that can fail declares its
+failure outcomes alongside its successes. Construction settles the routing for each before execution.
 
-Conventional runtimes concentrate origination here. Retries, fallbacks, defaults and degraded modes
-are all invented at the moment of need. In a governed system, each of those that exists at all is a
-declared outcome with declared routing. **A recovery path nobody declared is behavior nobody
-governed.** It appears exactly when the system is least observed.
+Many systems invent retries, fallbacks and defaults at the moment of need. In a governed system, each of
+those is a declared outcome with declared routing. **A recovery path nobody declared is behavior nobody
+governed.**
 
 ### 4.3 An unrouted outcome is a refusal
 
@@ -155,40 +182,40 @@ stays in place as the safeguard for any case construction did not reach.
 ### 4.4 An outcome named for refusal is not a refusal
 
 A profile or a contract chooses its outcome vocabulary (§14). Either one may name an outcome
-`refused`, `denied` or `rejected`. **Such an outcome is a declared result of a capability. It is not
-a governance refusal, and the two MUST NOT be conflated.**
+`refused`, `denied` or `rejected`. **Such an outcome is a declared result of a component. It is not
+a governance refusal, and a system MUST NOT conflate the two.**
 
 | | What happened | What follows |
 |---|---|---|
 | **a governance refusal** (Enforcement & Refusal §6) | a proposal was not permitted | nothing proceeds; the refusal is evidenced with what refused it, under what closure and authority (EN-8) |
-| **an outcome named for refusal** | the capability completed and reported a declared result | traversal routes on it like any other outcome, and something proceeds |
+| **an outcome named for refusal** | the component completed and reported a declared result | traversal routes on it like any other outcome, and something proceeds |
 
-The collision is not just about words. EN-8 requires a refusal to establish **that nothing
-proceeded**. An outcome exists to be routed on, and routing is proceeding. Suppose a realization
-treats a routed outcome as discharging a governance refusal. It has then recorded that nothing
-proceeded while something did. A party checking the evidence cannot tell which happened.
+EN-8 requires a refusal to establish **that nothing proceeded**. An outcome exists to be routed on, and
+routing is proceeding. Suppose a realization treats a routed outcome as discharging a governance
+refusal. It has then recorded that nothing proceeded while something did. A party checking the evidence
+cannot tell which happened.
 
 So a contract or profile that uses such a name carries the distinction explicitly:
 
-- the outcome is the capability's report about its own subject matter;
-- the refusal is a determination about whether the capability could be reached at all;
+- the outcome is the component's report about its own subject matter;
+- the refusal is a determination about whether the component could be reached at all;
 - no evidence of the first is evidence of the second.
 
-**Where the distinction cannot be carried, change the name.** The family reserves no outcome names,
+**Where a name cannot carry the distinction, change the name.** The family reserves no outcome names,
 and it does not need to. This section fixes what a name may not do, whatever the name is.
 
 ### 4.5 A captured input is judged before it routes
 
-A non-deterministic capability produces a captured input (Conceptual Model, *captured input*).
-**Neither the captured input, nor the outcome of the capability that produced it, may select a
+A non-deterministic component produces a captured input (Conceptual Model, *captured input*).
+**Neither the captured input, nor the outcome of the component that produced it, may select a
 route.** Traversal reaches routing through a deterministic step that evaluates the captured input
 and reports one of its own declared outcomes.
 
-- A step that dispatches a non-deterministic capability MUST have one declared continuation. Its
+- A step that dispatches a non-deterministic component MUST have one declared continuation. Its
   outcome selects nothing.
-- Where the non-deterministic capability fails to produce a value, execution refuses (§11). It does
+- Where the non-deterministic component fails to produce a value, execution refuses (§11). It does
   not route on the failure.
-- The captured input MUST be recorded before anything consumes it (Capability Standard §5.3).
+- The system MUST record the captured input before anything consumes it (Component Standard §5.3).
 
 The rule keeps routing where §3.2 puts it. Every route still follows a declared outcome of a
 deterministic determination. A non-deterministic value may influence a route only after a
@@ -219,16 +246,36 @@ execution began.**
 Execution does not decide *that* the state changes, or *how*, any more than it decides which step
 comes next. It realizes a transition the declarations already settled.
 
-This closes the last route by which authority could re-enter. If execution owned a system's state,
-it would own behavior through the back door. What a system may become is part of what it may do.
+What a system may become is part of what it may do. So the declarations settle both. Records &
+Transactions specifies how one run's changes take effect together.
 
 ### 6.2 Ownership
 
 - Every governed store has a declared owner.
-- **A governed store MUST be written only through a declared transition authorized by the governance
-  applicable to that store.** Ownership means the owner controls that authorization. It does not mean
-  writes may never cross a boundary. What is forbidden is authority gained by reach: **nothing gains
-  write authority merely by being able to address or access a store** (AI-2).
+- **A system MUST write a governed store only through a declared transition that the governance
+  applicable to that store authorizes.** Ownership means the owner controls that authorization. It does
+  not give anyone else direct write access. Another subdomain or domain may ask for a change. The owning
+  subdomain's workflow then decides it, in a run of its own (RC-2, RC-4). **Nothing gains write authority
+  merely by being able to address or access a store** (AI-2).
+
+### 6.3 What a store declares
+
+**A store declares what it holds, so nothing about its contents is left for execution to decide.**
+
+- **A store declares each kind of entity.** A governed store MUST declare each kind of entity it holds,
+  with a closed set of typed fields and the fields that identify an entity.
+- **An entity keeps its identity.** No transition can change the fields that identify an entity.
+  An entity whose identity could change would become a different entity without any declaration
+  saying so.
+- **A store declares its relations.** A store that relates entities MUST declare each relation. The
+  declaration names the two kinds of entity it joins and states its cardinality.
+- **A lifecycle is coherent.** Where a store declares the states an entity passes through, every
+  declared state MUST be reachable from an initial state. Every state that is not final MUST have a
+  declared transition out of it. A state nothing reaches is dead declaration. A state nothing leaves
+  traps every entity that enters it.
+
+These are properties of the declarations, so construction can check them before anything runs. A record
+type is the declaration of one kind of entity, and Records & Transactions builds on these rules.
 
 ## 7. Effects and the mutation boundary
 
@@ -236,41 +283,43 @@ An **effect** is a change that reaches beyond the system's own governed state.
 
 - **The set of ways a system can affect anything is closed and declared** (AI-13). There is no
   implicit write path, no incidental output and no side channel.
-- **Execution MUST respect the effect boundary its governing contract declares.** A capability
+- **Execution MUST respect the effect boundary its governing contract declares.** A component
   declared as non-effecting MUST NOT produce an external effect, and MUST NOT reach one indirectly.
-  The Capability Standard owns which distinctions of capability exist, what they are called, and how
-  a capability declares which one it is. This document specifies only that the declared boundary
+  The Component Standard owns which distinctions of component exist, what they are called, and how
+  a component declares which one it is. This document specifies only that the declared boundary
   binds execution.
 
-The boundary exists for enumerability. A system whose effects all pass through declared surfaces can
-state what it can do to the world. A system whose effects can originate anywhere cannot, and no
-amount of inspection recovers the answer.
+So a system can list everything it can do to the world.
 
 ## 8. Events
 
 An **event** records that a declared moment occurred. It is evidential (Governance Semantic Ontology
 §4.1), and it governs nothing.
 
-- **An event MUST NOT itself cause a subsequent execution.** Any subsequent activity MUST arise from a
+- **An event MUST NOT by itself cause a subsequent execution.** Any subsequent activity MUST arise from a
   declared interaction or from the declared execution structure.
-- No subscription exists by which recording something causes something else to happen.
+- **Recording an event causes nothing.** A receiver may declare that it waits for an event. That
+  declaration is an interaction. It delivers the event to the receiver, and the receiver's own
+  governance decides whether a run starts.
 
-The reason: an event that could cause execution would turn the record of what happened into a cause
-of what happens next. A system's history would become an input to its determinations.
+The event supplies the occasion and its declared values, which the receiver takes through its start path.
+The receiver never reads the sender's trace or evidence to decide what to do (EV-4). Its own declarations
+and the current state decide. So a system's history never becomes a rule. Interaction specifies the start
+path, the grant and the delivery.
 
 ## 9. Composition
 
-- **Any composition, repetition, nesting, or concurrency that affects execution MUST be represented in
-  the governed structure before execution begins, and MUST NOT be introduced by the executing
-  agent.** This document does not specify how a structure represents these, whether through a step,
-  a declared relation or another form.
-- **Every level of a declared composition is traversal.** A **declared composition** is a contract
+- **The governed structure MUST represent any composition, repetition, nesting, or concurrency that
+  affects execution before execution begins. The executing agent MUST NOT introduce any of them.** This
+  document does not specify how a structure represents these, whether through a step, a declared
+  relation or another form.
+- **Every level of a declared composition is traversal.** A <a id="term-declared-composition"></a>**declared composition** is a contract
   realized as governed steps, each dispatching a contract of its own. Each composed step is a step.
   It reports one of the outcomes its dispatched contract declares. It advances only by the
-  **continuation** the composition declares for that outcome: the next composed step, an end of the
+  <a id="term-continuation"></a>**continuation** the composition declares for that outcome: the next composed step, an end of the
   composition with a declared outcome, or a route. Every requirement on steps holds at every level
   (EX-18).
-- Composition rules are declared and settled before execution. Two workflows are related only when a
+- Declarations settle the composition rules before execution. Two workflows are related only when a
   declaration relates them. Running side by side or sharing state does not relate them.
 - A step's result MUST conform to the surface its governing contract declares. **Execution may route
   a result. It may not redefine one.**
@@ -279,14 +328,14 @@ of what happens next. A system's history would become an input to its determinat
 
 **A workflow cannot tell how an interaction arrived, and MUST NOT be able to.**
 
-Execution receives interactions in the canonical semantic form that the applicable interaction
-boundary defines. It **MUST NOT vary its behavior according to the transport or arrival mechanism**.
-A canonical semantic form is required. This document does not specify what form it takes. A workflow
-that could detect its transport could behave differently per caller. That is origination by another
-name. It would make behavior a property of the arrival path, not of the declarations.
+Execution receives interactions in the canonical semantic form that the applicable interaction boundary
+defines. It **MUST NOT vary its behavior according to the transport or arrival mechanism**. The boundary
+requires a canonical semantic form. This document does not specify what form it takes. A workflow that
+could detect its transport could behave differently per caller. That is origination by another name. It
+would make behavior a property of the arrival path, not of the declarations.
 
 The Governed Interaction Boundary owns the mechanics of the boundary. This document specifies that
-execution sits *behind* it. Nothing about how an interaction was carried may reach the traversal.
+execution sits *behind* it. The traversal never sees how an interaction was carried.
 
 ## 11. Refusal
 
@@ -294,13 +343,8 @@ Execution may meet a case the declarations do not answer: an unresolvable refere
 outcome, an undeclared condition, or a violated obligation. Then it **refuses**. It does not
 improvise, default or degrade.
 
-Refusal does not originate behavior. It is **the enforcement of the declarations' boundary**, and it
-is execution's one governance function. Where the declarations answer, execution realizes. Where they
-do not, execution refuses. In neither case does it decide.
-
-A system that refuses where its declarations run out shows that the declared world is closed. A
-system that improvises there shows that it was never closed. Every earlier guarantee weakens by the
-same amount.
+Refusal is **the enforcement of the declarations' boundary**. Where the declarations answer, execution
+realizes. Where they do not, execution refuses. In neither case does it decide.
 
 ## 12. What a run establishes
 
@@ -333,8 +377,8 @@ decision.
   concurrency is not engineered into the agent that performs execution.
 - **Executions MUST NOT depend on undeclared ambient state.** Where independence is declared, no
   undeclared shared state or interaction may introduce a dependency between executions. Executions
-  may interact through governed state where declarations establish that they do. What is excluded is
-  dependency nobody declared.
+  may interact through governed state where declarations establish that they do. This rule excludes
+  only dependency nobody declared.
 
 This document requires no concurrency and forbids none. It requires that a system declare whatever
 independence it exploits. Then a run's meaning does not depend on how much parallelism the substrate
@@ -347,7 +391,7 @@ happened to apply.
   execution means.
 - **The agent.** The Runtime Standard owns what performs execution and how it is organized
   internally.
-- **The capability model.** The Capability Standard owns contracts, kinds of capability and bindings.
+- **The component model.** The Component Standard owns contracts, kinds of component and bindings.
 - **The outcome vocabulary.** A profile selects which outcomes a system's contracts declare. This
   family does not.
 
@@ -357,37 +401,51 @@ happened to apply.
   representation already determined (§3).
 - **EX-2.** Traversal MUST advance only on declared outcomes, according to routing resolvable from the
   sealed representation alone (§3.2, §4.1).
-- **EX-3.** Routing MUST NOT be computed from payload, environment, accumulated state, or caller
-  identity (§3.2).
-- **EX-4.** The structure traversed MUST NOT be added to, removed from, or rerouted during a run
-  (§3.2).
-- **EX-5.** A result a contract does not declare as an outcome MUST NOT be routed on, admitted into
-  the governed transition, or recorded as an outcome, and MUST produce refusal. An outcome for which
-  no routing is declared MUST produce refusal (§4.1, §4.3).
-- **EX-6.** Failure paths MUST be declared outcomes with declared routing. No recovery, retry,
-  fallback, or degraded path MUST exist that the declarations did not specify (§4.2).
-- **EX-7.** A step's inputs MUST be resolved from declared references, and MUST NOT be searched for
-  or inferred (§5).
+- **EX-3.** An executing agent MUST NOT compute routing from payload, environment, accumulated state,
+  or caller identity (§3.2).
+- **EX-4.** An executing agent MUST NOT add to, remove from, or reroute the structure it traverses
+  during a run (§3.2).
+- **EX-5.** An executing agent MUST NOT route on a result that a contract does not declare as an
+  outcome, admit it into the governed transition, or record it as an outcome. Such a result MUST produce
+  refusal. An outcome for which no routing is declared MUST produce refusal (§4.1, §4.3).
+- **EX-6.** Failure paths MUST be declared outcomes with declared routing. A realization MUST NOT
+  provide an undeclared recovery, retry, fallback or degraded path (§4.2).
+- **EX-7.** An executing agent MUST resolve a step's inputs from declared references. It MUST NOT
+  search for or infer them (§5).
 - **EX-8.** Every change to governed state MUST be a transition the declarations determined,
   including its target and its permitting conditions (§6.1).
-- **EX-9.** A governed store MUST be written only through its owner's declarations (§6.2).
-- **EX-10.** The set of effects a system can produce MUST be closed and declared. No implicit effect
-  path MUST exist (§7).
-- **EX-11.** An event MUST NOT trigger execution (§8).
+- **EX-9.** A system MUST write a governed store only through its owner's declarations (§6.2).
+- **EX-10.** The set of effects a system can produce MUST be closed and declared. A realization MUST NOT
+  provide an implicit effect path (§7).
+- **EX-11.** An event MUST NOT by itself trigger execution. A run MAY begin on an event only along a
+  start path its receiver declares, under a grant the receiver's governance admits. The determination to
+  start MUST rest on that path, that grant and the current governed state (§8).
 - **EX-12.** A step's result MUST conform to its governing contract's declared surface (§9).
-- **EX-13.** No property of how an interaction arrived MUST be observable to the traversal (§10).
+- **EX-13.** Traversal MUST NOT observe how an interaction arrived (§10).
 - **EX-14.** Where the declarations do not answer, execution MUST refuse, and MUST NOT default,
   improvise, or degrade (§11).
 - **EX-15.** An execution MUST produce enough evidence for the path taken to be independently checked
   against the sealed representation (§12).
-- **EX-16.** An outcome MUST NOT be treated as a governance refusal, whatever it is named. A refusal
-  MUST NOT be reported as a routable outcome (§4.4, EN-8).
-- **EX-17.** A captured input, and the outcome of the non-deterministic capability that produced it,
+- **EX-16.** A system MUST NOT treat an outcome as a governance refusal, whatever its name. It
+  MUST NOT report a refusal as a routable outcome (§4.4, EN-8).
+- **EX-17.** A captured input, and the outcome of the non-deterministic component that produced it,
   MUST NOT select a route. They MAY influence routing only through the declared outcome of a
   deterministic step that evaluates the captured input (§4.5).
 - **EX-18.** At every level of a declared composition, an outcome for which no continuation is
   declared MUST produce refusal. Execution MUST NOT proceed past it, and MUST NOT treat a missing
   continuation as a default (§4.3, §9).
+- **EX-19.** A governed store MUST declare each kind of entity it holds, with a closed set of typed
+  fields and the fields that identify an entity. Every transition MUST leave those identifying fields
+  unchanged (§6.3).
+- **EX-20.** Each relation between stored entities MUST name the two declared kinds of entity it
+  joins and state its cardinality (§6.3).
+- **EX-21.** Where a store declares a lifecycle, every declared state MUST be reachable from an
+  initial state, and every state that is not final MUST have a declared transition out of it (§6.3).
+- **EX-22.** Each step MUST resolve to exactly one operation, in a form of call that the profile admits
+  (§3.3).
+- **EX-23.** A workflow MUST take only inputs that serve its decision, its changes or its computations.
+  An optional input MUST state its value when empty (§3.4).
+- **EX-24.** A workflow that changes an existing record MUST name that record in an input (§3.4).
 
 ## 16. Conformance
 

@@ -2,49 +2,74 @@
 
 ## 1. Scope
 
-This document specifies the **governed interaction boundary**. The boundary admits an interaction
-from outside a governed system to governed execution, and projects a governed outcome back out. It
-does both **protocol-neutrally**.
+People and programs reach a system in many ways: a web page, a command line, a message. The system should
+do the same thing whichever way they choose. The **governed interaction boundary** makes that possible. It
+admits a request from outside to governed execution, and carries the result back out. It does both
+**protocol-neutrally**.
 
-This document opens Part V. The Execution Model requires execution to sit *behind* this boundary and
-to be unable to observe how an interaction arrived (EX-13). This document specifies the boundary
-itself. Governed Inspection specifies the other way to reach a governed system: by asking about it,
-not acting on it.
+| Question | Where to look |
+|---|---|
+| What must stay apart at the edge of a system? | §§2–3 |
+| How does a request find the right work? | §§4–5 |
+| What must be declared before a request may enter? | §6 |
+| How does the system know who is asking? | §6.2 |
+| What goes back to the caller? | §7, §9 |
+| What may the code that speaks a protocol decide? | §10 |
+| When are these things settled? | §12, before any request arrives |
 
-This document specifies a **semantic contract**, not a realization. Wire protocols, serializations,
-adapters, artifact kinds and envelope shapes may vary freely. Nothing here requires HTTP, RPC, a
-command line, a queue, or any successor to them.
+The Execution Model requires execution to sit *behind* this boundary, unable to observe how an
+interaction arrived (EX-13). Interaction specifies how any trigger starts a run. This document adds what
+a request from outside needs. Governed Inspection specifies the other way to reach a system: a party asks
+about it and changes nothing.
+
+Wire protocols, serializations, adapters, artifact kinds and envelope shapes may vary freely.
 
 This document introduces the terms **external protocol**, **protocol adapter**, **external protocol
 binding**, **operation identity**, **ingress contract**, **egress contract**, **canonical
 interaction form**, **governed executable target**, **governed result**, **result class**, and
 **response projection**.
 
-### 1.1 Two terms that need holding apart
+### 1.1 One request, there and back
+
+This example is informative.
+
+> 1. A reviewer presses *Accept* on a web page. An adapter receives the web message and checks that it is
+>    well formed.
+> 2. A binding says that this web address means the operation "accept applicant".
+> 3. The ingress contract for that operation takes two inputs: the applicant and the reviewer's grounds.
+> 4. The system checks who is asking, and whether a reviewer may start this work.
+> 5. The workflow runs. It ends with the outcome *applicant accepted*.
+> 6. The egress contract maps that outcome to the result class *accepted*, and lets the applicant's new
+>    state out.
+> 7. The adapter turns the answer into a web page.
+>
+> The next day the reviewer uses a command line. Another adapter and another binding do steps 1, 2 and 7.
+> Steps 3 to 6 stay exactly the same.
+
+### 1.2 Two terms to keep apart
 
 | Term | Belongs to | Says |
 |---|---|---|
-| **outcome** | Capability Standard | one of a contract's enumerated results; what traversal routes on, *inside* execution |
+| **outcome** | Component Standard | one of a contract's enumerated results; what traversal routes on, *inside* execution |
 | **result class** | this document | the protocol-neutral classification of a governed result, for projection *outward* |
 
-The two operate at different levels and MUST NOT be merged. An outcome selects the next step. A
-result class classifies what leaves the system. A boundary that routed on outcomes would be inside
-execution. An execution that routed on result classes would be observing its own boundary.
+A system MUST NOT merge the two. An outcome selects the next step. A result class classifies what leaves
+the system. A boundary that routed on outcomes would be inside execution. An execution that routed on
+result classes would be observing its own boundary.
 
-Keywords MUST, SHOULD, MAY per RFC 2119.
+The keywords MUST, SHOULD and MAY follow RFC 2119.
 
 ## 2. Four separations
 
-The boundary exists to keep apart four things that are normally blended. **This separation is the
-whole of the model.** Everything below elaborates it.
+The boundary keeps apart four things that people normally blend. **This separation is the whole of the
+model.**
 
 ```
 protocol mechanics  ≠  interaction identity  ≠  governed execution  ≠  outcome projection
 ```
 
-- **Protocol mechanics**: how bytes or messages are exchanged. It is external to governed interaction
-  semantics. An external protocol may of course be governed by something of its own. *This* system's
-  declarations do not govern it.
+- **Protocol mechanics**: how bytes or messages are exchanged. It is external. Something of its own may
+  govern a protocol, but *this* system's declarations do not.
 - **Interaction identity**: *which* governed interaction is meant. It is governed.
 - **Governed execution**: *what* runs. It is governed, and orthogonal to the boundary.
 - **Outcome projection**: how a governed result is represented back out. It is external.
@@ -80,9 +105,9 @@ The boundary is a **ring around governed execution**, not a step within it.
 **Ingress and egress are contracts at the edge, never execution stages.** A realization MUST NOT
 model the boundary as an inline step in an execution structure.
 
-The distinction is not just about presentation. A boundary modelled as a stage becomes routable,
-reachable from within, and orderable relative to other steps. Once execution can reach its own
-boundary, it can observe how an interaction arrived, and EX-13 forbids that.
+A boundary modelled as a stage becomes routable, reachable from within, and orderable relative to other
+steps. Once execution can reach its own boundary, it can observe how an interaction arrived, and EX-13
+forbids that.
 
 Authority, context and evidence are **cross-cutting**. They span the interaction instead of occupying
 a position in it, and they are not stages either.
@@ -93,21 +118,20 @@ The boundary consists of three distinct relationships, never one flat resolution
 
 | | Relates | Answers |
 |---|---|---|
-| **Identification** | external protocol binding → operation identity | which governed operation is meant? |
+| **Selection** | external protocol binding → operation identity | which governed operation is meant? |
 | **Admission** | operation identity → applicable ingress contract | under what governed contract may it enter? |
 | **Invocation** | ingress contract → governed executable target | what governed execution is invoked? |
 
-A **governed executable target** is the governed execution an admitted interaction invokes: the thing
-an ingress contract names to run. Governed declarations resolve the executable target.
-**The boundary selects a target. It does not determine what that target means.** The target's own
-contract does.
+A <a id="term-governed-executable-target"></a>**governed executable target** is the governed execution that an ingress contract names to run when
+it admits an interaction. Governed declarations resolve the executable target. **The boundary reaches
+a target. It does not determine what that target means.** The target's own contract does.
 
-Merging the three produces a single lookup from a protocol selector to something executable. In that
-arrangement a route determines behavior, and changing a protocol changes what runs.
+A design that merges the three produces a single lookup from a protocol selector to something executable.
+Then a route determines behavior, and a change of protocol changes what runs.
 
 ## 5. Operation identity
 
-An **operation identity** is the stable, protocol-neutral identity of a governed interaction: an
+An <a id="term-operation-identity"></a>**operation identity** is the stable, protocol-neutral identity of a governed interaction: an
 addressable identity in the governed system, independent of any protocol, executable target or
 representation.
 
@@ -123,26 +147,59 @@ representation.
 
 ## 6. Ingress
 
-An **ingress contract** declares admission for one operation identity. It declares:
+An <a id="term-ingress-contract"></a>**ingress contract** declares admission for one operation identity. It declares:
 
 | Declares | Meaning |
 |---|---|
 | **operation identity** | which interaction it admits |
 | **input contract** | *by reference* — a named, declared contract, never request-time schema logic |
-| **context requirements** | the authority and context the interaction requires |
+| **context requirements** | the standing, authority and context the interaction requires |
 | **invocation binding** | the governed executable target the operation reaches |
 
-- **An ingress contract carries no execution logic**, no capability semantics and no effects. It is a
+- **An ingress contract carries no execution logic**, no component semantics and no effects. It is a
   membrane, not a step. It names an invocation target. A reference is not a semantics, and the
   contract says nothing about what that target does.
 - Construction determines its resolution. Execution enforces the constructed boundary and **MUST NOT
   interpret arbitrary semantics at interaction time** (AI-5, GC-5).
-- An interaction whose operation identity has no applicable ingress contract is **refused**. It is not
-  passed through, not defaulted to a general handler, and not resolved by similarity.
+- **Authority reaches the record, not only the operation.** Where an interaction names a record of
+  governed state, its context requirements MUST cover authority over that record. A principal with
+  standing to invoke an operation may still lack authority over the record it names. Execution MUST
+  refuse that principal (Execution Model §6.2).
+- The system **refuses** an interaction whose operation identity has no applicable ingress contract. It
+  uses no general handler and no similar operation in its place.
+
+### 6.1 How this meets the start path and the grant
+
+A request from outside becomes a **command**, one of the five triggers of Interaction §3. Each declaration
+answers its own question:
+
+| Question | Answered by |
+|---|---|
+| Which operation does the caller mean? | the external protocol binding (§10) |
+| Which workflow does the operation reach, with which inputs? | the ingress contract, which holds the start path for the command (Interaction §4) |
+| Who may ask, and which facts must the platform have proved? | the grant (Interaction §4) |
+| How does the platform prove those facts? | the identification (§6.2) |
+
+So the grant supplies the context requirements of the ingress contract. The system checks them in the
+order of Interaction §5.
+
+### 6.2 Who is asking
+
+An **identification** ties a declared party to a principal that the platform recognizes (PGC Model §2.5).
+It states the method, the facts that the method proves, how long the proof lasts and what anyone takes on
+trust. For example, a link sent by mail proves that a person controls an address. It leaves open who
+reads that mailbox. A name that a caller only states proves nothing.
+
+**The platform offers the methods, and a domain chooses among them.** A domain may rely only on an
+identification that its platform's boundary supports. Construction refuses any other. Otherwise a grant
+would need a fact that nobody can ever prove.
+
+**The adapter carries the proof. It does not judge it.** The adapter may receive a link, a key or a
+certificate. The system judges it by the declared identification (IB-7).
 
 ## 7. Egress
 
-An **egress contract** declares how a governed outcome is projected outward. It declares:
+An <a id="term-egress-contract"></a>**egress contract** declares how a governed outcome is projected outward. It declares:
 
 | Declares | Meaning |
 |---|---|
@@ -153,6 +210,12 @@ An **egress contract** declares how a governed outcome is projected outward. It 
 - **A governed result exists independently of the boundary.** The egress contract *projects* it. It
   does not own it, and it MUST NOT alter it. What leaves may be less than the result, but it may not
   be other than the result (PJ-4).
+- **Every outcome has an answer.** The contract maps each outcome that the target can reach to exactly one
+  result class. An interaction may also end without an outcome, such as when the system refuses the start
+  or the run fails. The caller then receives a result class that says so.
+- **An answer releases only what policy permits.** Protected values, and outcomes that would reveal one,
+  leave only through a disclosure (Evidence, Attestation & Provenance §13).
+- **An answer reports only what survives a restart** (RT-16).
 - Like ingress, egress carries no execution logic. It is a declaration applied at interaction time,
   not a decision engine consulted then.
 - **Evidence exposure is declared, not incidental.** Which evidence leaves the boundary is a governed
@@ -161,7 +224,7 @@ An **egress contract** declares how a governed outcome is projected outward. It 
 
 ## 8. The canonical interaction form
 
-Ingress and egress operate over a **canonical interaction form**: a representation-independent
+Ingress and egress operate over a <a id="term-canonical-interaction-form"></a>**canonical interaction form**: a representation-independent
 statement of what was asked and what resulted.
 
 - **All conforming adapters MUST normalize ingress into the applicable canonical interaction
@@ -180,30 +243,32 @@ statement of what was asked and what resulted.
 
 ## 9. Result class and response projection
 
-A **governed result** is what a governed execution produced, as the governed system holds it, before
+A <a id="term-governed-result"></a>**governed result** is what a governed execution produced, as the governed system holds it, before
 anything is projected outward. A result class classifies it, and a response projection represents
 it. Neither the classification nor the representation is the result.
 
-A **result class** is a member of a governed, protocol-neutral set that classifies a governed result
+A <a id="term-result-class"></a>**result class** is a member of a governed, protocol-neutral set that classifies a governed result
 for projection outward.
 
 - **A result class MUST carry no external representation semantics**: no status code, no error number
   and no exit value. A set of result classes that mirrors one protocol's status vocabulary has
   imported that protocol into the governed system.
-- **The mapping from result class to external representation is response projection, and the adapter
-  owns it.** It is never part of an egress contract. If it sat inside the boundary, the governed
-  system would gain an opinion about a protocol it should be independent of.
+- <a id="term-response-projection"></a>**Response projection is a protocol adapter's mapping from a result class to an external
+  representation, and the adapter owns it.** It is never part of an egress contract. If it sat inside
+  the boundary, the governed system would gain an opinion about a protocol it should be independent
+  of.
+- **A small set is usually enough.** One system uses four: *accepted*, *refused*, *invalid* and
+  *unavailable*. This set is an example.
 - **An outcome whose meaning is domain-specific is a domain result, not a result class.** Result
   classes classify at the boundary. Domain meaning travels in the projected result.
 
 ## 10. Adapters and bindings
 
-An **external protocol** is a means of exchanging messages with the world outside the governed
-system: a wire protocol, a serialization or a calling convention, in whatever form. It is protocol
-mechanics and nothing more (§2). Something of its own may well govern it, but this system's
-declarations do not. Nothing about a governed interaction follows from which protocol carried it.
+An <a id="term-external-protocol"></a>**external protocol** is a means of exchanging messages with the world outside the governed system: a
+wire protocol, a serialization or a calling convention. It is protocol mechanics and nothing more (§2).
+Nothing about a governed interaction follows from which protocol carried it.
 
-A **protocol adapter** translates between an external protocol and the canonical interaction form.
+A <a id="term-protocol-adapter"></a>**protocol adapter** translates between an external protocol and the canonical interaction form.
 
 - **An adapter is non-authorial.** It translates mechanics and **determines no governed or domain
   semantics**. It does not decide what an interaction means, what may be admitted, what a result
@@ -215,7 +280,7 @@ A **protocol adapter** translates between an external protocol and the canonical
 - An adapter that makes any governed determination has become an ungoverned authority at the edge.
   Its determination is invisible to everything that governs what happens next.
 
-An **external protocol binding** maps a protocol selector, such as a route, a method name, a verb or
+An <a id="term-external-protocol-binding"></a>**external protocol binding** maps a protocol selector, such as a route, a method name, a verb or
 a command, to an operation identity.
 
 - The binding is protocol-specific. **Whether it is itself a governed artifact is a realization
@@ -228,11 +293,12 @@ The applicability of an operation identity, an ingress contract and an egress co
 determined **within an applicable governance scope** (CA-7).
 
 - **A realization MUST NOT silently combine contracts from incompatible governance scopes.**
-- One stable operation identity MAY resolve to different contracts across *different* scopes, such as
-  a version, a tenant or an authority context. Each resolution must stay within one scope, and the
-  scope must be determined, not assumed.
+- One stable operation identity MAY resolve to different contracts across *different* scopes, such as a
+  snapshot, a tenant or an authority context. Each resolution must stay within one scope, and the scope
+  must be determined, not assumed.
 - Within one scope, resolution is single-valued. Two applicable ingress contracts for one operation
-  identity is a defect and MUST be refused. It is never resolved by precedence or specificity.
+  identity is a defect, and a realization MUST refuse it. A realization never resolves it by
+  precedence or specificity.
 
 ## 12. The boundary is declared and sealed
 
@@ -245,15 +311,15 @@ declare boundary contracts → construct and govern → seal → execution reads
 Boundary contracts are governed artifacts. They are admitted, determined against the invariants of
 §15, and sealed into the representation execution consumes (SN-4).
 
-**Execution MUST NOT read or author boundary declarations at interaction time.** Nothing determined a
-boundary assembled when an interaction arrives. Whatever happened to be present at that moment
-decided what it admits.
+**Execution MUST NOT read or author boundary declarations at interaction time.** Suppose a system
+assembled its boundary when a request arrived. Whatever happened to be present at that moment would then
+decide what it admits.
 
 ## 13. Before any boundary
 
 The boundary presupposes a governed system to interact with. **Genesis precedes every interaction.**
 The first transformation and the first snapshot are not reached through this boundary, because
-nothing yet exists to admit an interaction into (Semantic Model §11, Governed Transformation §12).
+nothing yet exists to admit an interaction into (PGC Model §11, Governed Transformation §12).
 
 It follows that **a realization MUST NOT constitute a system through its interaction boundary.**
 Consider an ingress contract that admits an interaction whose effect is to create the governance
@@ -270,36 +336,47 @@ escapes the one condition genesis carries: a claimed profile that the proposal d
 - **Authority evaluation.** This document declares what context an interaction must carry.
   Governance Closure & Authority owns how authority is determined.
 - **What executable targets exist**, or which kinds may be invoked.
+- **Which identification methods a platform offers.** A profile states them (Normative Platform Profile §7).
+- **What a caller hears about a request that still waits its turn.** RT-16 bounds the answer.
 - **How the system is inspected.** Inspection is a separate boundary of the same standing, reached
   independently of this one (Governed Inspection §2.1). A read operation is not an operation identity
   here. A system that selects no interaction boundary still keeps its read surface.
 
 ## 15. Normative invariants
 
-- **IB-1.** No boundary contract MUST depend on any external protocol (§2).
+- **IB-1.** A boundary contract MUST NOT depend on any external protocol (§2).
 - **IB-2.** An operation identity MUST be uniquely resolvable and MUST NOT be the identity of an
   executable target (§5).
 - **IB-3.** The boundary MUST bind to a governed executable target without requiring it to carry any
   particular vocabulary classification (§6).
-- **IB-4.** Ingress and egress MUST be contracts at the edge and MUST NOT be modelled as execution
-  stages (§3).
-- **IB-5.** Operation-to-target resolution, input-contract existence, and closure establishment MUST
-  be determined before interaction time. Execution MUST enforce the constructed boundary (§6, §12).
+- **IB-4.** Ingress and egress MUST be contracts at the edge, and a system MUST NOT model them as
+  execution stages (§3).
+- **IB-5.** A realization MUST determine operation-to-target resolution, input-contract existence and
+  closure establishment before interaction time. Execution MUST enforce the constructed boundary (§6, §12).
 - **IB-6.** Ingress and egress MUST declare explicit normalization to and from the canonical form.
   Raw passthrough of an inbound payload or a governed result MUST NOT occur (§8).
 - **IB-7.** An adapter MUST determine no governed or domain semantics (§10).
 - **IB-8.** A result class MUST carry no external representation semantics (§9).
 - **IB-9.** The mapping from result class to external representation MUST be adapter-owned and
   MUST NOT appear in an egress contract (§9).
-- **IB-10.** No boundary contract or adapter MUST introduce domain state-transition, resource, or
+- **IB-10.** A boundary contract or adapter MUST NOT introduce domain state-transition, resource, or
   result semantics. Domain meaning MUST enter only through governed execution artifacts (§2, §10).
-- **IB-11.** Applicability of boundary contracts MUST be determined within an applicable governance
-  scope, and contracts from incompatible scopes MUST NOT be combined (§11).
+- **IB-11.** A realization MUST determine which boundary contracts apply within an applicable
+  governance scope, and MUST NOT combine contracts from incompatible scopes (§11).
 - **IB-12.** Within one governance scope, an operation identity MUST resolve to exactly one governed
   invocation contract (§5, §11).
-- **IB-13.** An interaction with no applicable ingress contract MUST be refused (§6).
-- **IB-14.** Evidence leaving the boundary MUST be declared, not incidental (§7).
-- **IB-15.** A system MUST NOT be constituted through its own interaction boundary (§13).
+- **IB-13.** A realization MUST refuse an interaction with no applicable ingress contract (§6).
+- **IB-14.** A system MUST declare the evidence that leaves its boundary. That evidence is never
+  incidental (§7).
+- **IB-15.** A realization MUST NOT constitute a system through that system's own interaction
+  boundary (§13).
+- **IB-16.** Where an interaction names a record of governed state, its context requirements MUST
+  cover authority over that record, and execution MUST refuse a principal who lacks it (§6).
+- **IB-17.** Each identification that a grant relies on MUST be one that the platform's boundary supports.
+  Construction MUST refuse any other (§6.2).
+- **IB-18.** An egress contract MUST map each outcome that its target can reach to exactly one result
+  class. Where an interaction ends without an outcome, a realization MUST still answer with a declared
+  result class (§7).
 
 ## 16. Conformance
 
@@ -313,15 +390,16 @@ A boundary conforms when all of the following hold:
 - its normalization is explicit in both directions;
 - its adapters determine nothing governed;
 - its result classes carry no protocol semantics;
-- its resolution is single-valued within a governance scope.
+- its resolution is single-valued within a governance scope;
+- its grants rely only on identifications it supports, and every ending has a result class.
 
-**Protocol substitution is the decisive demonstration.** For one operation identity, bind a second
-external protocol and observe. The governed interaction, the admission determination, the execution
+**Compare one interaction over two protocols.** Hold the operation identity, the canonical request, the
+principal, the snapshot, the initial state and the captured inputs fixed. Change only the external protocol
+and its adapter. The governed interaction, the admission determination, the execution
 invoked and the governed result MUST be equivalent. They may differ only in external representation.
-A boundary that behaves differently under a second protocol has protocol mechanics somewhere inside
-it. No amount of inspecting the first protocol's path reveals where.
+A boundary that behaves differently under a second protocol has protocol mechanics somewhere inside it.
 
 So a realization that supports exactly one external protocol has not demonstrated the property this
 document exists to secure, however correctly that one protocol behaves.
 
-The Conformance Test Specification owns how this is required and evaluated.
+The Conformance Test Specification sets out how to test this.

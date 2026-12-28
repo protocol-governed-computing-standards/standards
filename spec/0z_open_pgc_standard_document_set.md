@@ -4,8 +4,8 @@ This document is the map of the Open Protocol-Governed Computing Standard. It st
 standard contains, how its documents relate, how they are addressed, and what makes a document a
 member of the family.
 
-It gives no motivation and defines no architecture. Part 0 makes the case. Parts I–VII specify the
-standard.
+It gives no motivation and defines no architecture. The rest of Part 0 makes the case and introduces the
+model. Parts I–VII specify the standard.
 
 **Normative status.** Part 0 is non-normative with respect to governed systems: it requires nothing
 of them. This document is the one exception, and only in one direction. **§3–§6 are normative about
@@ -14,11 +14,11 @@ the documents of this family.** They say nothing about anything a family documen
 ## 1. Structure
 
 The family has seven normative parts. Each part answers one question. Non-normative front matter
-comes before them, and a non-normative annex comes after.
+comes before them.
 
 | Part | Question it answers |
 |---|---|
-| **0** | Why does this exist? *(non-normative)* |
+| **0** | Why does this exist, and what is it like? *(non-normative)* |
 | I — Model | What does PGC mean? |
 | II — Governance | What governs what? |
 | III — Execution | What does governed execution do? |
@@ -26,7 +26,6 @@ comes before them, and a non-normative annex comes after.
 | V — Interchange | How is a governed system reached and read? |
 | VI — Profiles | How is a concrete PGC system profiled? |
 | VII — Conformance | How do we know it conforms? |
-| **Annex** | How has it been realized, and how is it adopted? *(non-normative)* |
 
 The parts form a **dependency order, not a pipeline.**
 
@@ -55,38 +54,38 @@ document's file identifier.
 
 | File | Part | Document | Invariants |
 |---|---|---|---|
-| `0a` | 0 | Problem and Motivation | — |
-| `0b` | 0 | Diagnosis and Principles | — |
-| `0c` | 0 | Visual Representation of the Standard | — |
+| `0a` | 0 | Why Protocol-Governed Computing | — |
+| `0b` | 0 | A Gentle Introduction | — |
 | `0z` | 0 | Open PGC Standard — Document Set | — |
 | `1a` | I | Conceptual Model & Terminology | CM-1 … CM-8 |
-| `1b` | I | Semantic Model | SM-1 … SM-12 |
-| `1c` | I | Architectural Invariants | AI-1 … AI-17 |
+| `1b` | I | PGC Model | SM-1 … SM-21 |
+| `1c` | I | Architectural Invariants | AI-1 … AI-25 |
 | `2a` | II | Governance Standard | GS-1 … GS-9 |
-| `2b` | II | Governance Semantic Ontology | GO-1 … GO-12 |
-| `2c` | II | Machine Block | MB-1 … MB-15 |
-| `2d` | II | Kind Vocabulary | KV-1 … KV-10 |
-| `2e` | II | Governance Closure & Authority | CA-1 … CA-12 |
-| `2f` | II | Enforcement & Refusal | EN-1 … EN-14 |
-| `3a` | III | Execution Model | EX-1 … EX-18 |
-| `3b` | III | Snapshot | SN-1 … SN-14 |
-| `3c` | III | Runtime | RT-1 … RT-13 |
-| `3d` | III | Capability | CP-1 … CP-13 |
-| `3e` | III | Evidence, Attestation & Provenance | EV-1 … EV-19 |
+| `2b` | II | Governance Semantic Ontology | GO-1 … GO-14 |
+| `2c` | II | Machine Block | MB-1 … MB-19 |
+| `2d` | II | Kind Vocabulary | KV-1 … KV-11 |
+| `2e` | II | Governance Closure & Authority | CA-1 … CA-18 |
+| `2f` | II | Enforcement & Refusal | EN-1 … EN-17 |
+| `2g` | II | Composition & Federation | CO-1 … CO-15 |
+| `3a` | III | Execution Model | EX-1 … EX-24 |
+| `3b` | III | Snapshot | SN-1 … SN-16 |
+| `3c` | III | Runtime | RT-1 … RT-16 |
+| `3d` | III | Component | CP-1 … CP-15 |
+| `3e` | III | Evidence, Attestation & Provenance | EV-1 … EV-24 |
+| `3f` | III | Records & Transactions | RC-1 … RC-12 |
+| `3g` | III | Interaction | IA-1 … IA-13 |
 | `4a` | IV | Governed Construction | GC-1 … GC-15 |
 | `4b` | IV | Projection | PJ-1 … PJ-12 |
-| `4c` | IV | Identity & Addressing | ID-1 … ID-15 |
-| `4d` | IV | Governed Transformation | TR-1 … TR-25 |
-| `4e` | IV | Supersession | SU-1 … SU-12 |
-| `5a` | V | Governed Interaction Boundary | IB-1 … IB-15 |
-| `5b` | V | Governed Inspection | IN-1 … IN-16 |
+| `4c` | IV | Identity & Addressing | ID-1 … ID-16 |
+| `4d` | IV | Governed Transformation | TR-1 … TR-26 |
+| `4e` | IV | Supersession | SU-1 … SU-14 |
+| `5a` | V | Governed Interaction Boundary | IB-1 … IB-18 |
+| `5b` | V | Governed Inspection | IN-1 … IN-17 |
 | `6a` | VI | Normative Platform Profile | NP-1 … NP-12 |
 | `6b` | VI | Execution Environment Profiles | EE-1 … EE-8 |
-| `6c` | VI | Domain Profiles | DP-1 … DP-11 |
-| `7a` | VII | Conformance Model | CF-1 … CF-14 |
-| `7b` | VII | Conformance Test Specification | CD-1 … CD-17 |
-| `8a` | Annex | Implementation Guidance | — |
-| `8b` | Annex | Migration and Adoption | — |
+| `6c` | VI | Domain Profiles | DP-1 … DP-15 |
+| `7a` | VII | Conformance Model | CF-1 … CF-17 |
+| `7b` | VII | Conformance Test Specification | CD-1 … CD-19 |
 
 Draft material is not an approved document. Drafts live in `spec/holding/`. They are named by subject,
 not by identifier, and they carry no authority.
@@ -117,6 +116,11 @@ realization exposes a distinction the standard does not carry. The right questio
 concept was missing. The wrong question is which document to create for the code that happens to
 exist. A part, document or section that exists because a component exists is a defect.
 
+**An alternative realization tests a document for over-specification.** Suppose an alternative satisfies every
+semantic requirement, and a document still excludes it. The document then describes a mechanism while
+believing it describes a meaning. That is a finding against the document, not a defect in the
+alternative.
+
 ## 4. Editorial rules
 
 - **One subject per document.** Where history fused two subjects in one document, the fusion is a
@@ -125,10 +129,13 @@ exist. A part, document or section that exists because a component exists is a d
 - **Semantics before representation.** Every document defines the semantic object first. Its
   encoding, if it has one, comes second and is non-normative.
 - **No architecture in normative text.** Component names, module boundaries, process counts and
-  directory layouts belong in the annex. If a normative sentence cannot be stated without naming a
+  directory layouts belong to a realization's own documents. If a normative sentence cannot be stated without naming a
   component, it is about the wrong subject.
 - **Terminology is load-bearing.** A term defined in Part I keeps exactly that meaning everywhere.
   Whoever renames a concept revises the whole family.
+- **A document marks the terms it reserves.** An invisible mark, `<a id="term-…"></a>`, stands in front of the
+  words that say what a term means. The mark moves with its sentence, so nobody records a location. A term whose
+  meaning is plain needs no mark.
 - **Closed sets are declared closed.** Each closed set comes with the procedure by which a revision
   extends it.
 - **Openness is a requirement, not a courtesy.** Where an implementation choice is permitted, the
@@ -193,17 +200,18 @@ outside the standard it asserts.
 
 ## 6. Claims
 
-**A named subject always makes a PGC conformance claim, against a named profile and a named revision
-of this family.** No conformance claim is unqualified. The Conformance Model specifies which
-subjects are admissible and what discharges each claim.
+**A claimant makes a PGC conformance claim about a subject.** The claim names the claimant, the subject, the
+profile and the revision of this family (CF-1). No conformance claim is unqualified. The Conformance Model
+specifies which subjects are admissible and what discharges each claim.
 
 ## 7. Where to start
 
 | To understand | Read |
 |---|---|
-| why this exists | Part 0 |
-| the shape of all of it, before the detail | `0c` |
+| why this exists | `0a` |
+| what it is like, as one story | `0b` |
 | what the terms mean | `1a`, then `1b` |
+| where one word is defined | [Terms A to Z](../projections/terms_a_to_z.md), a projection (§5.2) |
 | what must be true of any realization | `1c` |
 | how governance works | Part II, beginning at `2a` |
 | what a running system does | Part III, beginning at `3a` |
@@ -211,7 +219,6 @@ subjects are admissible and what discharges each claim.
 | how a system is reached | Part V |
 | how a concrete platform is specified | Part VI |
 | how any of it is established | Part VII |
-| how an organization adopts it | `8b`, after the parts above |
 
 An implementer starting work reads Part I in full. Next they read the parts that cover the subjects
 they intend to realize. They read Part VII before claiming anything.

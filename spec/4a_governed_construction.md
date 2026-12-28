@@ -2,33 +2,39 @@
 
 ## 1. Scope
 
-This document specifies **governed construction**: the semantics by which authored declarations
-become an authorized representation, eligible for acceptance and execution under the applicable
-standards.
+People write declarations. Before a system runs from them, something must check them and turn them into
+a form that execution can use. That is **governed construction**. This document specifies what it
+determines, what it must refuse and what it may never do.
 
-It says:
+| Question | Where to look |
+|---|---|
+| What does construction decide, and what does it leave to others? | §§3–4 |
+| What must it do? | §5, nine obligations |
+| When is a decision final? | §6 |
+| What if something is wrong or missing? | §7, refusal without repair |
+| May it add meaning? | §8 |
+| Does the same input always give the same result? | §9 |
+| What can it check only over the whole? | §10 |
+| How do we know that the output matches the decision? | §§11–12 |
 
-- what construction determines;
-- what obligations it must discharge;
-- what it must refuse;
-- what it may never do.
+**Example (informative).** A designer adds an outcome *more information needed* to the workflow that
+accepts applicants, and forgets to say what happens next. Construction reads the proposed declarations.
+It finds an outcome that leads nowhere, so it refuses the whole proposal and names the workflow and the
+outcome. It suggests no next step, because that choice belongs to the designer. Nothing it worked on
+remains for execution to pick up.
 
-It does **not** specify a mechanism, a pipeline, a stage sequence or a moment. A realization may
-discharge these obligations in one process or many, long before execution or just before it.
+This document names no mechanism, pipeline, stage or moment. A realization may meet these obligations in
+one process or many, long before execution or just before it.
 
-Other documents cover the neighbouring subjects:
-
-- the Snapshot Standard specifies what construction produces and what makes it acceptable;
-- the Projection Standard covers the representations construction derives;
-- Identity & Addressing covers how the things construction resolves are named;
-- Governed Transformation covers how the declarations construction consumes came to be what they
-  are.
+Related subjects belong to other documents. The Snapshot Standard specifies what construction produces.
+The Projection Standard specifies the forms it derives. Identity & Addressing specifies how it finds
+what a reference names. Governed Transformation specifies where the declarations come from.
 
 This document introduces the terms **normalization**, **materialization**, and **composition
-obligation**, and refines the Conceptual Model's **candidate**. The Conceptual Model, the Semantic
+obligation**, and refines the Conceptual Model's **candidate**. The Conceptual Model, the PGC
 Model or Parts II–III defines every other term it uses.
 
-Keywords MUST, SHOULD, MAY per RFC 2119.
+The keywords MUST, SHOULD and MAY follow RFC 2119.
 
 ## 2. Three levels, kept apart
 
@@ -40,14 +46,13 @@ compilation              the governed process that realizes it
 a step named "construct" one implementation operation within that process
 ```
 
-**This document is about the first level.** *Compilation* is the conventional name for the process
-that realizes governed construction. It requires no compiler-shaped implementation, no particular
-order, and no phase with any particular name. When this document names an obligation, it names
-something a realization must discharge, never a stage that must exist.
+**This document is about the first level.** *Compilation* is the usual name for the process that
+realizes it. An obligation in this document is something a realization must discharge. It is never a
+stage that must exist.
 
 ## 3. Construction as a governed transition
 
-Construction is the Semantic Model's transition schema applied to one subject:
+Construction is the PGC Model's transition schema applied to one subject:
 
 | | In construction |
 |---|---|
@@ -57,17 +62,16 @@ Construction is the Semantic Model's transition schema applied to one subject:
 | `S′` | the authorized representation |
 | `ε` | evidence of what was determined, and on what basis |
 
-*Refining the Conceptual Model's* **candidate**: in construction the candidate is a declaration. It
-**does not exist as far as the governed system is concerned** until a determination admits it. Until
-then it is not partially present, not provisionally available, and not referenceable by anything
-already admitted.
+*Refining the Conceptual Model's* **candidate**: in construction the candidate is a declaration. To the
+governed system, it **does not exist** until a determination admits it. Until then, nothing already
+admitted may refer to it.
 
 **Construction receives candidates. It does not author them.** Something else determines what the
 declarations should be (§13).
 
-Everything the Semantic Model requires holds without amendment. Construction determines completely
-before anything depends on the result. It evaluates the whole closure, produces evidence, and
-refuses where the closure cannot be established.
+Everything the PGC Model requires holds without amendment. Construction determines completely
+before anything depends on the result. It evaluates every rule the closure supplies, produces evidence, and
+refuses where it cannot establish the closure.
 
 ## 4. What construction determines
 
@@ -75,7 +79,7 @@ refuses where the closure cannot be established.
 
 ### 4.1 Admissibility is not adequacy
 
-Two determinations are distinct and MUST NOT be merged:
+Two determinations are distinct, and construction MUST NOT merge them:
 
 | | Asks | Answered by |
 |---|---|---|
@@ -86,13 +90,12 @@ Construction answers the first and **MUST NOT answer the second**. A declaration
 admissible and entirely wrong for its purpose. A system that refused it on those grounds would be
 judging an intent that nothing declared.
 
-The separation matters because a merger makes both determinations unexaminable. A single
-determination that weighed soundness and usefulness together could not say which consideration
-refused a candidate. Nobody who did not share the judgment could check it.
+A single determination that weighed soundness and usefulness together could not say which of the two
+refused a candidate. So nobody could check it.
 
 ### 4.2 Admissibility never depends on execution
 
-**Construction MUST NOT execute a realization in order to determine admissibility** (AI-3).
+**Construction MUST NOT execute a component in order to determine admissibility** (AI-3).
 
 Admissibility is a property of declarations and their governance, and it can be determined from them.
 A construction that ran an implementation to decide whether it may exist would have:
@@ -101,27 +104,28 @@ A construction that ran an implementation to decide whether it may exist would h
 - made the determination depend on the environment, and so not reproducible;
 - moved a governed decision into execution, across the boundary AI-3 exists to hold.
 
-Checking that a realization *satisfies its contract's declared shape* is a determination over
-declarations. Running it to see what it does is not.
+Construction may check that a binding states a basis of fitness for each obligation (Component Standard
+§6.1). That is a determination over declarations. A run that shows what the component does is not.
 
 ## 5. The obligations of construction
 
-Construction discharges the obligations below. **These are obligations, not stages.** Their names
-describe what must be established, not steps that must exist. Their relationships are **dependency
-constraints**, not a sequence to traverse: each obligation may rely only on what its predecessors
-established.
+Construction discharges the obligations below. **These are obligations, not stages.** Each one may rely only
+on what the ones above it established.
 
 | Obligation | Establishes |
 |---|---|
 | **admission of candidates** | what is being considered, and that nothing else is |
 | **normalization** | one normal form: two expressions of one meaning are one thing |
 | **resolution** | every reference names exactly one admitted artifact |
-| **governance determination** | every applicable rule evaluated, and the candidate's admissibility determined |
+| **governance determination** | the closure for the candidate, every applicable rule evaluated, and the candidate's admissibility determined |
 | **structure construction** | the executable structure built over the resolved, admitted graph |
 | **projection** | the representations downstream consumers read, derived from what was determined |
 | **materialization** | those representations rendered into the form that will be carried |
 | **verification** | what was carried matches what was determined |
-| **attestation** | an assertion, by an identified party, over the verified result |
+| **attestation** | a statement, by an identified party, about the verified result |
+
+<a id="term-normalization"></a>**Normalization** gives every expression of one governed meaning the same form. <a id="term-materialization"></a>**Materialization**
+renders the derived representations into the form that the constructed result will carry.
 
 A realization MAY discharge several obligations in one operation, or one across several, in any
 organization that satisfies those constraints. It MUST NOT **leave any obligation undischarged**,
@@ -135,16 +139,16 @@ happened to find (AI-12). A declaration that nothing admitted is not a candidate
 
 ## 6. The determination point
 
-Construction has a point before which **nothing is assumed legal**, and after which **nothing is
-re-decided**.
+Construction has a point before which **it assumes nothing legal**, and after which **it re-decides
+nothing**.
 
 - Everything before that point establishes facts: what the candidates are, what they mean in normal
   form, and what their references resolve to.
 - The determination itself evaluates the applicable closure and determines admissibility.
 - Everything after it **operates on the determined result and MUST NOT revisit it.** Projection,
   materialization, verification and attestation build on an admitted result. None of them may admit
-  something, refuse something, or alter what was determined. Operating on a determined result is not
-  trusting it blindly. §11 requires a check of what was carried against what was determined.
+  something, refuse something, or alter what was determined. To operate on a determined result is not
+  to trust it blindly. §11 requires a check of what was carried against what was determined.
 
 This is a semantic requirement, not an ordering of stages. A realization may determine admissibility
 incrementally. It satisfies this section if, for each candidate, everything that depends on that
@@ -153,7 +157,7 @@ forward** and expect something later to catch it.
 
 ### 6.1 No partial output
 
-**A construction that refuses produces nothing.**
+**A construction that refuses leaves evidence of its refusal (EV-1, EV-3) and no usable output.**
 
 **It produces no usable authorized representation.** There is no partial authorized representation,
 no admissible subset, and no output marked incomplete. This rule concerns governed output. Transient
@@ -174,9 +178,8 @@ substitute, default, or normalize away the problem.
 - A missing reference is a refusal, not an opportunity to infer the intended target.
 - An unsatisfied obligation is a refusal, not a warning attached to a result that proceeds.
 
-**A construction that repairs is authoring.** Nobody declared whatever it supplies. The resulting
-system contains behavior whose source is a mechanism. It does not matter whether the repair was
-obvious or correct. No closure determined it, so nothing establishes it.
+**A construction that repairs is authoring.** Nobody declared whatever it supplies. That holds even when
+the repair is obvious or correct.
 
 ### 7.1 Every declared outcome has an answer
 
@@ -208,8 +211,7 @@ Construction may derive, compute, resolve, index and structure. **It MUST NOT or
 - Where construction cannot determine what something means, it refuses. It does not choose the most
   likely meaning, and it does not adopt a convention to break a tie.
 
-This is the construction-side face of a boundary the family holds throughout. A realization may
-derive knowledge. It may not assign significance.
+A realization may derive knowledge. It may not assign significance.
 
 ## 9. Determinism and reproducibility
 
@@ -231,14 +233,15 @@ becoming visible.
 
 ## 10. Composition obligations
 
-Some obligations **cannot be discharged over a part**. They exist only over the whole:
+A <a id="term-composition-obligation"></a>**composition obligation** is an obligation that **cannot be discharged over a part**. It exists
+only over the whole:
 
 - **Identity over the composition.** The identity of the authorized representation derives from all
   of it. No part carries it, and no part can compute it.
 - **Agreement among copies.** One governing artifact may be authorized into several regions of a
-  composition. Then every copy MUST be compared and MUST agree. A composition whose copies of one
-  identity differ MUST be refused. The copies are not the same artifact, and each region is governed
-  by something slightly different from what governs the others.
+  composition. Then construction MUST compare every copy, and the copies MUST agree. Construction MUST
+  refuse a composition whose copies of one identity differ. Otherwise each region would follow slightly
+  different rules.
 - **Rules that quantify over the whole.** An obligation of the form *no two…*, *every…*, or *exactly
   one…* can be determined only over the complete composition, and MUST be determined there.
 - **Determination against what was actually composed.** Composition-wide obligations MUST be
@@ -248,26 +251,26 @@ Some obligations **cannot be discharged over a part**. They exist only over the 
 
 A realization that constructs parts independently MUST still discharge these obligations, and MUST
 refuse the composition where any fails. **Parts that are each admissible need not compose into an
-admissible whole.** Assuming they do is how a composition gains a contradiction that no part
-contains.
+admissible whole.** Two domains may each be sound and still make promises that no transfer between them
+can keep. Composition & Federation specifies what construction checks when domains join (§§5–8 there).
 
 ## 11. Verification: carrying is not determining
 
-**What was determined and what was carried are two different things, and the difference MUST be
-checked.**
+**What was determined and what was carried are two different things, and construction MUST check
+the difference.**
 
 Construction determines a result. Materialization renders it into the form that will be carried. The
 two can differ, through truncation, encoding loss, partial write or a rendering defect. Every
 downstream guarantee is stated over what was *carried*.
 
 - Verification MUST establish that what was materialized matches what was determined.
-- **A verification failure is a refusal, not a correction.** The materialized result is discarded,
-  not patched to match.
+- **A verification failure is a refusal, not a correction.** Construction discards the materialized
+  result. It does not patch it to match.
 - Verification does not repeat the admissibility determination. It does not re-decide legality
   (§6). It establishes fidelity.
 
-This obligation exists because every other check misses the failure it catches. The determination
-was right, the output is wrong, and nothing that reads the output can tell.
+Every other check misses this failure. The determination was right, the output is wrong, and nothing
+that reads the output can tell.
 
 ## 12. Attestation
 
@@ -299,13 +302,13 @@ only how an attestation relates to construction.
 
 - **GC-1.** Construction MUST determine admissibility, and MUST NOT determine adequacy (§4.1).
 - **GC-2.** Admissibility MUST be determinable from declarations and governance alone. Construction
-  MUST NOT execute a realization to determine it (§4.2).
-- **GC-3.** Every obligation of §5 MUST be discharged, and none MUST be discharged on the basis of
-  something a later obligation was to establish (§5).
-- **GC-4.** Only admitted candidates MUST be considered. Nothing MUST enter construction by discovery
-  (§5.1).
-- **GC-5.** Nothing depending on a candidate's legality MUST precede that candidate's determination,
-  and nothing after a determination MUST revisit it (§6).
+  MUST NOT execute a component to determine it (§4.2).
+- **GC-3.** Construction MUST discharge every obligation of §5. It MUST discharge none on the basis
+  of something a later obligation was to establish (§5).
+- **GC-4.** Construction MUST consider only items admitted to the candidate set. It MUST NOT enlarge
+  that set by discovery (§5.1).
+- **GC-5.** Construction MUST NOT rely on a candidate's legality before it determines that legality. Whatever
+  follows a determination MUST NOT revisit it (§6).
 - **GC-6.** A refused construction MUST produce no usable output (§6.1).
 - **GC-7.** Construction MUST refuse rather than repair, complete, substitute, or default (§7).
 - **GC-8.** Construction MUST NOT originate meaning, and a derived element MUST NOT thereby become a
@@ -334,14 +337,15 @@ A construction conforms when all of the following hold:
 - it determined admissibility without executing anything;
 - it refused instead of repairing;
 - it left no declared outcome of a reachable step without an answer;
-- it produced nothing on refusal;
+- where it refused, it left evidence and no usable authorized representation;
 - it verified what it carried against what it determined;
 - it can be reproduced from the same declarations to the same identity.
 
 **Reproducibility is the demonstration that covers the most.** Suppose a construction yields the same
 identity from the same declarations, in a different place, at a different time, by a different
-party. That one observation establishes that nothing undeclared entered it. No amount of inspecting a
-single successful construction can establish that.
+party. That comparison shows reproducibility under those changes (GC-9). It cannot rule out an undeclared
+input that both constructions shared. To establish GC-10, examine every path by which an input could enter
+(Conformance Model §7.2).
 
-The Conformance Test Specification owns how this and the remaining obligations are required and
-evaluated.
+The Conformance Test Specification sets out how to test this and the
+remaining obligations.

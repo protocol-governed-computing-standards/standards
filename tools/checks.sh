@@ -2,12 +2,10 @@
 #
 # Every guard in this folder, in one run.
 #
-# The guards check different things by deliberately different routes, and running them
-# together is how their disagreement becomes visible. `check_requirement_count` derives the
-# family's invariant count from the ranges `0z` §2 declares; `check_realization_coverage`
-# parses the declaration sites in the documents themselves. Neither is authoritative over the
-# other. When they disagree, one of them is reading the family wrongly, and which one is the
-# question to answer before trusting either number.
+# Each guard reaches its answer by a different route from the tool it checks.
+# `check_requirement_count` compares the requirement index with the ranges `0z` §2 declares.
+# `vocab_index --check` finds a term marked twice, or marked where no document introduces it.
+# `check_term_links` follows every link of the A to Z list to its mark in the documents.
 #
 # Each guard exits non-zero on its own failure. This runs all of them before reporting, so a
 # single run shows every failure rather than the first.
@@ -29,7 +27,8 @@ run() {
 }
 
 run check_requirement_count.py
-run check_realization_coverage.py --quiet
+run vocab_index.py --check
+run check_term_links.py
 
 if [ "$failed" -ne 0 ]; then
   echo "one or more guards failed"

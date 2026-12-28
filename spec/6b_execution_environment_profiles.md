@@ -2,16 +2,27 @@
 
 ## 1. Scope
 
-This document specifies how PGC semantics are preserved across **execution environments**. More
-important, it specifies what an environment may and may not change about them.
-
-An environment is where execution happens: a single machine, a container, an orchestrated cluster, a
-distributed system, an embedded device, or a substrate not yet built. An environment is broader than
-a deployment. It includes the substrate, its orchestration, its placement and its distribution.
+The same system may run on a laptop today and in a cluster tomorrow. Its decisions must stay the same.
+An **execution environment** is the place where execution happens: a machine, a container, a cluster, a
+distributed system, a device. It includes the substrate, its orchestration, its placement and its
+distribution. This document specifies what an environment may change, and what it may never change.
 
 **A deployment decision changes where execution happens. It MUST NOT change what execution means**
-(Execution Model §14, Snapshot §9). The same holds for every other environment decision. Everything
-below elaborates that one rule.
+(Execution Model §14, Snapshot §9). The same holds for every other environment decision.
+
+| Question | Where to look |
+|---|---|
+| What must stay the same everywhere? | §2 |
+| What may differ? | §3, §7 |
+| What may an environment never add? | §4 |
+| Is my environment special? | §5, one question |
+| May behavior depend on the region or the hardware? | §6, when the system declares it |
+| Does a distributed system need other rules? | §8 |
+
+**Example (informative).** An applicant system moves from one machine to a cluster. The same reviewer
+accepts the same applicant from the same state, and the result is the same. One day the store cannot be
+reached. The system refuses the request. It does not accept the applicant without the check. The
+environment decided *whether* the work could go on. It had no say in what the work means.
 
 An execution environment profile is a **profile** in the sense the Normative Platform Profile
 specifies, and every rule there applies here unchanged. It narrows and never widens. It redefines
@@ -21,7 +32,7 @@ what is distinctive about profiles whose subject is an environment.
 This document introduces the terms **execution constraint**, **declared environment**, and **ambient
 environment**.
 
-Keywords MUST, SHOULD, MAY per RFC 2119.
+The keywords MUST, SHOULD and MAY follow RFC 2119.
 
 ## 2. The invariance requirement
 
@@ -35,13 +46,12 @@ the system did not declare must stay fixed.
 An environment may determine whether execution happens, when, how fast and where. It determines
 nothing about what execution means.
 
-This is not an aspiration about portability. It is what makes an environment profile *a profile*,
-not a variant standard. If governed consequences could differ by environment, a snapshot would mean
-different things in different places. No claim about a governed system would travel with it.
+If governed consequences could differ by environment, a snapshot would mean different things in
+different places. No claim about a governed system would travel with it.
 
 ## 3. What an environment may constrain
 
-An environment introduces **execution constraints**: facts about the substrate that bound whether and
+An environment introduces <a id="term-execution-constraint"></a>**execution constraints**: facts about the substrate that bound whether and
 how execution proceeds, without bearing on what it determines.
 
 | Constraint | Concerns |
@@ -53,12 +63,14 @@ how execution proceeds, without bearing on what it determines.
 | **isolation** | what is separated from what, and by what mechanism |
 | **failure mode** | how the substrate fails, and what a failure looks like |
 
-Every one of these is a **mechanism** concern (RT-5). Varying it cannot vary a declared governed
+Every one of these is a **mechanism** concern (RT-5). A change in it cannot vary a declared governed
 consequence. That is exactly the test for whether something belongs in this document.
 
-These constraints may of course decide whether execution proceeds *at all*. An unreachable
-dependency stops things. That is availability, not semantics: **none of them changes the governed
-execution model**.
+**A deadline in a record's lifecycle is governed.** The system declares it, and it starts a run (Interaction
+§8.3). The environment decides only how late the scheduler notices.
+
+These constraints may decide whether execution proceeds *at all*. An unreachable dependency stops
+things. That is availability, not semantics: **none of them changes the governed execution model**.
 
 An environment profile MAY require any of them. A profile may demand redundancy, bound latency,
 mandate isolation or forbid co-location. These are real obligations, checkable and enforceable, and
@@ -80,10 +92,8 @@ An environment profile MUST NOT introduce:
 - **an exemption.** An environment that "cannot" satisfy an invariant has not earned relief from it.
   It has shown that it is not an environment where that system may run.
 
-The last item is where pressure actually arrives. An environment profile is the natural place to ask
-for an exception. The substrate is awkward, the guarantee is expensive, or the alternative is not
-shipping. **A profile cannot grant the exception** (NP-4). The honest outcome is that some systems do
-not run in some environments.
+People will ask for an exception here. The substrate is awkward, or the guarantee is expensive. **A profile
+cannot grant the exception** (NP-4). Some systems do not run in some environments.
 
 ## 5. The standing test
 
@@ -92,7 +102,7 @@ Every environment that claims to be special gets the same question:
 > **Does this environment require new *governance* semantics — or only new *constraints*?**
 
 The default answer is constraints. The burden falls on the claim that the answer is otherwise. A new
-governance semantics is established only where the Semantic Model requires one: where some change of
+governance semantics is established only where the PGC Model requires one: where some change of
 governed state cannot be expressed as a governed transition under an existing governed closure.
 
 **A named platform, orchestrator, runtime substrate or cloud is the subject of a profile, never a new
@@ -103,6 +113,9 @@ describes it. Wide use does not make it PGC vocabulary.
 ## 6. Declared environment and ambient environment
 
 This distinction makes §2 usable:
+
+The <a id="term-declared-environment"></a>**declared environment** holds each environment property that the system declares as a governed
+input. The <a id="term-ambient-environment"></a>**ambient environment** holds every other property that happens to be present.
 
 | | Is | May influence governed consequences |
 |---|---|---|
@@ -124,8 +137,8 @@ If a profile requires an environment to provide something, that makes it a preco
 It does not make it a governed input to determinations. If behavior is to depend on it, the *system*
 must declare it.
 
-In general: **an environment profile cannot convert presence into authority** (CA-2). Something being
-there, and a profile insisting that it be there, establishes nothing about what may depend on it.
+In general: **an environment profile cannot convert presence into authority** (CA-2). A thing that is
+present, even one a profile requires, establishes nothing about what may depend on it.
 
 ## 7. Equivalence across environments
 
@@ -142,8 +155,7 @@ dependency is invisible in the environment that satisfies it (SN-4, Snapshot §1
 
 ## 8. Distribution
 
-People most often argue that distribution requires new governance semantics. It does not, and the
-reason is worth stating, not just asserting.
+People often argue that distribution requires new governance semantics. It does not.
 
 ### 8.1 Its characteristic failures already have determinations
 
@@ -151,7 +163,7 @@ reason is worth stating, not just asserting.
 |---|---|
 | a node is unreachable | inability to establish state or closure → **refuse** (SM-4, AI-6) |
 | a partition divides the system | the same: what cannot be determined is refused |
-| replicas disagree | copies of one identity that differ are a defect and MUST be refused (GC-12, SN-3) |
+| replicas disagree | copies of one identity that differ are a defect, and a realization MUST refuse them (GC-12, SN-3) |
 | a determination is made elsewhere | a determination is a determination; what matters is the closure it was made under, not the machine (RT-5) |
 | a transition applies partly | an admitted transition MUST NOT come to rest partly applied; a realization able to apply one partly MUST determine what state results (SM-7a) |
 
@@ -230,13 +242,14 @@ An environment profile conforms when all of the following hold:
 - it exempts nothing;
 - it leaves governed consequences invariant.
 
-**Substitution establishes a system's conformance under an environment profile.** Execute the same
-snapshot with the same inputs in a second conforming environment, and compare governed consequences.
-Identical consequences establish that the environment contributed nothing. Different consequences
-establish that it did, and place the finding in the system, not in either environment.
+**Test environmental invariance by substitution.** Execute the same snapshot in two conforming
+environments. Hold the initial state and all governed inputs fixed, including captured inputs.
+Compare governed consequences (EE-6). A difference under those conditions violates invariance.
+Agreement shows invariance for the cases compared. A claim about every environment needs more support
+(Conformance Model §7.6).
 
 So **a realization that has only ever run in one environment has not demonstrated environmental
 invariance**, however carefully that environment was configured. In the same way, a boundary bound to
 one protocol has not demonstrated protocol neutrality (Governed Interaction Boundary §16).
 
-The Conformance Test Specification owns how this is required and evaluated.
+The Conformance Test Specification sets out how to test this.

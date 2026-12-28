@@ -35,8 +35,8 @@ HEADING = re.compile(r"^###\s+(%s)\s+[—-]\s*(.*)$" % IDENT)
 XREF = re.compile(r"(%s)" % IDENT)
 SECREF = re.compile(r"§+\s*\d+(?:\.\d+)*")
 
-# Part 0 and the non-normative annex carry no invariants and are not harvested.
-EXCLUDED = {"0a", "0b", "0c", "0z", "8a", "8b"}
+# Part 0 carries no invariants and is not harvested.
+EXCLUDED = {"0a", "0b", "0z"}
 
 
 @dataclass

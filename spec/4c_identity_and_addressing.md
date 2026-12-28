@@ -2,26 +2,37 @@
 
 ## 1. Scope
 
-This document specifies two subjects, and it emphasizes the separation between them:
+Two questions sound alike:
 
-- **Identity** answers *what is this?*
-- **Addressing** answers *how is it reached?*
+- *What is this?* Its **identity** answers.
+- *Where do I find it?* An **address** answers.
 
-This document specifies them together for two reasons. **Neither may substitute for authority,
-ownership, concern or governance.** And keeping the two apart is itself the normative content. Every
-other document in this family may treat one subject. This one exists to state that these two are not
-one subject, and what goes wrong when someone treats them as one.
+This document specifies both, so that nobody mistakes one for the other. Neither one says who governs a
+thing or who owns it.
 
-The Machine Block Standard requires that identity be declared in the envelope and be authoritative
-over position. This document says what identity *is*. The Snapshot Standard defers the structure and
-resolution of identity to this document. Governed Construction requires that references resolve.
-This document says what resolution means.
+| Question | Where to look |
+|---|---|
+| What gives a thing its identity? | §2 |
+| Does identity change when meaning changes? | §2.4 |
+| What does an address tell us? | §3 |
+| What goes wrong when the two mix? | §4 |
+| What is a namespace for? | §5 |
+| How does a reference find its target? | §6 |
+| What identifies a whole made of parts? | §7 |
+
+**Example (informative).** The rule for accepting applicants moves to another folder. Its identity stays
+the same, so every reference still works. Later its owner changes what the rule says. The identity still
+stays the same, and a new snapshot holds the new meaning. To say which meaning applied to a decision
+last year, a record names the rule *and* the snapshot.
+
+The Machine Block Standard specifies where an artifact declares its identity. The Snapshot Standard and
+Governed Construction rely on this document for what identity and resolution mean.
 
 This document introduces the terms **address**, **namespace**, and **composite identity**, and
 refines the Conceptual Model's **resolution** for identity and addressing. The Conceptual Model, the
-Semantic Model or Parts II–IV defines every other term it uses.
+PGC Model or Parts II–IV defines every other term it uses.
 
-Keywords MUST, SHOULD, MAY per RFC 2119.
+The keywords MUST, SHOULD and MAY follow RFC 2119.
 
 ## 2. Identity
 
@@ -30,10 +41,10 @@ through every change that does not change what the thing is.
 
 ### 2.1 Identity is declared
 
-An artifact's identity is **declared**, and it is authoritative over every other signal (MB-6,
-AI-2).
+Each artifact **declares** its identity, and that identity is authoritative over every other signal
+(MB-6, AI-2).
 
-It MUST NOT be derived from:
+A realization MUST NOT derive it from:
 
 | Not from | Because |
 |---|---|
@@ -43,9 +54,8 @@ It MUST NOT be derived from:
 | a naming convention or prefix | a convention describes; it does not constitute |
 | the manner of its discovery | **a thing does not acquire identity by being found** |
 
-The last row is the sharpest. Locating something does not identify it. What was found is whatever its
-governed representation declares. Where nothing is declared, nothing was identified. Something was
-only encountered.
+A found thing is whatever its governed representation declares. A thing that declares nothing has no
+identity.
 
 ### 2.2 Identity is over the semantic object
 
@@ -66,25 +76,39 @@ Identity is defined over the **semantic object**, not over any encoding of it (M
 Within the scope where it has meaning, an identity denotes exactly one thing.
 
 - **Two admitted things bearing one identity is a defect.** It is not a coincidence to resolve by
-  precedence, recency or position. It MUST be refused (MB-1, GC-12).
+  precedence, recency or position. A realization MUST refuse it (MB-1, GC-12).
 - One thing bearing two identities is also a defect. To anything that compares by identity, the
   thing becomes two things. The divergence appears only when someone compares the two.
 
-### 2.4 Identity and version
+### 2.4 Identity and snapshot
 
-A version identifies an artifact's **semantics** (Conceptual Model, *version*). It follows that:
+An identity names an artifact across snapshots. Within one snapshot, it names exactly one semantic
+object (ID-4). Two snapshots may hold different semantic objects under one identity. Their canonical
+forms tell them apart. It follows that:
 
-- **Two versions are two artifacts.** Each has its own identity. A declared relation relates them,
-  not a resemblance of name.
-- A change of semantics is a new identity. A change of representation that keeps the semantics is
-  not (KV-8, §2.2).
+- **A change of semantics arrives in a new snapshot.** That snapshot names the snapshot it replaces
+  (Supersession, SU-13). A change of representation that keeps the semantics changes nothing (KV-8,
+  §2.2).
 - **Identity carries no ordering.** That one identity supersedes another is a declared relation.
   Nobody can derive it by comparing identities, even where a naming convention makes an order look
   obvious. Supersession owns what supersession means.
 
+### 2.5 When a thing keeps its identity
+
+| What changes | Identity |
+|---|---|
+| its file, folder, address or encoding | stays |
+| the subdomain it belongs to, inside one domain | stays |
+| its meaning, while its purpose stays the same | stays, and a new snapshot fixes the new meaning (§2.4) |
+| its purpose: it now serves another business capability | a new identity supersedes the old one (Supersession §7) |
+| the domain that owns it, for example when a subdomain becomes a domain | new identities, and each one names what it supersedes |
+
+Records follow the same idea. A record keeps its identity in every state and every store (Records &
+Transactions §3).
+
 ## 3. Addressing
 
-An **address** is a means of reaching a thing. **Resolution** is the act of turning an address into
+An <a id="term-address"></a>**address** is a means of reaching a thing. **Resolution** is the act of turning an address into
 the thing it reaches.
 
 ### 3.1 An address is a means, not a claim
@@ -92,9 +116,9 @@ the thing it reaches.
 An address says where to look or how to ask. **It makes no claim about what will be found.** That
 claim is the identity declared as part of whatever governed representation is found there.
 
-- An address MUST NOT be treated as an assertion of identity.
-- An address tells you where to look. It does not tell you what you found. Reaching something
-  establishes only that something was reached. What it *is* comes from the identity declared as part
+- A realization MUST NOT treat an address as an assertion of identity.
+- An address tells you where to look. It does not tell you what you found. A reached address shows
+  only that something answered. What it *is* comes from the identity declared as part
   of its governed representation (§2.1, MB-6). Nothing identifies itself by assertion outside that
   declaration surface.
 
@@ -121,9 +145,9 @@ consequence follows:
 - a snapshot's composite identity changes when nothing governed changed;
 - two copies of one artifact in two locations become two artifacts.
 
-Most damaging of all, **governance follows identity**. So a thing whose identity changed by moving has
-silently changed what governs it. No determination anywhere records the change. A change of identity
-requires a governed determination, never a change of location.
+**Governance follows identity.** So a thing whose identity changed by moving has silently changed what
+governs it, and no determination records the change. A change of identity requires a governed
+determination, never a change of location.
 
 ### 4.2 Addressing MUST NOT redefine identity
 
@@ -133,8 +157,8 @@ who asks.
 
 - A resolution mechanism MUST NOT assign, alter, normalize, or complete an identity.
 - An address may resolve to something whose declared identity differs from what was expected. **That
-  is a finding and MUST be refused.** It is never reconciled by preferring one identity over the
-  other.
+  is a finding, and a realization MUST refuse it.** A realization never reconciles it by preferring
+  one identity over the other.
 
 ### 4.3 Neither is the other's authority, and neither is attestation
 
@@ -151,7 +175,7 @@ about something else.
 
 ## 5. Namespaces
 
-A **namespace** is a mechanism for carrying and resolving **names that reference identity**. It
+A <a id="term-namespace"></a>**namespace** is a mechanism for carrying and resolving **names that reference identity**. It
 bounds the scope within which a name denotes one thing. The identity stays with the governed thing. A
 namespace supplies the naming context in which others can refer to it.
 
@@ -162,7 +186,9 @@ namespace supplies the naming context in which others can refer to it.
 - **A namespace is not an ownership boundary.** A system's namespaces may coincide with its
   authorities. That coincidence is a property of that system's arrangement, not a consequence of
   namespaces.
-- A namespace MUST NOT be used to encode authority or concern alongside identity (GO-11, MB-7). An
+- **Someone must keep names unique.** Domains that different parties own may join one composition. A
+  shared registry can then keep their names apart. The registry only names. It gives nobody authority.
+- A system MUST NOT use a namespace to encode authority or concern alongside identity (GO-11, MB-7). An
   identifier that carries two of these makes them indistinguishable to any check, whatever is
   declared elsewhere.
 
@@ -181,27 +207,33 @@ This section states what resolution must do where it resolves an identity.
 - **Resolution is total or it refuses.** There is no partial resolution, no best match, no most likely
   candidate and no fallback to a default (AI-6).
 - **Resolution MUST NOT search.** Where an address is ambiguous, resolution refuses. It does not
-  choose among what it found. Selecting a candidate is a determination, and resolution holds no
+  choose among what it found. A choice among candidates is a determination, and resolution holds no
   authority to make one.
+- **A reference from outside a snapshot names the snapshot too.** Evidence, claims and attestations
+  live outside every snapshot. An identity names one meaning only within one snapshot (§2.4). So a
+  reference from outside names the snapshot that holds the artifact, together with its identity.
 
 An unresolvable reference is not a gap to work around. It means something references a thing that is
-not in the system. Admitting it anyway would create a dependency on something no closure governs.
+not in the system. A realization that admits it anyway creates a dependency on something no closure
+governs.
 
 ## 7. Composite identity
 
-A composition of governed things has an identity of its own, a **composite identity**, derived from
-the identities of its constituents (SN-2).
+A composition of governed things has an identity of its own, a <a id="term-composite-identity"></a>**composite identity**. A
+realization derives it from the constituents as composed: the identity and the canonical content of each,
+and the relations declared among them.
 
-- **A composite identity is a function of its constituents' identities.** If any constituent changes,
-  the composite identity changes. If every constituent stays the same, it stays the same.
-- **A composite identity is not a name for a set.** Two compositions of the same constituents are the
-  same composition. Two compositions that differ in one constituent are different, whatever they are
-  called.
-- **No constituent carries the composite identity**, and none can compute it alone (GC-11). The
-  composite exists only over the whole.
+- **It changes when a constituent's identity or content changes.** An artifact may keep its identity while an
+  amendment changes its meaning (§2.4). A comparison of names alone would miss that. The composite identity
+  shows it, because it covers the content (SN-2).
+- **A new encoding alone changes nothing.** The canonical content stays the same, and so does the identity
+  (ID-3).
+- **A composite identity is not a name for a set.** Two compositions of the same constituents, joined in the
+  same way, are the same composition, whatever anyone calls them.
+- **No constituent can establish it alone** (GC-11). The composite exists only over the whole. A snapshot's
+  self-description states what the value covers (Snapshot §6).
 
-That is why comparing composite identities compares the systems, not their descriptions. An identity
-derived from constituents cannot agree while the constituents differ.
+That is why comparing composite identities compares the systems, not their descriptions.
 
 ## 8. What this document does not specify
 
@@ -216,29 +248,33 @@ derived from constituents cannot agree while the constituents differ.
 
 ## 9. Normative invariants
 
-- **ID-1.** An identity MUST be declared and MUST be authoritative over filename, path, containment,
-  position, convention, and manner of discovery (§2.1).
-- **ID-2.** Nothing MUST acquire identity by being found (§2.1).
+- **ID-1.** Each artifact MUST declare its identity, and that identity MUST be authoritative over
+  filename, path, containment, position, convention, and manner of discovery (§2.1).
+- **ID-2.** A thing MUST acquire identity only by declaring it, never by being found (§2.1).
 - **ID-3.** Identity MUST be defined over the semantic object, and a representation change preserving
   meaning MUST NOT change identity (§2.2).
-- **ID-4.** Two admitted things bearing one identity MUST be refused (§2.3).
-- **ID-5.** A change of declared semantics MUST be a new identity (§2.4).
+- **ID-4.** A realization MUST refuse two admitted things that bear one identity (§2.3).
+- **ID-5.** A change of declared semantics MUST arrive in a new snapshot, and that snapshot MUST name
+  the snapshot it replaces (§2.4, SU-13).
 - **ID-6.** Identity MUST NOT carry ordering. Supersession MUST be a declared relation (§2.4).
-- **ID-7.** An address MUST NOT be treated as an assertion of identity (§3.1).
+- **ID-7.** A realization MUST NOT treat an address as an assertion of identity (§3.1).
 - **ID-8.** A change of address MUST NOT change identity (§3.2, §4.1).
-- **ID-9.** Identity MUST NOT be derived from an address (§4.1).
+- **ID-9.** A realization MUST NOT derive identity from an address (§4.1).
 - **ID-10.** A resolution mechanism MUST NOT assign, alter, normalize, or complete an identity
   (§4.2).
-- **ID-11.** Where a resolved thing's declared identity differs from what was expected, the
-  difference MUST be refused (§4.2).
+- **ID-11.** Where a resolved thing's declared identity differs from what was expected, a
+  realization MUST refuse the difference (§4.2).
 - **ID-12.** A namespace MUST NOT establish authority, concern, or federation, and MUST NOT encode
   them alongside identity (§5).
-- **ID-13.** References MUST be by declared identity, and resolution MUST complete before anything
-  depending on it proceeds (§6).
-- **ID-14.** Resolution MUST NOT search, select among candidates, or fall back. An ambiguous or
-  unresolvable reference MUST be refused (§6).
-- **ID-15.** A composite identity MUST be derived from its constituents' identities, and MUST change
-  when any constituent changes (§7).
+- **ID-13.** A reference MUST name its target by declared identity. Resolution MUST complete before
+  anything that depends on it proceeds (§6).
+- **ID-14.** Resolution MUST NOT search, select among candidates, or fall back. A realization MUST
+  refuse an ambiguous or unresolvable reference (§6).
+- **ID-15.** A realization MUST derive a composite identity from the identities and canonical content
+  of the constituents as composed. The composite identity MUST change when a constituent's identity
+  or canonical content changes (§7).
+- **ID-16.** A reference from outside a snapshot to an artifact MUST name the snapshot that holds it,
+  together with the artifact's identity (§6).
 
 ## 10. Conformance
 
@@ -256,9 +292,9 @@ An identity scheme conforms when all of the following hold:
 - neither identity nor addressing carries authority or concern.
 
 **Relocation is the decisive test.** Move a governed thing: change its path, its container, its
-address, or the order in which it is encountered. Nothing about its identity, its governance, or the
-composite identity of anything containing it may change. A scheme that survives relocation has
+address, or the order in which it is encountered. Its identity, its governance, and the composite
+identity of anything containing it all stay the same. A scheme that survives relocation has
 declared its identity. A scheme that does not has been deriving identity from address, however
 plainly it says otherwise.
 
-The Conformance Test Specification owns how this is required and evaluated.
+The Conformance Test Specification sets out how to test this.

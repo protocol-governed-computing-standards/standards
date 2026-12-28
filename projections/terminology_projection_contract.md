@@ -1,7 +1,7 @@
-# Projection contract — the terminology index
+# Projection contract — Terms A to Z
 
 The contract `4b` PJ-3 requires for the terminology projection of this family, declared under
-`0z` §5.2. It governs `terminology_index.md` and `vocabulary_violations.md`.
+`0z` §5.2. It governs `terms_a_to_z.md`.
 
 **This document is not a document of the family.** It declares no part, states no requirement, and
 carries no file identifier.
@@ -15,17 +15,16 @@ carries no file identifier.
 
 ## Selection — what it carries
 
-- every **PGC term**, being a term a document declares it introduces, or that `1a` defines. A
+- every **PGC term** that carries a **mark**. A PGC term is a term a document declares it introduces, or that `1a` defines. A
   term is a PGC term because a document declares it (`1a` §2) — never because a word is bolded,
   capitalized, or load-bearing. Outside `1a` an undeclared paragraph-leading bold is as often an
   emphasised sentence (`7b` §3, "**CD-4 applies unchanged.**") as a definition, and is not carried;
-- for each, the **document that defines it**, the section, and the line;
-- the **form** the definition site takes, where it is not the paragraph-leading form;
-- the **distinctions** `1a` draws as *distinguish from*;
-- the **refinements** a later document declares over a term Part I defines;
-- the **occurrences** of the term in every other document, by document and line.
+- for each, the **document that defines it**, the section, and a link to the mark.
 
 ## Selection — what it does not carry
+
+**`terms_a_to_z.md` does not claim to be complete.** A document leaves a term off the list by giving it no mark.
+`tools/vocab_index.py` prints each term left off.
 
 Declared explicitly, because `4b` §3.1 exists so that an absent element is never ambiguous between
 deliberately excluded and lost:
@@ -55,17 +54,14 @@ assuming it**:
 
 - a document declares its terms in a sentence of the form *"This document introduces the terms
   `**x**`, `**y**`, and `**z**`"*;
-- a definition is sited in one of five forms — a paragraph opening `**Term.**`; a copula sentence
-  (*"A `**binding**` associates…"*); a numbered section named for the term; a table row; or the term
-  bolded at first substantive use;
-- a bold mark does not straddle a line break;
-- a section heading carries a number;
-- a document that refines an inherited concept says so, naming the term (CM-2).
+- a **mark**, `<a id="term-x"></a>`, stands in front of the words that define term *x* (`0z` §4). The
+  tool reads the mark and guesses nothing. A definition may move, and its mark moves with it;
+- a section heading carries a number.
 
 **A change to any of these changes what this projection carries, silently.** That is the
-characteristic failure of a derived index. Three of the four were learned by getting them wrong: an
-earlier derivation reported 124 defects, of which 111 were its own blindness to conventions the
-documents had used all along. The guard is below.
+characteristic failure of a derived index. Earlier derivations looked for definitions by their
+wording and by section headings, and sent some terms to the wrong section. The marks replace that
+search. The guards are below.
 
 ## Verification
 
@@ -74,31 +70,23 @@ defect `4b` §3.1 describes:
 
 | Check | Property |
 |---|---|
-| every declared term resolves to a definition site | CM-3, nothing declared and undefined |
-| no term carries a definition site in two documents | CM-2, a concept is defined once |
-| every term a document declares is defined by that document | CM-3, no misplaced ownership |
-| re-derivation from an unchanged `spec/` yields an identical projection | PJ-2, PJ-9 |
-| the term count matches the source's declared-term count, derived independently of the extractor | **the guard against silent convention drift** |
+| every mark names a term that its document declares | CM-3, no misplaced ownership |
+| no term is marked twice | CM-2, a concept is defined once |
+| each A to Z link opens a document that holds the mark once, shows that document's title, and lands near the word | `tools/check_term_links.py`, which shares no code with the extractor |
+| the A to Z lists every mark in the documents | the same guard |
+| a term a document introduces is marked in that document | CM-3, no misplaced ownership |
+| the page equals a fresh derivation | PJ-2, PJ-9; `tools/vocab_index.py --check` |
 | — | CM-8 is not checked: ownership is a semantic determination, not a derivable fact |
 
-**The last check is the load-bearing one.** An extractor that silently stops recognizing a
-definition form reports the term as an undefined gap and passes every other check — or worse, stops
-recognizing a declaration and drops the term from the index entirely, where nothing reports it at
-all. Counting the source by a second, independent means is what makes that visible.
+`tools/checks.sh` runs both tools. If the extractor stops reading some marks, the page loses their terms, and
+`check_term_links.py` reports each mark that the page lacks.
 
-## Status against `v0`
-
-Harvested and verified:
+## Status against `v2`
 
 ```
-167 terms · 25 defining documents · 0 declared without a definition site
-definition sites: 56 lead · 71 section · 15 copula · 9 table · 16 emphasis
-5 declared refinements · 0 defects
+225 terms · 225 marked, and listed in the A to Z
+0 defects · 225 links checked, 0 problems
 ```
-
-Every declared term resolves to a definition site, no term is defined in two documents, and each is
-defined by the document that declares it. The four ownership conflicts the first harvest found were
-settled as refinements under CM-2 and are recorded in `revisions.md` as `v0` Change 1.
 
 **A clean run is not a claim that the vocabulary is right.** It says the declarations and the
 definitions agree — nothing declared and undefined, nothing defined twice.

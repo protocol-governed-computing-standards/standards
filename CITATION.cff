@@ -8,7 +8,8 @@ abstract: >-
   in which what software may construct and may execute is determined by explicit,
   versioned, machine-consumable declarations, and in which nothing may be
   constructed or executed that those declarations do not authorize. Thirty-two
-  documents in seven normative parts, preceded by non-normative front matter.
+  documents: seven normative parts, and a front part that introduces them and maps
+  the family.
 type: software
 authors:
   - family-names: Ganti
@@ -20,14 +21,9 @@ authors:
 repository-code: https://github.com/protocol-governed-computing-standards/standards
 url: https://github.com/protocol-governed-computing-standards/standards
 license: Apache-2.0
-version: v1
-doi: 10.5281/zenodo.23486349
+version: v2
+doi: 10.5281/zenodo.22150615
 identifiers:
-  - type: doi
-    value: 10.5281/zenodo.23486349
-    description: >-
-      The archived snapshot of revision v1. This is the identity a claim names,
-      and the one to cite.
   - type: doi
     value: 10.5281/zenodo.22150615
     description: >-

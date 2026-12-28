@@ -2,32 +2,38 @@
 
 ## 1. Scope
 
-This document defines the **machine block**: the bounded declaration surface from which every
-governed artifact is constructed. It specifies:
+People write a governed system as artifacts. Each artifact has one bounded part that a machine reads: its
+**machine block**. Construction builds from that part alone. This document specifies it.
 
-- what a declaration surface is;
-- what every artifact carries, whatever its kind;
-- who owns each part of the surface;
-- how the surface is closed and extended.
+| Question | Where to look |
+|---|---|
+| What is a machine block, and does its file format matter? | §§2–3 |
+| What does every block hold, and who answers for each part? | §§4–8 |
+| How does a kind define its own part? | §§9–10 |
+| What happens to a field that nobody declared? | §11 |
+| What must a kind say about its fields, links and wholes? | §12 |
+| How does a block become part of a sealed system? | §13 |
+| How does a system add a kind? | §14 |
 
-This is the substrate level of Part II. The Kind Vocabulary establishes which kinds exist. The
-Governance Semantic Ontology covers what role their elements play. The Governance Standard states
-what governance means. This document specifies the surface on which all of that is said.
+**Example (informative).** The workflow that accepts applicants is one artifact. Its envelope says "I am
+this workflow, of this kind, governed by this constitution". Its kind declaration lists the inputs,
+steps and outcomes. A comment beside it may explain why the workflow exists. The comment decides
+nothing.
 
-This document is deliberately **kind-extensible**. A system admits new artifact kinds and new domains
-by declaration, and admitting them requires no amendment here. It is also deliberately
-**encoding-neutral**. It is defined over a semantic object, never over a file format.
+This document is **kind-extensible**: a system admits new kinds and domains by declaration, and this
+document stays as it is. It is also **encoding-neutral**: it defines what a block means, and leaves the
+file format open.
 
 This document introduces the terms **machine block**, **universal envelope**, **kind
 declaration**, **declared extension**, **kind contract**, **semantic owner**, **semantic role**,
 and **construction disposition**. The Conceptual Model defines every other term it uses.
 
-Keywords MUST, SHOULD, MAY per RFC 2119.
+The keywords MUST, SHOULD and MAY follow RFC 2119.
 
 ## 2. The machine block as a semantic object
 
-A **machine block** is a typed declaration whose type is its artifact kind. Write it
-`MachineBlock⟨kind⟩`.
+A <a id="term-machine-block"></a>**machine block** is a typed declaration that carries one artifact. Its type is the artifact's
+kind. Write it `MachineBlock⟨kind⟩`.
 
 Four properties are constitutive:
 
@@ -43,12 +49,12 @@ Four properties are constitutive:
 - **It is bounded.** One artifact has one declaration surface. Only what is on that surface is
   declared.
 
-The last two properties together make AI-12 achievable at the level of the artifact. If a block's
-meaning depended on its surroundings, moving the block would import ungoverned content.
+The last two properties support AI-12. If a block's meaning depended on its surroundings, a moved block
+would take in ungoverned content.
 
 ## 3. Encoding neutrality
 
-**This document is defined over the semantic object, not over any file format.**
+**This document defines the semantic object, and leaves every file format open.**
 
 - An encoding conforms if and only if it carries the semantic object defined here without loss. It
   may be a text format, a structured document, a relational schema, a graph store or a signed
@@ -57,12 +63,12 @@ meaning depended on its surroundings, moving the block would import ungoverned c
 - **Equality and identity are defined over the semantic object.** Key order, whitespace and
   container syntax are not identity. Two encodings are equal exactly when they resolve to the same
   semantic object.
-- **Content integrity is computed over a canonical form** of the semantic object, so integrity stays
-  stable across re-encoding. Suppose an integrity value changed when a block was re-serialized with
-  no semantic change. That value would measure the encoding, not the declaration.
+- **A realization computes content integrity over a canonical form** of the semantic object, so
+  integrity stays stable across re-encoding. Suppose an integrity value changed when someone
+  re-serialized a block with no semantic change. That value would measure the encoding, not the declaration.
 
-A realization that embeds its blocks in one particular document format has made a choice. It has not
-satisfied a requirement. No format is normative, and none is privileged.
+A realization that uses one document format has made a choice. Every format that keeps the meaning is
+equally valid.
 
 ## 4. Structure
 
@@ -79,23 +85,24 @@ The layers are **semantic, not necessarily physical**. An encoding MAY represent
 different layers in one mapping, provided each element's ownership and closure stay unambiguous.
 Another encoding MAY separate the layers entirely. Both conform.
 
-- **Universal envelope.** The small fixed set every artifact carries, whatever its kind: its
+- <a id="term-universal-envelope"></a>**Universal envelope.** The small fixed set every artifact carries, whatever its kind: its
   identity, its classification and its governance assertion (§6–§8).
-- **Kind declaration.** The artifact's payload. The kind contract defines its shape (§9–§10). This
-  document specifies the contract *between* the envelope and the declaration. It does not prescribe
-  the declaration's shape.
-- **Declared extensions.** An optional, named, governed extension surface (§11).
+- <a id="term-kind-declaration"></a>**Kind declaration.** The artifact's payload: what the artifact declares, beyond what every
+  artifact carries. The kind contract defines its shape (§9–§10). This document specifies the contract
+  *between* the envelope and the declaration. It does not prescribe the declaration's shape.
+- **Declared extensions.** A <a id="term-declared-extension"></a>**declared extension** is an optional, named addition to a machine block
+  that the kind contract permits and governs (§11).
 
 ## 5. Ownership
 
-Every declaration element has exactly **one semantic owner**: the universal envelope, one artifact
-kind, or one declared extension.
+Every declaration element has exactly **one semantic owner**. The <a id="term-semantic-owner"></a>**semantic owner** of an element is
+the one source that defines its meaning: the universal envelope, one artifact kind, or one declared
+extension.
 
 The owner determines which contract defines the element's meaning and how construction treats it.
 
-**An element with no owner is inadmissible.** A realization does not ignore it, pass it through, or
-preserve it as opaque data. Nothing is responsible for interpreting an unowned element. Its meaning
-then becomes whatever some mechanism happens to make of it.
+**An element with no owner is inadmissible.** A realization refuses it. No party answers for
+what an unowned element means, so some mechanism would decide its meaning.
 
 ## 6. The universal envelope
 
@@ -105,27 +112,26 @@ The envelope carries what every artifact must carry, whatever its kind:
 |---|---|---|
 | **identity** | REQUIRED | §6.1 |
 | **classification** | REQUIRED | §7 |
-| **version** | REQUIRED | §6.1 |
 | **governance assertion** | KIND-DEPENDENT | §8 |
 
 The envelope is **closed**. An unrecognized envelope element is a hard failure (§11). A kind MUST NOT
 redefine envelope semantics, extend the envelope, or reinterpret an envelope element for its own
 purposes.
 
-Note that **universal is not universally required**. Every artifact's envelope has a recognized place
-for the governance assertion. Each kind sets whether the assertion is *required* (§8).
+**Universal means everywhere available, not everywhere required.** Every artifact's envelope has a
+recognized place for the governance assertion. Each kind sets whether the assertion is *required* (§8).
 
 ### 6.1 Identity
 
-- The artifact's identity is declared in the envelope and is **authoritative**. Filename, folder,
+- The envelope declares the artifact's identity, and that identity is **authoritative**. Filename, folder,
   containing document, position and surrounding prose have no authority over it (AI-2).
 - Identity is global and unambiguous within the system that admitted the artifact. A duplicate
   identity is a hard failure.
 - **Artifacts reference one another by declared identity only.** There is no short-name resolution,
   no positional resolution, no search and no fallback.
 - A naming convention over identifiers, such as a prefix, a suffix or a pattern, is a
-  **convention**. A kind MAY define and enforce one. Nothing MUST derive an artifact's kind,
-  category, authority, or governance from its name (AI-2, GO-3).
+  **convention**. A kind MAY define and enforce one. Every party MUST leave an artifact's name
+  out of any derivation of its kind, category, authority, or governance (AI-2, GO-3).
 
 **Identity & Addressing specifies what identity means, how it is structured and how it resolves.
 This document does not.** This document specifies only three things: the envelope carries identity,
@@ -143,11 +149,11 @@ revision does not specify which envelope elements carry authority and concern, o
 - In one step, the kind selects the kind contract (§9): structural constraints, invariants,
   reference rules, governance requirement and projection.
 - The admissible kinds are those that a declared **kind registry** admits. A kind absent from the
-  registry that applies to the artifact is an **unknown kind** and MUST be refused.
-- The kind MUST NOT be inferred: not from a name, a prefix, a location, a schema that happens to
-  validate, or the shape of the declaration.
+  registry that applies to the artifact is an **unknown kind**, and a realization MUST refuse it.
+- A realization MUST NOT infer the kind: not from a name, a prefix, a location, a schema that happens
+  to validate, or the shape of the declaration.
 
-Three concerns stay distinct. Merging any two of them is a defect:
+Three concerns stay distinct. A design that merges any two of them is defective:
 
 ```
 artifact kind      the classification itself
@@ -167,16 +173,16 @@ inside one:
 | **artifact** | a representation of an element, with its own identity, its own admission, and its own governance assertion | **yes** — exactly one (§7) |
 | **declaration element** | a part of an artifact's declaration surface, owned by that artifact and meaningful only within it (§12, MB-4) | **no** |
 
-**The test is admission, not size or structure.** An element is an artifact when the system admits it
-on its own. Such an element is:
+**The test is admission, not size or structure.** An element is an artifact when the system admits it on its
+own. For such an element:
 
-- determined against governance in its own right;
-- identified independently;
-- referenced from outside the artifact that would otherwise contain it;
-- capable of being superseded without superseding a container.
+- the system judges it against governance in its own right;
+- it has an identity of its own;
+- other artifacts refer to it;
+- a successor can replace it and leave its surroundings in place.
 
-An element that can be none of those is a declaration element of something that can, however
-elaborate its internal structure.
+An element that meets none of these is a declaration element of an artifact that does. Its internal
+structure may still be elaborate.
 
 Two consequences follow:
 
@@ -187,8 +193,8 @@ Two consequences follow:
   closed (§11). It has an owner, because MB-4 requires one.
 - **An artifact does not stop being one by being carried somewhere.** Where an element is stored,
   serialized or bundled does not decide the question. MB-2 already forbids meaning from depending on
-  location. An element referenced by identity from outside is admitted on its own, whatever file it
-  arrives in.
+  location. Construction admits an element that something outside references by identity on its
+  own, whatever file it arrives in.
 
 **A vocabulary that admits no kind for a declaration element is still complete.** A closed
 vocabulary must admit a kind for every artifact the system declares. It need not admit one for every
@@ -198,27 +204,27 @@ representations (Kind Vocabulary §11).
 ## 8. The governance assertion
 
 The envelope carries the artifact's **assertion of what governs it**. This is the subject-side half
-of the governing relation. The Governance Standard requires that relation to be established from
-both ends (§3.2 there). The governing element carries the element-side half. The two must agree,
-and a disagreement is refused.
+of the governing relation. The Governance Standard requires a realization to establish that relation
+from both ends (§3.2 there). The governing element carries the element-side half. The two must
+agree, and a realization refuses a disagreement.
 
-The assertion is **not universally mandatory**. Every kind declares whether its governance model
-requires it:
+**The assertion is mandatory only where a kind says so.** Every kind declares whether its governance
+model requires it:
 
 - A kind whose authority derives from a governing element MUST require it.
 - A kind that takes part in constituting the system's root of governance MAY omit the governance
-  assertion **only in the genesis case** that Semantic Model §11 defines. At genesis, no predecessor
-  closure exists from which the assertion could be inherited. Such kinds are determined at genesis
-  against the closure composed from the proposal's declared governance and the claimed profile.
+  assertion **only in the genesis case** that PGC Model §11 defines. At genesis, no predecessor closure
+  exists from which the assertion could be inherited. At genesis, the determination judges such kinds
+  against the closure that the proposal's declared governance and the claimed profile compose.
   **Omission here is not exemption from governance.**
 
-The justification is semantic, not practical. Omission is permitted because at genesis there is
-nothing to assert. It is not permitted because asserting would be circular or inconvenient. A kind
-that omits the assertion outside genesis has not avoided a dependency. It has escaped determination.
+The justification is semantic, not practical. A kind may omit the assertion because at genesis there
+is nothing to assert. A kind that omits the assertion outside genesis
+has escaped determination.
 
 ## 9. Kind contract
 
-An artifact kind resolves to a **kind contract**: the complete agreement governing the
+An artifact kind resolves to a <a id="term-kind-contract"></a>**kind contract**: the complete agreement governing the
 **kind-specific** admissibility and interpretation of that kind. The kind contract does not restate
 the semantics that Parts I and II already specify, and it cannot override them. A structural schema
 is one part of the contract, not the whole:
@@ -230,7 +236,7 @@ Kind Contract
 ├── governance requirement  where applicable   whether the governance assertion is required
 ├── semantic constraints    where applicable   purity, acyclicity, resolution
 ├── reference rules         where applicable   which elements carry references, and their scope
-├── lifecycle rules         where applicable   versioning, supersession, deprecation
+├── lifecycle rules         where applicable   supersession, deprecation
 └── projection contract     required where a projection exists
 ```
 
@@ -268,12 +274,11 @@ There are three levels of closure, strongest first:
 3. **Extension closure.** A kind MAY declare a named extension surface. Only declared extensions are
    admissible.
 
-**There is no open kind.** Every surface admits only declared elements. Adding a kind, an element or
-an extension is a declaration act (§14), never undeclared behavior.
+**There is no open kind.** Every surface admits only declared elements. A new kind, element or
+extension arrives by a declaration act (§14), never by undeclared behavior.
 
-Closure makes an unknown element a *finding* rather than a silent passenger. On an open surface, an
-element nobody defined looks the same as an element somebody forgot to implement. Both look the same
-as an element someone inserted.
+Closure makes an unknown element a *finding*. On an open surface, three cases look the same: an element
+nobody defined, an element somebody forgot to implement, and an element someone slipped in.
 
 ## 12. Declaration elements — role and disposition
 
@@ -281,10 +286,9 @@ A **declaration element** is any named element, section, mapping, sequence, or n
 meaning a kind contract defines. A kind contract MAY define a subtree as a single semantic element,
 without specifying every leaf.
 
-Every normative declaration element MUST be assigned both a role and a disposition by its owning
-contract:
+Its owning contract MUST assign every normative declaration element both a role and a disposition:
 
-**Semantic role** — what the element *is*:
+<a id="term-semantic-role"></a>**Semantic role** — what the element is for in its machine block:
 
 | Role | The element carries |
 |---|---|
@@ -295,7 +299,7 @@ contract:
 | reference | a relation to another artifact |
 | evidence | a record of something that occurred |
 
-**Construction disposition** — what becomes of the element during construction:
+<a id="term-construction-disposition"></a>**Construction disposition** — what construction does with the element:
 
 | Disposition | Meaning |
 |---|---|
@@ -308,8 +312,30 @@ The first three answer *what happens to the element*. `validation-only` answers 
 projection?* The answer is no. **A validation-only element is not discardable metadata.** It has
 semantic meaning, and its absence changes admissibility.
 
-**An element with no role and no disposition is inadmissible.** Together with §5, this rule closes
-the gap through which unexamined declaration content would otherwise reach a built system.
+**A normative element that lacks its role or its disposition is inadmissible.** Together with §5, this rule
+closes the gap through which unexamined declaration content would otherwise reach a built system.
+
+### 12.1 Values, links and wholes
+
+The language declares the shape of what people write (PGC Model §2.1). A kind contract therefore says
+more than which fields exist.
+
+| A kind contract declares | Example |
+|---|---|
+| **The type of each value** | the applicant's date of birth is a date |
+| **The kind that each reference reaches** | a workflow's `governed by` reaches a constitution |
+| **How many targets each relation takes** | exactly one, at most one, one or more, or any number |
+| **The inverse, where the far end must know** | a member of a workflow serves that workflow alone |
+
+Construction then checks every link in the same way, from its declared shape.
+
+**Some wholes need several kinds.** An atomic workflow may consist of the workflow, its inputs, its
+outputs and its component contracts. The language declares such a whole once: which kinds are its
+members, and how many of each. A whole with a member missing, or with one too many, is a finding.
+
+**Within one subdomain, a term has one meaning.** Suppose "account" means a login in one record type and
+a ledger in another, both in one subdomain. A reader cannot tell which one a rule speaks of. The author
+gives one of them another name.
 
 ## 13. Projection and provenance
 
@@ -328,7 +354,7 @@ the gap through which unexamined declaration content would otherwise reach a bui
 
 ## 14. Admitting a new kind
 
-Admitting a kind is a declaration act, performed in this order:
+A system admits a kind by a declaration act, in this order:
 
 1. Define the kind's semantics and any naming convention over its identifiers.
 2. Define its kind declaration surface (§10) and any declared extension surface (§11).
@@ -340,29 +366,29 @@ Admitting a kind is a declaration act, performed in this order:
 7. Supply conformance evidence (§16).
 
 A kind whose projection reuses existing machinery needs **no change to a construction mechanism**. A
-novel projection is itself declared, not built in. Suppose a kind cannot be admitted without amending
+novel projection is itself declared, not built in. Suppose a system can admit a kind only by amending
 a mechanism. That reveals that the mechanism, not the kind, carries the semantics.
 
 ## 15. Normative invariants
 
-- **MB-1.** An artifact MUST have exactly one bounded declaration surface, and nothing outside it
-  MUST determine anything about the artifact (§2).
+- **MB-1.** An artifact MUST have exactly one bounded declaration surface. A realization MUST take
+  everything the artifact declares from that surface, and MUST NOT take any of it from elsewhere (§2).
 - **MB-2.** A machine block's meaning MUST NOT depend on its location, its surroundings, or its
   serialized form (§2, §3).
-- **MB-3.** Equality and identity MUST be defined over the semantic object. Integrity MUST be
-  computed over a canonical form of the semantic object (§3).
+- **MB-3.** A realization MUST define equality and identity over the semantic object. It MUST compute
+  integrity over a canonical form of the semantic object (§3).
 - **MB-4.** Every declaration element MUST have exactly one semantic owner (§5).
 - **MB-5.** The universal envelope MUST be closed, and a kind MUST NOT redefine or extend it (§6).
-- **MB-6.** Identity MUST be declared and MUST be authoritative over position. It MUST NOT be derived
-  from a name or location (§6.1).
+- **MB-6.** Identity MUST be declared and MUST be authoritative over position. A realization MUST NOT
+  derive identity from a name or location (§6.1).
 - **MB-7.** Identity, authority, and concern MUST remain separately expressible at the declaration
   surface. Their representation MUST NOT collapse these distinctions (§6.1, GO-11).
-- **MB-8.** Every block MUST declare exactly one artifact kind, and the kind MUST NOT be inferred
-  (§7).
-- **MB-9.** An unregistered kind MUST be refused (§7).
-- **MB-10.** A kind MUST declare whether its ordinary use requires a governance assertion. Omission
-  MUST be permitted only where the applicable semantic model authorizes it, and MUST NOT constitute
-  exemption from governance (§8).
+- **MB-8.** Every block MUST declare exactly one artifact kind, and a realization MUST NOT infer the
+  kind (§7).
+- **MB-9.** A realization MUST refuse an unregistered kind (§7).
+- **MB-10.** A kind MUST declare whether its ordinary use requires a governance assertion. A
+  realization MUST permit omission only where the applicable semantic model authorizes it. Omission
+  MUST NOT constitute exemption from governance (§8).
 - **MB-11.** Every surface MUST be closed. No surface may admit undeclared elements (§11).
 - **MB-12.** Every normative declaration element MUST carry a semantic role and a construction
   disposition (§12).
@@ -372,6 +398,14 @@ a mechanism. That reveals that the mechanism, not the kind, carries the semantic
 - **MB-14.** Admitting a kind MUST NOT require amending this document (§14).
 - **MB-15.** An element MUST carry a kind if and only if it is admitted as an artifact in its own
   right. A declaration element of an artifact MUST NOT carry one (§7.1).
+- **MB-16.** A kind contract MUST declare the type of each value and the target kind of each reference. A
+  realization MUST refuse a value or a reference of another type (§12.1).
+- **MB-17.** A kind contract MUST declare how many targets each relation takes, and its inverse where
+  the far end must know of it. A realization MUST refuse a relation that breaks its declared shape
+  (§12.1).
+- **MB-18.** Where several kinds make up one whole, the language MUST declare the whole's members and
+  the count of each. A realization MUST refuse a whole that differs (§12.1).
+- **MB-19.** A term that a domain declares MUST have one meaning within its subdomain (§12.1).
 
 ## 16. Conformance
 
@@ -386,7 +420,8 @@ An individual machine block is **admissible** when all of the following hold:
 - Only declared extensions are present (§11).
 - Every reference it carries resolves within the admitted set (§6.1).
 - Its governance requirement is met (§8).
-- Every declaration element has an owner, a role and a disposition (MB-4, MB-12).
+- Every declaration element has one semantic owner (MB-4). Each normative declaration element
+  has both a role and a disposition (MB-12).
 
 A conforming realization distinguishes the following findings. It determines each one before
 anything that depends on the artifact proceeds:
@@ -400,6 +435,9 @@ anything that depends on the artifact proceeds:
 - **unregistered kind**
 - **duplicate identity**
 - **unmet governance requirement**
+- **value or reference of the wrong type**
+- **relation or whole that breaks its declared shape**
+- **term with two meanings in one subdomain**
 
 Every one of them is a refusal. **Closed surfaces fail hard.** There is no warning-only degradation,
 no partial admission, and no recovery during execution (AI-6, AI-8).

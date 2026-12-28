@@ -13,15 +13,8 @@ govern** (PJ-7, PJ-11). A projection is not a second statement of the family.
 
 | Projection | Contract | State |
 |---|---|---|
-| `terminology_index.md`, `vocabulary_violations.md` | `terminology_projection_contract.md` | generated |
+| `terms_a_to_z.md`: one line per reserved word, with a link to its definition | `terminology_projection_contract.md` | generated |
 | `requirement_index.md` | `requirement_projection_contract.md` | generated |
-
-Two files are neither projection nor contract. They are readings of what the terminology projection
-found — written, not derived:
-
-- `vocabulary_triage.md` — what the first harvest reported, and what was done about it.
-- `vocabulary_locality.md` — evidence on the 33 terms used only in their defining document, bearing
-  on a question the family does not answer: when a word must become a term.
 
 ## Regenerating
 
@@ -29,8 +22,9 @@ Both projections are produced by `tools/` and are regenerated rather than edited
 discarded on the next run.
 
 ```
-python tools/vocab_index.py                  # terminology
-python tools/vocab_index.py --check
+python tools/vocab_index.py                  # terms; prints every finding
+python tools/vocab_index.py --check          # writes nothing; fails on a defect or an out-of-date page
+python tools/check_term_links.py             # every link of the A to Z, run separately
 
 python tools/requirement_index.py            # requirements
 python tools/requirement_index.py --check

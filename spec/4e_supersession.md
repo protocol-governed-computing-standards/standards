@@ -2,37 +2,48 @@
 
 ## 1. Scope
 
-This document specifies **supersession**: how one governed thing is stood down in favour of another,
-and what a reference to the stood-down thing means afterwards.
+Things get replaced. Then someone asks: what does the old name mean now, and who still relies on it?
+**Supersession** is the relation that answers. It says that one governed thing stands down in favor of
+another.
 
-This document closes Part IV. Identity & Addressing specifies what an identity is, and states that
-identity carries no ordering. This document specifies the relation that supplies the ordering
-identity lacks. Governed Transformation specifies how a system changes. This document specifies what
-becomes of what it changed.
+| Question | Where to look |
+|---|---|
+| What does "X supersedes Y" say, and who says it? | §§2–3 |
+| May anything still refer to the old thing? | §4 |
+| Can we still look at it? | §5 |
+| May anyone delete it? | §6 |
+| Do I need a new name for my change? | §7 |
+| What about those who depend on the old thing? | §7.1, §8 |
+| How does this standard itself change? | §9 |
 
-Its subject is **any governed thing**: an artifact, a kind, a category, a profile, a snapshot, and,
-reflexively, a document in this family (§9).
+**Example (informative).** One workflow both accepted applicants and opened their accounts. Its owner
+splits it in two. Two new workflows appear, and one of them declares that it supersedes the old one.
+Every reference to the old workflow moves in the same change. Nobody can start the old workflow again.
+An auditor can still read it, because last year's decisions ran under it.
+
+The subject is **any governed thing**: an artifact, a kind, a category, a profile, a snapshot and a
+document of this family (§9). Identity & Addressing specifies what an identity is. Governed
+Transformation specifies how a system changes.
 
 This document introduces the terms **successor**, **predecessor**, **referential closure**,
 **retirement**, and **retention condition**.
 
-Keywords MUST, SHOULD, MAY per RFC 2119.
+The keywords MUST, SHOULD and MAY follow RFC 2119.
 
 ## 2. What supersession is
 
 **Supersession is a declared relation between two exact identities.** Where `X` supersedes `Y`, `X`
-is the **successor** and `Y` the **predecessor**. The relation is a governed fact like any other:
+is the <a id="term-successor"></a>**successor** and `Y` the <a id="term-predecessor"></a>**predecessor**. The relation is a governed fact like any other:
 declared, admitted, determined and evidenced.
 
 Supersession is **not a resolution rule.** A reference names an exact identity and keeps naming it.
-Supersession never makes a reference resolve somewhere else. Nothing is silently redirected,
-upgraded or aliased.
+Supersession never makes a reference resolve somewhere else. It silently redirects, upgrades or
+aliases nothing.
 
-The whole document turns on this distinction. A resolution rule would make a reference mean different
-things at different times. A system's meaning would then depend on when someone read it.
+A resolution rule would make a reference mean different things at different times.
 
-**Deleting, renaming, deprecating in prose or abandoning a thing does not supersede it** (Conceptual
-Model, *supersession*). Those are events. Supersession is a declaration.
+**A deletion, a rename, a deprecation in prose or abandonment does not supersede a thing**
+(Conceptual Model, *supersession*). Those are events. Supersession is a declaration.
 
 ## 3. Supersession is declared on the successor
 
@@ -42,10 +53,16 @@ The relation is stated **once, on the thing being authored**. The successor name
   predecessor's stood-down state. **A relation stated twice can disagree with itself.** One of the two
   statements would then be authoritative, with nothing saying which.
 - A successor that names no predecessor supersedes nothing. A predecessor recorded as superseded by
-  nothing is a defect, and MUST be refused.
+  nothing is a defect, and a realization MUST refuse it.
 - This document does not specify what form the declaration takes.
 
+**A snapshot that replaces another names it, on the successor, in the same way.** The artifacts whose
+canonical forms differ between the two follow from the two snapshots. Nobody declares them by hand.
+
 ## 4. Referential closure
+
+<a id="term-referential-closure"></a>**Referential closure** is the property that nothing in a governed system refers to a superseded
+thing, except the supersession declaration that names it.
 
 > **Where `X` supersedes `Y`, nothing in the governed system may reference `Y`.**
 
@@ -57,10 +74,10 @@ trusts it.
   mentions a retired identity has not finished retiring it.**
 - **The rule forbids a dependency on the predecessor, not the record of its retirement.** The
   supersession declaration that SU-3 requires necessarily names `Y`. It is the one reference that does
-  not make `Y` carry weight. It is what establishes that `Y` does not. Excluding it does not weaken the
-  strictness above. Every other mention stays forbidden, including a mention in prose. A realization
+  not make `Y` carry weight. It is what establishes that `Y` does not. Its exclusion leaves the strictness
+  above intact. Every other mention stays forbidden, including a mention in prose. A realization
   that cannot tell the two apart has not implemented referential closure.
-- Closure MUST be determined during construction, with every other reference obligation (AI-5,
+- Construction MUST determine closure, together with every other reference obligation (AI-5,
   GC-3). A dangling reference to a superseded thing MUST refuse the composition.
 - Closure is a **composition obligation** (GC-11). It quantifies over the whole, and no part can
   discharge it. Each domain may be free of such references and still compose into a system that is
@@ -99,17 +116,17 @@ for as long as anything can still ask about it. §6 states when that is.
 **No mechanism deletes.** Construction, sealing, the agent performing execution and inspection all
 leave retired things in place.
 
-A retired thing stays where it is, with its stood-down state declared. **Deletion is a separate,
-deliberate human act.** Deletion is not supersession. It produces no supersession relation and leaves
-no successor.
+<a id="term-retirement"></a>**Retirement** is the declared withdrawal of a governed thing from use. A retired thing stays where
+it is, with its stood-down state declared. **Deletion is a separate, deliberate human act.** Deletion
+is not supersession. It produces no supersession relation and leaves no successor.
 
 A mechanism that deleted on supersession would make retirement and destruction the same act. Every
 retirement would then be irreversible by default.
 
 ### 6.1 When deletion is not permitted
 
-A **retention condition** is a standing reference that obliges a system to keep a superseded thing.
-A superseded thing MUST be retained while any retention condition holds. A retention condition holds
+A <a id="term-retention-condition"></a>**retention condition** is a standing reference that obliges a system to keep a superseded thing.
+A system MUST keep a superseded thing while any retention condition holds. A retention condition holds
 while any of the following names the superseded thing, or names a sealed snapshot that contains it:
 
 - a sealed snapshot that is still a system's baseline;
@@ -119,8 +136,8 @@ while any of the following names the superseded thing, or names a sealed snapsho
 
 Each condition marks something that can still ask about the superseded thing. A baseline may be
 inspected. A claim may be evaluated. Retained evidence may be re-derived, and a re-derivation needs
-what the evidence names (EV-16). Deleting the thing while any of these stands would leave a question
-that the record can no longer answer.
+what the evidence names (EV-16). A deletion while any of these stands would leave a question that the
+record can no longer answer.
 
 ### 6.2 How deletion is permitted
 
@@ -151,20 +168,46 @@ Supersession and amendment are **both available**, and they are different acts:
   every change has made every change a cascade.
 - A system chooses supersession where the predecessor's identity must stay distinguishable. That is
   the case when something claimed it, executed under it, or must be able to name it later.
-- **A change of declared semantics is a new identity** (ID-5). Whether the old identity is then
-  superseded or simply falls out of use is a separate declaration. Falling out of use is not
-  supersession (§2).
+- **A change of declared semantics arrives in a new snapshot** (ID-5). The artifact keeps its
+  identity there. A designer still supersedes one identity with another when the old name must go,
+  such as when one artifact splits in two. That supersession stays declared, and SU-1 to SU-10
+  govern it. Disuse is not supersession (§2).
 
-**What amendment may change follows from this, and is worth stating outright.** Amendment covers
-everything about a declaration except its declared semantics. That includes representation,
-encoding, presentation, correction of a rendering, and anything KV-8 already says does not increment
-a version. **An in-place change to declared semantics is not an amendment.** It is a new identity
-written over the old one. Every reference to the old identity now resolves to something it was not
-admitted against.
+**What amendment may change follows from this, and is worth stating outright.** Within one
+snapshot, amendment covers everything about a declaration except its declared semantics. That
+includes representation, encoding, presentation, correction of a rendering, and anything KV-8 says
+leaves the canonical form unchanged. **An in-place change to declared semantics within one snapshot
+is not an amendment.** It would give one identity two meanings in one snapshot. Every reference to
+it would then resolve to something it was not admitted against.
 
 How much text moved does not tell the two apart. A whole redeclaration that leaves the declared
 semantics identical is an amendment. A single field change that alters what the artifact means is
 not, however small the edit looks in a diff.
+
+### 7.1 A change and those who depend on it
+
+A declaration often has dependents: a workflow that calls a contract, a domain that listens to an event,
+records that fit a record type. A change has three honest ways to treat them.
+
+| The change | What happens to dependents |
+|---|---|
+| **keeps everything they use** | nothing. A new optional value is an example |
+| **moves them in the same release** | each one changes together with what it uses |
+| **takes a new identity** | the old declaration stays, and dependents move when they are ready |
+
+In the third way, both identities stay in use for a while. The new declaration names the old one as
+superseded only when the last dependent has moved, because nothing may refer to a superseded thing (§4).
+
+Any other change breaks somebody without telling them. Construction can find each dependent inside a
+composition, so it refuses such a change. Members of a composition release on their own schedules. The
+manifest pins the releases that work together, and construction judges each listener against the release
+that the manifest pins (Composition & Federation §5).
+
+### 7.2 When the purpose changes
+
+An identity belongs to a purpose. Suppose a workflow starts to serve another business capability. Its
+name would then mislead every reader. The designer gives the new purpose a new identity and declares
+what it supersedes. So an atomic workflow keeps one identity from its first design to its retirement.
 
 ## 8. What supersession invalidates
 
@@ -186,8 +229,9 @@ the successor is a new evaluation with a new result (CF-1).
 **A blast radius is determined over the composition.** A supersession MUST determine what within the
 composition it affects. It cannot determine what outside the composition holds the predecessor's
 identity. A composition that cannot enumerate its callers cannot enumerate what to include.
-**Superseding does not redirect a caller. The caller moves.** A party that keeps naming a predecessor
-is refused by it. That is correct behaviour by an artifact whose caller nobody has told it is retired.
+**Supersession does not redirect a caller. The caller moves.** A party that keeps naming a
+predecessor meets a refusal. That is correct behaviour: the caller still names something retired,
+because nobody has told it.
 
 This is a limit on what a supersession can determine. It does not permit leaving the blast radius
 undetermined. Where a system does know its external callers, informing them is that system's
@@ -207,6 +251,8 @@ sense above.** It is the same reflexive move that makes governance govern itself
   Revising an invariant invalidates every conformance claim discharged against it.
 - **A claim is against a named revision** (CF-1). A later revision does not reach backwards into
   claims discharged against an earlier one. Profiles follow the same rule (§8).
+- **A snapshot supersedes the snapshot it replaces** in the same way a revision of this family
+  supersedes its predecessor.
 
 No outer mechanism governs the family's evolution. There is this document, applied to itself.
 
@@ -229,30 +275,35 @@ No outer mechanism governs the family's evolution. There is this document, appli
 
 - **SU-1.** Supersession MUST be a declared relation between two exact identities, and MUST NOT cause
   any reference to resolve to a different identity (§2).
-- **SU-2.** Nothing MUST be treated as superseded by deletion, renaming, deprecation in prose, or
-  disuse (§2).
-- **SU-3.** The relation MUST be declared once, on the successor. Both sides MUST be established from
-  that declaration (§3).
-- **SU-4.** A predecessor recorded as superseded by nothing MUST be refused (§3).
-- **SU-5.** Where `X` supersedes `Y`, nothing in the governed system MUST reference `Y` other than the
-  supersession declaration SU-3 requires, and the closure MUST be determined during construction
-  (§4).
-- **SU-6.** Referential closure MUST be determined over the whole composition (§4).
-- **SU-7.** A superseded thing MUST be excluded from every projection execution consumes. It MUST be
-  retained in the canonical record and reachable by inspection while any retention condition of §6.1
-  holds (§5, §6.1).
-- **SU-8.** No mechanism MUST delete a superseded thing (§6).
-- **SU-9.** A supersession MUST determine its blast radius over the composition rather than leaving
-  it to be discovered. It MUST NOT be treated as determining the state of parties the composition does
-  not carry (§8).
+- **SU-2.** A realization MUST treat a thing as superseded only through a declared relation, never
+  through deletion, renaming, deprecation in prose, or disuse (§2).
+- **SU-3.** The successor MUST declare the relation, once. A realization MUST establish both sides
+  from that declaration (§3).
+- **SU-4.** A realization MUST refuse a predecessor recorded as superseded by nothing (§3).
+- **SU-5.** Where `X` supersedes `Y`, the governed system MUST NOT reference `Y` except in the
+  supersession declaration SU-3 requires. Construction MUST determine that closure (§4).
+- **SU-6.** A realization MUST determine referential closure over the whole composition (§4).
+- **SU-7.** Every projection that execution consumes MUST exclude a superseded thing. The canonical
+  record MUST keep it, reachable by inspection, while any retention condition of §6.1 holds (§5,
+  §6.1).
+- **SU-8.** A mechanism MUST NOT delete a superseded thing (§6).
+- **SU-9.** A supersession MUST determine its blast radius over the composition rather than leave
+  it for someone to discover. A reader MUST NOT treat it as determining the state of parties the
+  composition does not carry (§8).
 - **SU-10.** A superseded profile or family revision MUST NOT retroactively alter claims discharged
   against it (§8, §9).
-- **SU-11.** An amendment MUST NOT change an artifact's declared semantics. Such a change MUST be a
-  new identity (§7, ID-5).
+- **SU-11.** An amendment MUST NOT change an artifact's declared semantics within one snapshot. Such
+  a change MUST arrive in a new snapshot (§7, ID-5).
 - **SU-12.** A superseded thing MAY be deleted only by a deliberate human act, decided when no
   retention condition of §6.1 holds. The deletion MUST be a governed transformation, and its record
   MUST name the deleted identity, the deciding party, and the determination that no retention
   condition held (§6.2).
+- **SU-13.** A snapshot that replaces another MUST name it, and the successor MUST declare the
+  relation. A realization MUST work out from the two snapshots which artifacts' canonical forms
+  differ, and never take that list from a declaration by hand (§3, §9).
+- **SU-14.** A change MUST keep everything its dependents use, move them in the same release, or take a
+  new identity. Construction MUST refuse any other change that a dependent in the composition relies on
+  (§7.1).
 
 ## 12. Conformance
 
@@ -266,7 +317,7 @@ A supersession conforms when all of the following hold:
 - nothing in the composition references the predecessor;
 - the predecessor is unreachable, and retained while any retention condition holds;
 - nothing was deleted while a retention condition held, and every deletion was recorded;
-- the invalidation its subject implies was determined.
+- the invalidation its subject implies was determined, and no dependent in the composition was left behind.
 
 **The dangling reference is the demonstration.** A party establishes a supersession by exhibiting a
 composition in which a reference to the predecessor survives, and showing that it is refused. A system

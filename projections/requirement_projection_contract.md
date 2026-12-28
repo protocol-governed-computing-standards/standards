@@ -34,7 +34,7 @@ deliberately excluded and lost:
 - **rationale, derivation and worked reasoning**, which is the majority of each document's value and
   the reason the prose is the source rather than a rendering of the index;
 - **the does-not-specify lists**, the conformance sections, and all narrative;
-- **the non-normative annex** and Part 0.
+- **Part 0**, which is non-normative.
 
 **Consequence, stated so no consumer has to infer it:** *this projection is an index of requirement
 identities, not a statement of the obligations themselves.* A consumer that treats a carried
