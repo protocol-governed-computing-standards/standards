@@ -22,8 +22,13 @@ repository-code: https://github.com/protocol-governed-computing-standards/standa
 url: https://github.com/protocol-governed-computing-standards/standards
 license: Apache-2.0
 version: v2
-doi: 10.5281/zenodo.22150615
+doi: 10.5281/zenodo.25702150
 identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25702150
+    description: >-
+      The archived snapshot of revision v2. This is the identity a claim names,
+      and the one to cite.
   - type: doi
     value: 10.5281/zenodo.22150615
     description: >-
